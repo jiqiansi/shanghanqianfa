@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>伤寒钤法排盘系统</title>
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="static/css/fontawesome.min.css">
+    <!-- 本地样式 -->
+    <link rel="stylesheet" href="static/css/app.css">
+    <style>
+        .back-link {
+            display: inline-block;
+            margin: 10px 20px;
+            color: #1a4d6b;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+        .back-link i {
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay" id="overlay"></div>
+    <div id="easter-egg">
+        <i class="fas fa-leaf"></i>
+    </div>
+    <div class="container">
+        <header>
+            <h1 id="title"><i class="fas fa-leaf"></i> 伤寒钤法排盘系统</h1>
+            <p class="subtitle">基于东汉张仲景《伤寒钤法》的排盘工具</p>
+        </header>
+        <div class="main-content">
+            <div class="input-section">
+                <h2><i class="fas fa-user-circle"></i> 基础信息</h2>
+                
+                <!-- 输入方式选择器 -->
+                <div class="input-method-selector">
+                    <div class="input-method-options">
+                        <div class="input-method-option active" data-method="manual">
+                            <i class="fas fa-pen"></i>
+                            <div>自选干支</div>
+                        </div>
+                        <div class="input-method-option" data-method="date">
+                            <i class="fas fa-calendar-alt"></i>
+                            <div>选择日期</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 手动输入干支部分 -->
+                <div class="manual-input active">
+                    <div class="input-group">
+                        <label>年命干支（出生年）</label>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <select id="year-gan">
+                                    <option value="甲">甲</option>
+                                    <option value="乙">乙</option>
+                                    <option value="丙">丙</option>
+                                    <option value="丁">丁</option>
+                                    <option value="戊">戊</option>
+                                    <option value="己">己</option>
+                                    <option value="庚">庚</option>
+                                    <option value="辛">辛</option>
+                                    <option value="壬">壬</option>
+                                    <option value="癸">癸</option>
+                                </select>
+                            </div>
+                            
+                            <div class="input-group">
+                                <select id="year-zhi">
+                                    <option value="子">子</option>
+                                    <option value="丑">丑</option>
+                                    <option value="寅">寅</option>
+                                    <option value="卯">卯</option>
+                                    <option value="辰">辰</option>
+                                    <option value="巳">巳</option>
+                                    <option value="午">午</option>
+                                    <option value="未">未</option>
+                                    <option value="申">申</option>
+                                    <option value="酉">酉</option>
+                                    <option value="戌">戌</option>
+                                    <option value="亥">亥</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>得病日干支</label>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <select id="day-gan">
+                                    <option value="甲">甲</option>
+                                    <option value="乙">乙</option>
+                                    <option value="丙">丙</option>
+                                    <option value="丁">丁</option>
+                                    <option value="戊">戊</option>
+                                    <option value="己">己</option>
+                                    <option value="庚">庚</option>
+                                    <option value="辛">辛</option>
+                                    <option value="壬">壬</option>
+                                    <option value="癸">癸</option>
+                                </select>
+                            </div>
+                            
+                            <div class="input-group">
+                                <select id="day-zhi">
+                                    <option value="子">子</option>
+                                    <option value="丑">丑</option>
+                                    <option value="寅">寅</option>
+                                    <option value="卯">卯</option>
+                                    <option value="辰">辰</option>
+                                    <option value="巳">巳</option>
+                                    <option value="午">午</option>
+                                    <option value="未">未</option>
+                                    <option value="申">申</option>
+                                    <option value="酉">酉</option>
+                                    <option value="戌">戌</option>
+                                    <option value="亥">亥</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 日期选择部分 -->
+                <div class="date-input-section">
+                    <div class="birth-date-section">
+                        <h3>出生日期</h3>
+                        <div class="tab">
+                            <div class="tab-item active" data-tab="birth-solar">公历</div>
+                            <div class="tab-item" data-tab="birth-lunar">农历</div>
+                        </div>
+                        
+                        <div class="tab-content active" id="birth-solar">
+                            <div class="date-inputs">
+                                <div class="date-input-group">
+                                    <label for="birth-solar-year">年</label>
+                                    <select id="birth-solar-year"></select>
+                                </div>
+                                <div class="date-input-group">
+                                    <label for="birth-solar-month">月</label>
+                                    <select id="birth-solar-month"></select>
+                                </div>
+                                <div class="date-input-group">
+                                    <label for="birth-solar-day">日</label>
+                                    <select id="birth-solar-day"></select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-content" id="birth-lunar">
+                            <div class="date-inputs">
+                                <div class="date-input-group">
+                                    <label for="birth-lunar-year">年</label>
+                                    <select id="birth-lunar-year"></select>
+                                </div>
+                                <div class="date-input-group">
+                                    <label for="birth-lunar-month">月</label>
+                                    <select id="birth-lunar-month"></select>
+                                </div>
+                                <div class="date-input-group">
+                                    <label for="birth-lunar-day">日</label>
+                                    <select id="birth-lunar-day"></select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="sick-date-section">
+                        <h3>得病日期</h3>
+                        <div class="tab">
+                            <div class="tab-item active" data-tab="sick-solar">公历</div>
+                            <div class="tab-item" data-tab="sick-lunar">农历</div>
+                        </div>
+                        
+                        <div class="tab-content active" id="sick-solar">
+                            <div class="date-inputs">
+                                <div class="date-input-group">
+                                    <label for="sick-solar-year">年</label>
+                                    <select id="sick-solar-year"></select>
+                                </div>
+                                <div class="date-input-group">
+                                    <label for="sick-solar-month">月</label>
+                                    <select id="sick-solar-month"></select>
+                                </div>
+                                <div class="date-input-group">
+                                    <label for="sick-solar-day">日</label>
+                                    <select id="sick-solar-day"></select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-content" id="sick-lunar">
+                            <div class="date-inputs">
+                                <div class="date-input-group">
+                                    <label for="sick-lunar-year">年</label>
+                                    <select id="sick-lunar-year"></select>
+                                </div>
+                                <div class="date-input-group">
+                                    <label for="sick-lunar-month">月</label>
+                                    <select id="sick-lunar-month"></select>
+                                </div>
+                                <div class="date-input-group">
+                                    <label for="sick-lunar-day">日</label>
+                                    <select id="sick-lunar-day"></select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label>性别</label>
+                    <select id="gender">
+                        <option value="male">男</option>
+                        <option value="female">女</option>
+                    </select>
+                </div>
+                
+                <button id="calculate-btn"><i class="fas fa-calculator"></i> 排盘计算</button>
+                
+                <div class="current-values">
+                    <div class="current-card">
+                        <h3>当前年命</h3>
+                        <div class="value" id="current-year"></div>
+                    </div>
+                    
+                    <div class="current-card">
+                        <h3>得病日干支</h3>
+                        <div class="value" id="current-day"></div>
+                    </div>
+                    
+                    <div class="current-card">
+                        <h3>性别</h3>
+                        <div class="value" id="current-gender">男</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pan-section hidden">
+                <div class="pan-header">
+                    <div class="pan-header-item">
+                        <h3>司天</h3>
+                        <div class="value" id="si-tian"></div>
+                        <div></div>
+                    </div>
+                    <div class="pan-header-item">
+                        <h3>司地</h3>
+                        <div class="value" id="si-di"></div>
+                        <div></div>
+                    </div>
+                    <div class="pan-header-item">
+                        <h3>司人</h3>
+                        <div class="value" id="si-ren"></div>
+                        <div></div>
+                    </div>
+                </div>
+                
+                <h2><i class="fas fa-compass"></i> 天地盘</h2>              
+                <table class="pan-table">
+                    <tr>
+                        <td id="pos0">
+                            <span class="tianpan1" id="tian1-0"></span>
+                            <span class="tianpan2" id="tian2-0"></span>
+                            <span class="dipan"></span>
+                        </td>
+                        <td id="pos1">
+                            <span class="tianpan1" id="tian1-1"></span>
+                            <span class="tianpan2" id="tian2-1"></span>
+                            <span class="dipan"></span>
+                        </td>
+                        <td id="pos2">
+                            <span class="tianpan1" id="tian1-2"></span>
+                            <span class="tianpan2" id="tian2-2"></span>
+                            <span class="dipan"></span>
+                        </td>
+                        <td id="pos3">
+                            <span class="tianpan1" id="tian1-3"></span>
+                            <span class="tianpan2" id="tian2-3"></span>
+                            <span class="dipan"></span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td id="pos4">
+                            <span class="tianpan1" id="tian1-4"></span>
+                            <span class="tianpan2 circle" id="tian2-4"></span>
+                            <span class="dipan"></span>
+                        </td>
+                        <td class="center" colspan="2" rowspan="2">
+                            <div></div>
+                            <div class="sub"></div>
+                        </td>
+                        <td id="pos7">
+                            <span class="tianpan1" id="tian1-7"></span>
+                            <span class="tianpan2" id="tian2-7"></span>
+                            <span class="dipan"></span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td id="pos8">
+                            <span class="tianpan1" id="tian1-8"></span>
+                            <span class="tianpan2" id="tian2-8"></span>
+                            <span class="dipan"></span>
+                        </td>
+                        <td id="pos11">
+                            <span class="tianpan1" id="tian1-11"></span>
+                            <span class="tianpan2" id="tian2-11"></span>
+                            <span class="dipan"></span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td id="pos12">
+                            <span class="tianpan1" id="tian1-12"></span>
+                            <span class="tianpan2 circle" id="tian2-12"></span>
+                            <span class="dipan"></span>
+                        </td>
+                        <td id="pos13">
+                            <span class="tianpan1" id="tian1-13"></span>
+                            <span class="tianpan2 circle" id="tian2-13"></span>
+                            <span class="dipan"></span>
+                        </td>
+                        <td id="pos14">
+                            <span class="tianpan1" id="tian1-14"></span>
+                            <span class="tianpan2" id="tian2-14"></span>
+                            <span class="dipan"></span>
+                        </td>
+                        <td id="pos15">
+                            <span class="tianpan1" id="tian1-15"></span>
+                            <span class="tianpan2" id="tian2-15"></span>
+                            <span class="dipan"></span>
+                        </td>
+                    </tr>
+                </table>
+                
+                <div class="legend">
+                    <div class="legend-item">
+                        <span class="legend-color legend-tian1"></span>
+                        <span>天盘地支</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color legend-tian2"></span>
+                        <span>天盘天干</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color legend-dipan"></span>
+                        <span>地盘</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="result-section hidden">
+                <h2><i class="fas fa-pills"></i> 排盘结果</h2>
+                <div class="result-grid">
+                    <div class="result-card">
+                        <h3>六经病证</h3>
+                        <div class="result-value" id="disease-result"></div>
+                    </div>
+                    
+                    <div class="result-card">
+                        <h3>推算药号</h3>
+                        <div class="result-value" id="yaohao"></div>
+                    </div>
+                </div>
+                
+                <!-- ========= 主病行流法结果区域（含五邪）已移至汗瘥法之前 ========= -->
+                <!-- 主病行流法结果区域 -->
+                <div class="zhubing-result">
+                    <div class="zhubing-title">
+                        <i class="fas fa-book-medical"></i>
+                        <h3>主病行流法推算结果</h3>
+                    </div>
+                    
+                    <div class="zhubing-grid">
+                        <div class="zhubing-card">
+                            <h4><i class="fas fa-stethoscope"></i> 主病</h4>
+                            <div class="zhubing-value" id="zhubing-result"></div>
+                            <div class="zhubing-desc">
+                                <strong>主病脏腑：</strong><span id="zhubing-organs"></span><br>
+                                <strong>证候歌：</strong><span id="zhubing-song"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="zhubing-card">
+                            <h4><i class="fas fa-water"></i> 行流</h4>
+                            <div class="zhubing-value" id="xingliu-result"></div>
+                            <div class="zhubing-desc">
+                                <strong>行流脏腑：</strong><span id="xingliu-organs"></span><br>
+                                <strong>证候歌：</strong><span id="xingliu-song"></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="zhubing-steps" id="zhubing-steps">
+                        <!-- 步骤内容将通过JS动态生成 -->
+                    </div>
+                    
+                    <!-- 五邪判断（邪气） -->
+                    <div class="xieqi-result">
+                        <div class="xieqi-title">五邪判断</div>
+                        <div class="xieqi-content" id="xieqi-content"></div>
+                    </div>
+                </div>
+                
+                <!-- 汗瘥法结果区域 -->
+                <div class="hancuo-result">
+                    <div class="hancuo-title">
+                        <i class="fas fa-heartbeat"></i>
+                        <h3>汗瘥法推算结果</h3>
+                    </div>
+                    
+                    <div class="hancuo-grid">
+                        <div class="hancuo-card">
+                            <div class="hancuo-value" id="table1-result"></div>
+                            <div class="result-desc">
+                                <strong>得病日干：</strong><span id="hancuo-day-gan"></span>，
+                                <strong>病证地支：</strong><span id="hancuo-disease-zhi"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="hancuo-card">
+                            <div class="hancuo-value" id="wuyun-result"></div>
+                            <div class="result-desc">
+                                <span id="hancuo-gan"></span> <span id="wuyun-desc"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="hancuo-card">
+                            <h4><i class="fas fa-calendar-check"></i> 汗瘥日期</h4>
+                            <div class="hancuo-days" id="hancuo-days">
+                                <div class="hancuo-day"></div>
+                                <div class="hancuo-day"></div>
+                            </div>
+                            <div class="result-desc">
+                                <strong>病证：</strong><span id="hancuo-disease"></span>，
+                                <strong>五运：</strong><span id="hancuo-wuyun"></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="hancuo-sentence" id="hancuo-sentence"></div>
+                </div>
+                
+                <!-- 棺墓法结果区域 -->
+                <div class="guanmu-result">
+                    <div class="guanmu-title">
+                        <i class="fas fa-book-medical"></i>
+                        <h3>棺墓法推算结果</h3>
+                    </div>
+                    
+                    <div class="guanmu-steps" id="guanmu-steps">
+                        <!-- 步骤内容将通过JS动态生成 -->
+                    </div>
+                    
+                    <div class="guanmu-final">
+                        <div class="guanmu-verse" id="guanmu-verse"></div>
+                        <div class="guanmu-interpretation" id="guanmu-interpretation"></div>
+                    </div>
+                </div>
+
+            </div> <!-- result-section 结束 -->
+        </div>
+        
+        <footer>
+            <p>本系统基于东汉张仲景《伤寒钤法》理论开发 | 暨乾司国学社</p>
+            <p>开发者:清源 开源版</p>
+            <p><i class="fas fa-exclamation-triangle"></i> 提示：实际用药请遵医嘱</p>
+        </footer>
+    </div>
+
+<!-- 引入lunar.js核心库 -->
+<script src="static/js/lunar.js"></script>
+<!-- 日期转换器（基于lunar.js，包含大寒历函数） -->
+<script src="static/js/dateConverter.js"></script>
+<!-- 伤寒核心模块 -->
+<script src="static/js/shanghanCore.js"></script>
+<!-- 页面逻辑 -->
+<script src="static/js/js.js"></script>
+<script src="static/js/notebook.js"></script>
+<script src="static/js/chayao.js"></script>
+<script src="static/js/main.js"></script>
+<!-- 自动填充年命干支（大寒历） -->
+<!-- 自动填充年命干支（大寒历）及日期选择器 -->
+<script>
+(function() {
+    function tryFillBirthData() {
+        const birthData = localStorage.getItem('birthData');
+        if (!birthData) return;
+        try {
+            const birth = JSON.parse(birthData);
+            if (typeof Solar === 'undefined' || typeof Lunar === 'undefined' || typeof DateConverter === 'undefined') {
+                setTimeout(tryFillBirthData, 100);
+                return;
+            }
+
+            // 1. 填充手动输入的年命干支（大寒历）
+            const nianmingGanZhi = DateConverter.getNianmingGanZhiBySolar(
+                parseInt(birth.year), 
+                parseInt(birth.month), 
+                parseInt(birth.day)
+            );
+            if (nianmingGanZhi && nianmingGanZhi.length >= 2) {
+                const gan = nianmingGanZhi[0];
+                const zhi = nianmingGanZhi[1];
+                const yearGanSelect = document.getElementById('year-gan');
+                const yearZhiSelect = document.getElementById('year-zhi');
+                if (yearGanSelect && yearZhiSelect) {
+                    yearGanSelect.value = gan;
+                    yearZhiSelect.value = zhi;
+                }
+                const genderSelect = document.getElementById('gender');
+                if (genderSelect) genderSelect.value = birth.gender;
+                if (typeof updateCurrentValues === 'function') {
+                    updateCurrentValues();
+                }
+            }
+
+            // 2. 填充日期选择器（公历选项卡）
+            const solarYearSelect = document.getElementById('birth-solar-year');
+            const solarMonthSelect = document.getElementById('birth-solar-month');
+            const solarDaySelect = document.getElementById('birth-solar-day');
+            if (solarYearSelect && solarMonthSelect && solarDaySelect) {
+                // 确保选项已填充后再设置值（通过延迟或检查选项长度）
+                if (solarYearSelect.options.length > 0) {
+                    solarYearSelect.value = birth.year;
+                    solarMonthSelect.value = birth.month;
+                    // 触发 change 事件以更新日下拉框
+                    solarYearSelect.dispatchEvent(new Event('change', { bubbles: true }));
+                    solarMonthSelect.dispatchEvent(new Event('change', { bubbles: true }));
+                    // 短暂延迟后设置日值，确保日下拉框已刷新
+                    setTimeout(() => {
+                        solarDaySelect.value = birth.day;
+                    }, 50);
+                } else {
+                    // 如果选项尚未填充，稍后重试
+                    setTimeout(() => {
+                        solarYearSelect.value = birth.year;
+                        solarMonthSelect.value = birth.month;
+                        solarYearSelect.dispatchEvent(new Event('change', { bubbles: true }));
+                        solarMonthSelect.dispatchEvent(new Event('change', { bubbles: true }));
+                        setTimeout(() => {
+                            solarDaySelect.value = birth.day;
+                        }, 50);
+                    }, 100);
+                }
+            }
+
+            // 3. 确保公历选项卡激活（因为存储的是公历日期）
+            const solarTab = document.querySelector('[data-tab="birth-solar"]');
+            if (solarTab) {
+                solarTab.click();
+            }
+
+        } catch (e) {
+            console.error('自动填充失败', e);
+        }
+    }
+    setTimeout(tryFillBirthData, 200);
+})();
+</script>
+
+<!-- AI 对话功能 -->
+<div id="aiChatBtn" style="position:fixed;bottom:30px;right:30px;width:60px;height:60px;background:linear-gradient(135deg,#667eea,#764ba2);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.15);z-index:1000;font-size:24px;">
+    <i class="fas fa-comment-dots" style="color:white;"></i>
+</div>
+<div id="aiChatPanel" style="position:fixed;bottom:100px;right:30px;width:350px;height:500px;background:white;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.2);display:none;flex-direction:column;z-index:1001;overflow:hidden;">
+    <div style="background:linear-gradient(135deg,#667eea,#764ba2);color:white;padding:15px;display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-weight:bold;">🤖 小典助手</span>
+        <span id="aiChatClose" style="cursor:pointer;font-size:20px;">&times;</span>
+    </div>
+    <div id="aiChatMessages" style="flex:1;overflow-y:auto;padding:15px;background:#f5f5f5;"></div>
+    <div style="display:flex;padding:10px;border-top:1px solid #eee;">
+        <input type="text" id="aiChatInput" placeholder="输入消息..." style="flex:1;padding:8px 12px;border:1px solid #ddd;border-radius:20px;outline:none;" />
+        <button id="aiChatSend" style="margin-left:8px;padding:8px 16px;background:#667eea;color:white;border:none;border-radius:20px;cursor:pointer;">发送</button>
+    </div>
+</div>
+<script>
+(function() {
+    const btn = document.getElementById('aiChatBtn');
+    const panel = document.getElementById('aiChatPanel');
+    const closeBtn = document.getElementById('aiChatClose');
+    const messagesDiv = document.getElementById('aiChatMessages');
+    const input = document.getElementById('aiChatInput');
+    const sendBtn = document.getElementById('aiChatSend');
+
+    let messages = [];
+
+    btn.addEventListener('click', () => {
+        panel.style.display = 'flex';
+        input.focus();
+    });
+
+    closeBtn.addEventListener('click', () => {
+        panel.style.display = 'none';
+    });
+
+    function addMessage(role, text) {
+        messages.push({role, text});
+        const div = document.createElement('div');
+        div.style.cssText = `margin:10px 0;padding:10px 14px;border-radius:18px;max-width:80%;${role==='user'?'background:#667eea;color:white;margin-left:auto;text-align:right;':'background:white;color:#333;'}`;
+        div.textContent = text;
+        messagesDiv.appendChild(div);
+        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
+
+    function sendMessage() {
+        const text = input.value.trim();
+        if (!text) return;
+        input.value = '';
+        addMessage('user', text);
+
+        fetch('api/chat.php', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({message: text, context: {date: new Date().toISOString().slice(0,10)}})
+        })
+        .then(r => r.json())
+        .then(data => {
+            addMessage('assistant', data.reply || '小典没有回应...');
+        })
+        .catch(() => {
+            addMessage('assistant', '离线模式：无法连接到服务器');
+        });
+    }
+
+    sendBtn.addEventListener('click', sendMessage);
+    input.addEventListener('keypress', e => {
+        if (e.key === 'Enter') sendMessage();
+    });
+})();
+</script>
+</body>
+</html>
