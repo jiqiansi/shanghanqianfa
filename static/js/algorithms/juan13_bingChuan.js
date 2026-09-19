@@ -89,10 +89,35 @@
     };
 
     const KNOWN_ISSUES = [
-        '例一（男 乙亥 甲子）第三天书中作「太阴母一号（母甲）」，' +
-        '而按本书自身规则（未属巳午未申）应为「母乙」；书中此条自相矛盾。',
-        '第七日及以后如何传变，书中未写。',
+        '例一（男 乙亥 甲子）第三天书中作「太阴母一号（母甲），桂枝汤主之」，' +
+        '与书中自身规则及附表矛盾 —— 本模块采用**母乙**（详见 RESOLVED_BOOK_ERRORS）。',
+        '第七日及以后如何传变，书中未写。本模块按同一方向继续步进（默认可传任意日数，' +
+        '标准用法为 6 日走遍六条足经一轮）。',
         '「只传足经」的足经对应表书中未列，本模块按六气同名足经直取。'
+    ];
+
+    /**
+     * 已用书中**其他页面**交叉验证、并判定为底本讹误的条目（不是本模块的错误）。
+     *
+     * 例一第三天「母甲/桂枝汤」的三重反证：
+     *   ① 规则反证：P112/P056「得病日地支为巳午未申四日，上见丑未，为太阴病母字号乙证」，
+     *      第三天为未日 → 应为**母乙**。
+     *   ② 附表反证：P131「亥猪命人太阴病用药推算表」未日一行逐格为
+     *      「癸四逆汤｜乙四逆汤｜丁四逆汤｜丁四逆汤｜丁四逆汤 → **母二号**」，
+     *      即未日对应母二号（＝母乙），方用四逆汤，而非桂枝汤。
+     *   ③ 串行反证：例二（女 己亥 乙丑）第一天亦为「未病，太阴，母甲证，桂枝汤」——
+     *      与本例第一天同为未日、同为太阴。可知例一第三天的「母一号，桂枝汤」
+     *      系从例二第一天**串抄**而来。
+     *   三路证据一致，故本模块输出母乙。
+     */
+    const RESOLVED_BOOK_ERRORS = [
+        {
+            page: 'P084',
+            text: '第三天：未病，太阴湿土，足太阴脾病。药号前推天干是癸，太阴母一号，桂枝汤主之。',
+            correction: '第三天应为「太阴母二号（母乙）」，方用四逆汤。',
+            evidence: ['P112 母字号分组定律', 'P131 亥猪太阴病附表未日行 = 母二号', 'P085 例二第一天同文串抄'],
+            adopted: true
+        }
     ];
 
     /**
@@ -174,17 +199,19 @@
             luoGongDisease: base.disease,
             luoGongYaohao: base.yaohao,
             sequence: seq,
-            knownIssues: KNOWN_ISSUES
+            knownIssues: KNOWN_ISSUES,
+            resolvedBookErrors: RESOLVED_BOOK_ERRORS
         };
     }
 
-    return {
-        TIANGAN,
-        DIZHI,
-        LIUJING_BY_ZHI,
-        ZU_JING,
-        VERSES,
-        KNOWN_ISSUES,
-        bingChuan
-    };
+        return {
+            TIANGAN,
+            DIZHI,
+            LIUJING_BY_ZHI,
+            ZU_JING,
+            VERSES,
+            KNOWN_ISSUES,
+            RESOLVED_BOOK_ERRORS,
+            bingChuan
+        };
 });

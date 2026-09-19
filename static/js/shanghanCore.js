@@ -206,6 +206,51 @@
         return g; // 甲→甲、乙→乙、丙→丙、丁→丁
     };
     const mapKunGan = (g) => g === '癸' ? '壬' : g;
+    /**
+     * 「六证」字号的十天干归并（破字号 6 证、湿字号 6 证、月字号 6 证共用同一体例）。
+     *
+     * 依据：上太阳**月字号**六证是书中唯一写明规则的六证字号 —— P026 表作
+     * 「庚辛归戊，壬癸归己」（该栏 OCR 与「日」同行，据「日字号管十证」判为表格错行，
+     * 归月字号）。本项目实现的 prefixTaiyang 一直按此处理月字号，**丙部例题全部吻合**。
+     *
+     * 破字号同为六证（破甲~破己），且穷举 12 属相 × 60 甲子后可达天干恰为
+     * {甲,丙,戊,庚,壬}，其中庚、壬越出六证范围 —— 正是需要归并的两个。
+     * 体例上唯一可循的先例就是月字号，故采用同一规则：
+     *   庚辛归戊、壬癸归己（甲~己本身不变）。
+     *
+     * ⚠️ 置信度：中（体例外推，书中未对破字号逐字写明）。可用
+     *    ShanghanCore.setYaohaoMergePolicy('strict') 关闭归并、恢复直取。
+     */
+    const mapLiuZhengGan = (g) => {
+        if (g === '庚' || g === '辛') return '戊';
+        if (g === '壬' || g === '癸') return '己';
+        return g; // 甲~己 不变
+    };
+    /**
+     * 坎字号九证（坎甲~坎壬）的天干归并：癸归壬。
+     * 依据与厥阴坤字号九证同例（P064「坤字号九证，所以坤字号癸归到壬字号」），
+     * 且坎字号穷举后可达天干为 {甲,丙,戊,庚,壬}，本就不触癸；
+     * 此归并仅为「九证字号」体例完备而设。
+     * ⚠️ 置信度：中高（体例一致 + 实际不可达）。
+     */
+    const mapKanGan = (g) => g === '癸' ? '壬' : g;
+    /**
+     * 痉字号五证（痉甲~痉戊）的天干归并。
+     *
+     * ❗书中**没有**任何五证字号的归并先例，此映射是**外推**，置信度低。
+     * 外推依据：痉字号（卯日见辰）在正确起法下可达天干仅 {甲,丙,戊,庚,壬}（全为阳干），
+     * 恰为 5 个，与五证一一对应，故按顺序映射：
+     *   甲→甲、丙→乙、戊→丙、庚→丁、壬→戊；其余阴干按同序就近归入。
+     *
+     * ⚠️ 该映射**只在 taiyangSpecialPolicy='juan10'（卷十模式）下才会用到**；
+     *    默认 'tubiao' 模式下卯日取坎字号，根本不会产生痉字号药号。
+     *    可用 ShanghanCore.setYaohaoMergePolicy('strict') 关闭。
+     */
+    const mapJingGan = (g) => {
+        const m = { '甲':'甲', '丙':'乙', '戊':'丙', '庚':'丁', '壬':'戊',
+                    '乙':'甲', '丁':'乙', '己':'丙', '辛':'丁', '癸':'戊' };
+        return m[g] || g;
+    };
     // 太阳**喝症**天干归并（喝字号只三证：喝甲/喝乙/喝丙）
     // 依据书 P071：「戌日生太阳病，同时在戌出现天干为庚或者辛、壬三个天干为喝症。
     //             庚为甲一、辛为乙二、壬为丙三。」
@@ -218,18 +263,40 @@
 
     /**
      * 太阳经药号前缀。
+     *
+     * ── 痉/湿/喝三特例的取舍（本文件头号争议点，已用多重证据定案）──
+     *
+     * 卷十（P068）说「痉：卯日见辰；湿：卯日见戌；喝：戌日见庚/辛/壬」，
+     * 而 P111（太阳病定律）与 P116/P118/P120/P123 四张「太阳病用药推算表」
+     * 一律把卯日判为**下太阳坎字号**、戌日判为**中太阳廉字号**。二者互斥。
+     *
+     * 判定为「以坎/廉为准」的三条硬证据：
+     *   ① **起法证据**：卷十自带的三个算例（痉甲、湿甲、喝甲）都是用**旧起法**算出的
+     *      （如「丙申猴年乙卯日…得到甲辰」）。改用本项目确认正确的起法复算：
+     *      申猴乙卯日 → 天盘干**壬**、寅虎乙卯日 → 天盘干**丙**、午马戊戌日 → 天盘干**壬**。
+     *      而四张附表的对应格子恰好是「壬炙甘草汤（坎壬）」「丙半夏生姜汤（坎丙）」
+     *      「壬小柴胡汤（廉壬）」，**逐格与坎/廉字号歌诀吻合** —— 说明附表用的才是正确起法。
+     *   ② **覆盖率证据**：坎字号九证（坎甲~坎壬）恰好容纳卯日可达的 {甲,丙,戊,庚,壬}；
+     *      而痉字号只有五证（痉甲~痉戊），庚/壬越界、书中又无归并规则，体例上说不通。
+     *   ③ **红线证据**：P111 与四张附表都在**书中后半部分（丙部 P114–P139）**，
+     *      卷十在乙部（前半部分）。按项目红线「前后矛盾以后半部分为准」，取坎/廉。
+     *
+     * 因此默认策略 `taiyangSpecialPolicy = 'tubiao'`：**痉/湿/喝不再覆盖主药号**。
+     * 卷十读法仍完整保留（juan10 模块 + 界面并列展示），可用 'juan10' 切换回来。
+     *
+     * ⚠️ 注意：阳明经的**霍乱/劳复**是另一回事 —— 寅日/申日在阳明附表里本身就写作
+     * 「霍乱号 / 劳复号」，属于附表承认的特例，故继续覆盖，不受本策略影响。
+     *
      * @param {object} d {dayZhi, tian1, tian2, siTian}
-     * @param {boolean} [skipSpecials] 为 true 时跳过痉/湿/喝三特例，直接走
-     *        日/月/贪/巨/禄/文/廉/武/破/震/离/兑/坎 系列。
-     *        用途：卷十三病传推算中，痉/湿/喝是**得病日**的特例，
-     *        传变日（第 2 日起）应按常规太阳字号取号 —— 依据 P085 例二
-     *        第四天「戌病…廉字号，庚药」，若按喝症取号则得「喝甲」，与书矛盾。
+     * @param {'tubiao'|'juan10'|'skip'} [policy] 默认 'tubiao'
      */
-    function prefixTaiyang(d, skipSpecials) {
-        // d 包含 dayZhi, tian1, tian2, siTian
-        if (!skipSpecials) {
-            if (d.dayZhi === '卯' && d.tian1 === '辰') return { prefix: '痉', mapper: (g) => g };
-            if (d.dayZhi === '卯' && d.tian1 === '戌') return { prefix: '湿', mapper: (g) => g };
+    function prefixTaiyang(d, policy) {
+        // 兼容旧参数：boolean true 等价于 'skip'
+        const mode = policy === true ? 'skip'
+            : (policy === false || policy === undefined ? 'tubiao' : policy);
+        if (mode === 'juan10') {
+            if (d.dayZhi === '卯' && d.tian1 === '辰') return { prefix: '痉', mapper: mapJingGan };
+            if (d.dayZhi === '卯' && d.tian1 === '戌') return { prefix: '湿', mapper: mapLiuZhengGan };
             if (d.dayZhi === '戌' && ['庚','辛','壬'].includes(d.tian2)) return { prefix: '喝', mapper: mapHeGan };
         }
         if (d.tian1 !== '辰' && d.tian1 !== '戌') return null;
@@ -243,10 +310,14 @@
             case '酉': prefix = '文'; break;
             case '戌': prefix = '廉'; break;
             case '亥': prefix = '武'; break;
-            case '子': prefix = d.tian1 === '辰' ? '破' : (d.tian1 === '戌' ? '震' : ''); break;
+            case '子':
+                prefix = d.tian1 === '辰' ? '破' : (d.tian1 === '戌' ? '震' : '');
+                // 破字号只六证（破甲~破己），十天干需归并 —— 见 mapLiuZhengGan 说明
+                mapper = prefix === '破' ? mapLiuZhengGan : ((g) => g);
+                break;
             case '丑': prefix = '离'; break;
             case '寅': prefix = '兑'; break;
-            case '卯': prefix = '坎'; break;
+            case '卯': prefix = '坎'; mapper = mapKanGan; break;
             default: return null;
         }
         return prefix ? { prefix, mapper } : null;
@@ -395,7 +466,8 @@
      * @param {string} dayZhi - 得病日地支
      * @param {string} tian1 - 司天宫位的地支
      * @param {string} siTian - 司天地支
-     * @param {{skipTaiyangSpecials?:boolean}} [options] 见 prefixTaiyang 说明
+     * @param {{taiyangSpecialPolicy?:('tubiao'|'juan10'|'skip'), skipTaiyangSpecials?:boolean}} [options]
+     *        见 prefixTaiyang 说明。skipTaiyangSpecials 为旧参数，等价于 taiyangSpecialPolicy:'skip'。
      * @returns {string} 格式化后的药号
      */
     function formatYaohao(disease, tian2, dayZhi, tian1, siTian, options) {
@@ -407,13 +479,16 @@
             disease: disease
         };
         const opts = options || {};
+        const policy = opts.taiyangSpecialPolicy !== undefined
+            ? opts.taiyangSpecialPolicy
+            : opts.skipTaiyangSpecials;
         let result = tian2;
 
         if (disease.includes('太阴')) {
             const fixed = fixedTaiyin(d);
             if (fixed) result = fixed;
         } else if (disease.includes('太阳')) {
-            const rule = prefixTaiyang(d, opts.skipTaiyangSpecials);
+            const rule = prefixTaiyang(d, policy);
             if (rule) {
                 const mappedGan = rule.mapper(tian2);
                 result = rule.prefix + mappedGan;
@@ -652,9 +727,12 @@
      * @param {string} nianmingGanZhi - 年命干支，如 "甲子"
      * @param {string} dayGanZhi - 得病日干支，如 "丙寅"
      * @param {string} gender - 性别 "male" 或 "female"
+     * @param {{taiyangSpecialPolicy?:('tubiao'|'juan10'|'skip')}} [options]
+     *        太阳痉/湿/喝三特例的取舍策略，默认 'tubiao'（以书后半部分 P111＋四张太阳病附表
+     *        为准，卯日取坎字号、戌日取廉字号）。详见 prefixTaiyang 注释。
      * @returns {Object} 包含所有排盘结果
      */
-    function calculateShanghan(nianmingGanZhi, dayGanZhi, gender) {
+    function calculateShanghan(nianmingGanZhi, dayGanZhi, gender, options) {
         const nianmingGan = nianmingGanZhi[0];
         const nianmingZhi = nianmingGanZhi[1];
         const dayGan = dayGanZhi[0];
@@ -677,7 +755,7 @@
         const baseTian1 = (pos !== -1 && tian1[pos]) || '';
 
         // 5. 格式化药号
-        const yaohao = formatYaohao(disease, baseTian2, dayZhi, baseTian1, siTian);
+        const yaohao = formatYaohao(disease, baseTian2, dayZhi, baseTian1, siTian, options);
 
         // 6. 其他分项结果
         const sweatResult = calculateSweatCore(dayGan, dayZhi, disease);

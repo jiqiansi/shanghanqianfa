@@ -1594,3 +1594,52 @@ footer {
         grid-template-columns: repeat(3, 1fr);
     }
 }
+
+/* 五运受病盘 · 运气配方卡片（组成/用法/加减） */
+.wf-item {
+    background: #f8fcf9;
+    border: 1px solid #e1efe7;
+    border-left: 3px solid #4daa7d;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+}
+
+.wf-title {
+    font-size: 0.95rem;
+    color: #2c6e49;
+    margin-bottom: 6px;
+}
+
+.wf-alias {
+    font-size: 0.78rem;
+    color: #9ab8a9;
+    font-weight: 400;
+}
+
+.wf-tag {
+    display: inline-block;
+    padding: 1px 8px;
+    background: #eaf4ef;
+    border-radius: 10px;
+    font-size: 0.72rem;
+    color: #4a7a60;
+}
+
+.wf-ind,
+.wf-herbs,
+.wf-usage,
+.wf-mod {
+    font-size: 0.83rem;
+    line-height: 1.75;
+    color: #4a7a60;
+}
+
+.wf-herbs {
+    color: #7a4a2a;
+}
+
+.wf-none {
+    font-size: 0.8rem;
+    color: #c0392b;
+}

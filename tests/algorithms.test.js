@@ -203,8 +203,20 @@ describe('病传推算（卷十三）', () => {
   test('例一 逐日药号：11/12 与书中吻合（第3天为书中自相矛盾处）', () => {
     const r = bingChuan.bingChuan('乙亥', '甲子', 'male');
     expect(r.sequence.map(s => s.yaohao)).toEqual(['金乙', '纪甲', '母乙', '人壬', '坤辛', '日庚']);
-    // 书中第 3 天作「太阴母一号（母甲）」，与 P056 规则（未属巳午未申 → 母乙）矛盾，已在 knownIssues 登记
+    // 书中第 3 天作「太阴母一号（母甲）」，与 P056 规则、P131 附表、例二串抄三重反证矛盾
+    expect(r.resolvedBookErrors[0].adopted).toBe(true);
+    expect(r.resolvedBookErrors[0].evidence).toHaveLength(3);
+    expect(bingChuan.RESOLVED_BOOK_ERRORS[0].correction).toContain('母乙');
     expect(r.knownIssues.join()).toContain('母乙');
+  });
+
+  test('例一第 3 天采用母乙：由 P131 附表「未日 → 母二号」反证', () => {
+    const r = bingChuan.bingChuan('乙亥', '甲子', 'male');
+    const day3 = r.sequence[2];
+    expect(day3.zhi).toBe('未');
+    expect(day3.yaohao).toBe('母乙');
+    // 得病日地支未 ∈ 巳午未申 → 太阴母字号乙证（P112）
+    expect(['巳', '午', '未', '申']).toContain(day3.zhi);
   });
 
   test('例二 女 己亥年生人 乙丑日得病：落宫丁未（太阴母甲），顺传', () => {
@@ -417,19 +429,48 @@ describe('五运六气配方（丁部一）', () => {
     expect(sitians).toEqual(['厥阴风木', '太阴湿土', '少阳相火', '少阴君火', '太阳寒水', '阳明燥金'].sort());
   });
 
-  test('方名抽查（P142/P143 原文）', () => {
+  test('方名抽查（底本 P142/P143 + 外部考订）', () => {
     expect(fangJi.getWuYunFangByGan('甲').name).toBe('附子山茱萸汤');
-    expect(fangJi.getWuYunFangByGan('癸').name).toBe('黄芪茯神明理汤');
+    // 底本作「黄芪茯神明理汤」，「明理」为衍文 → 正为「黄芪茯神汤」，底本名保留
+    expect(fangJi.getWuYunFangByGan('癸').name).toBe('黄芪茯神汤');
+    expect(fangJi.getWuYunFangByGan('癸').nameInSource).toBe('黄芪茯神明理汤');
+    // 底本作「苍术汤」，方中实无苍术 → 通行本作「苓术汤」
+    expect(fangJi.getWuYunFangByGan('壬').name).toBe('苓术汤');
+    expect(fangJi.getWuYunFangByGan('壬').nameInSource).toBe('苍术汤');
     expect(fangJi.getLiuQiFangBySitian('太阳寒水').name).toBe('静顺汤');
     expect(fangJi.getLiuQiFangByZhi('子').name).toBe('正阳汤');
     expect(fangJi.getLiuQiFangByZhi('辰').name).toBe('静顺汤');
   });
 
-  test('书中未给方剂组成：herbs 必须为 null，不得臆造', () => {
-    [...fangJi.WU_YUN_FANG, ...fangJi.LIU_QI_FANG].forEach(f => {
+  test('底本未给组成，已据《三因极一病证方论》卷五补全（Q5）', () => {
+    expect(fangJi.SOURCE_HAS_HERBS).toBe(false); // 底本确实没有写组成
+    const all = fangJi.WU_YUN_FANG.concat(fangJi.LIU_QI_FANG);
+    const withHerbs = all.filter(f => Array.isArray(f.herbs));
+    expect(withHerbs.length).toBeGreaterThanOrEqual(13);
+    withHerbs.forEach(f => {
+      expect(f.herbs.length).toBeGreaterThan(0);
+      expect(f.compositionSources.length).toBeGreaterThan(0);
+      expect(['high', 'medium', 'low']).toContain(f.compositionConfidence);
+    });
+    // 尚未补全的方必须显式保留 null，不得臆造
+    all.filter(f => !Array.isArray(f.herbs)).forEach(f => {
       expect(f.herbs).toBeNull();
     });
-    expect(fangJi.HAS_HERBS).toBe(false);
+  });
+
+  test('附子山茱萸汤组成与《三因方》逐味一致', () => {
+    const f = fangJi.getWuYunFangByGan('甲');
+    expect(f.herbs.map(h => h.name)).toEqual(
+      ['附子', '山茱萸', '木瓜干', '乌梅', '半夏', '肉豆蔻', '丁香', '藿香']);
+    expect(f.herbs[0]).toEqual({ name: '附子', processing: '炮，去皮脐', dose: '各一两' });
+    expect(fangJi.formatHerbs(f)).toContain('附子（炮，去皮脐） 各一两');
+  });
+
+  test('formatHerbs 能把任一方渲染成一行药味文本', () => {
+    const s = fangJi.formatHerbs(fangJi.getLiuQiFangByZhi('辰'));
+    expect(s).toContain('白茯苓');
+    expect(s).toContain('附子（炮，去皮脐）');
+    expect(fangJi.formatHerbs({ herbs: null })).toBeNull();
   });
 
   test('五运配方按天干配五运（甲己土/乙庚金/丙辛水/丁壬木/戊癸火）', () => {

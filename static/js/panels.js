@@ -226,15 +226,29 @@
                 return `<div class="${cls}"><span class="wy-zhi">${esc(z)}</span><span class="wy-val">${esc(r.tianPan[z])}</span></div>`;
             }).join('') + '</div>';
 
-            // 运气配方（丁部一）
+            // 运气配方（丁部一；药物组成由《三因方》外部补全）
             const F = ShanghanAlgorithms.fangJi;
             if (F) {
                 const wu = F.getWuYunFangByGan(r.dayGan);
                 const liu = F.getLiuQiFangByZhi(inp.dayZhi);
+                const card = (label, fang) => {
+                    if (!fang) return `<div class="wf-item"><b>${label}：</b>无</div>`;
+                    const herbs = F.formatHerbs ? F.formatHerbs(fang) : null;
+                    return `<div class="wf-item">
+                        <div class="wf-title"><b>${label}：</b>${esc(fang.name)}` +
+                        (fang.nameInSource ? `<span class="wf-alias">（底本作「${esc(fang.nameInSource)}」）</span>` : '') +
+                        (fang.type ? `　<span class="wf-tag">${esc(fang.type)}</span>` : '') + `</div>` +
+                        `<div class="wf-ind">${esc(fang.indication || '')}</div>` +
+                        (herbs ? `<div class="wf-herbs"><b>组成：</b>${esc(herbs)}</div>` : '') +
+                        (fang.usage ? `<div class="wf-usage"><b>用法：</b>${esc(fang.usage)}</div>` : '') +
+                        (fang.modification ? `<div class="wf-mod"><b>加减：</b>${esc(fang.modification)}</div>` : '') +
+                        (!herbs ? '<div class="wf-none">⚠️ 该方组成尚未补全</div>' : '') +
+                        `</div>`;
+                };
                 $('wy-formula').innerHTML =
-                    `<div class="wf-item"><b>五运配方：</b>${wu ? esc(wu.name) + '（' + esc(wu.type) + '）— ' + esc(wu.indication || '') : '无'}</div>` +
-                    `<div class="wf-item"><b>六气配方：</b>${liu ? esc(liu.name) + '（司天' + esc(liu.sitian) + '）— ' + esc(liu.indication || '') : '无'}</div>` +
-                    `<div class="panel-note">⚠️ 书中这十六方只给方名、主治与加减，**未写药物组成与剂量**，故此处不列药味。</div>`;
+                    card('五运配方', wu) + card('六气配方', liu) +
+                    `<div class="panel-note">方剂组成取自《三因极一病证方论》卷五（底本丁部一只给方名与主治，未写组成）。` +
+                    `底本个别方名有讹（「黄芪茯神明理汤」→ 黄芪茯神汤、「苍术汤」→ 苓术汤），已正并保留底本名。</div>`;
             }
         }
 
