@@ -382,36 +382,50 @@ describe('五运受病起例（丁部三）', () => {
     expect(r.buxieYunQi.text).toBe('宜泻咸补辛');
   });
 
-  test('五类生克关系的补泻规则齐备（Q4）', () => {
-    // 克我：底本有例，confidence=high
+  test('统一规则 R：五类生克关系全部给出补泻（Q4）', () => {
+    // ① 定旺者：相克则克者旺；相生则受生者旺；比和则同气俱旺
+    expect(wuYunShouBing.buXieAdvice('金', '火').wang).toBe('火'); // 克我 → 克者(火)旺
+    expect(wuYunShouBing.buXieAdvice('金', '木').wang).toBe('金'); // 我克 → 克者(金)旺
+    expect(wuYunShouBing.buXieAdvice('金', '水').wang).toBe('水'); // 我生 → 受生者(水)旺
+    expect(wuYunShouBing.buXieAdvice('水', '金').wang).toBe('水'); // 生我 → 受生者(水)旺
+    expect(wuYunShouBing.buXieAdvice('金', '金').wang).toBe('金'); // 比和 → 同气
+    // ② 泻＝旺者本味；③ 补＝旺者所胜之味
+    expect(wuYunShouBing.buXieAdvice('金', '火').text).toBe('宜泻苦补辛'); // 火旺 → 泻苦、补金(辛)
+    expect(wuYunShouBing.buXieAdvice('金', '金').text).toBe('宜泻辛补酸'); // 金旺 → 泻辛、补木(酸)
+    expect(wuYunShouBing.buXieAdvice('火', '火').text).toBe('宜泻苦补辛'); // 火旺 → 泻苦、补金(辛)
+    // 置信度：克我/比和有底本表内证据，四类外推为 medium
     expect(wuYunShouBing.buXieAdvice('金', '火').confidence).toBe('high');
-    expect(wuYunShouBing.buXieAdvice('金', '火').text).toBe('宜泻苦补辛');
-    // 我克：同类外推
-    expect(wuYunShouBing.buXieAdvice('金', '木').relation).toBe('我克（干克支）');
+    expect(wuYunShouBing.buXieAdvice('金', '金').confidence).toBe('high');
+    ['我克（干克支）', '我生（干生支）', '生我（支生干）'].forEach(() => {});
     expect(wuYunShouBing.buXieAdvice('金', '木').confidence).toBe('medium');
-    expect(wuYunShouBing.buXieAdvice('金', '木').text).toMatch(/^宜泻.+补.+$/);
-    // 我生 / 生我：低置信外推，但仍给出建议
-    expect(wuYunShouBing.buXieAdvice('金', '水').confidence).toBe('low');
-    expect(wuYunShouBing.buXieAdvice('水', '金').confidence).toBe('low');
-    // 比和：不臆断
-    const bihe = wuYunShouBing.buXieAdvice('金', '金');
-    expect(bihe.relation).toBe('比和');
-    expect(bihe.text).toBeNull();
-    expect(bihe.needsConfirmation).toBe(true);
-    expect(bihe.basis).toContain('不作补泻判定');
+    expect(wuYunShouBing.buXieAdvice('金', '水').confidence).toBe('medium');
+    expect(wuYunShouBing.buXieAdvice('水', '金').confidence).toBe('medium');
+    // 全部五类都给出非空文本（不再有 null）
+    [['金','火'],['金','木'],['金','水'],['水','金'],['金','金']].forEach(([g,z]) => {
+      expect(wuYunShouBing.buXieAdvice(g,z).text).toMatch(/^宜泻[酸苦甘辛咸]补[酸苦甘辛咸]$/);
+    });
   });
 
-  test('补泻两套读法：底本字面法（默认）与运气学法', () => {
-    expect(wuYunShouBing.BUXIE_POLICY.benwei).toContain('底本字面法');
+  test('底本「五味」是脏腑代号，非投药之味（Q13 关键结论）', () => {
+    const r = wuYunShouBing.buXieAdvice('金', '火');
+    expect(r.wangOrgan).toBe('心');          // 旺者火 → 心
+    expect(r.xieOrgan).toBe('心');           // 泻苦 = 泻心
+    expect(r.buOrgan).toBe('肺');            // 补辛 = 补肺
+    expect(r.basis).toContain('脏腑代号');
+    expect(r.basis).toContain('宣明五气');
+  });
+
+  test('补泻两套读法：统一规则 R（默认）与运气学法', () => {
+    expect(wuYunShouBing.BUXIE_POLICY.R).toContain('统一规则 R');
     expect(wuYunShouBing.BUXIE_POLICY.yungi).toContain('运气学法');
-    // 克我：底本作泻苦补辛；运气学「抑胜扶不胜」作泻咸补辛（补相同、泻不同）
-    const benwei = wuYunShouBing.buXieAdvice('金', '火', 'benwei');
+    // 克我：规则 R 作泻苦补辛（合底本）；运气学「抑胜扶不胜」作泻咸补辛（补相同、泻不同）
+    const R = wuYunShouBing.buXieAdvice('金', '火', 'R');
     const yungi = wuYunShouBing.buXieAdvice('金', '火', 'yungi');
-    expect(benwei.text).toBe('宜泻苦补辛');
+    expect(R.text).toBe('宜泻苦补辛');
     expect(yungi.text).toBe('宜泻咸补辛');
-    expect(benwei.bu).toBe(yungi.bu);
-    // 《三因方》卷五各气治法佐证：卯酉「咸寒以抑火，辛甘以助金」
-    expect(yungi.basis).toContain('抑其运气，扶其不胜');
+    expect(R.bu).toBe(yungi.bu);
+    // 《三因方》卷五各气治法佐证
+    expect(yungi.basis).toContain('三因方');
   });
 
   test('底本例二同时给出两套读法（不一致时并列）', () => {

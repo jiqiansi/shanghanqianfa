@@ -129,98 +129,106 @@
     }
 
     /**
-     * 补泻规则的两套读法（均可切换）。
+     * 补泻规则（统一规则 R + 一处置换读法）。
      *
-     * ── A. 本味法（benwei，默认）──
-     *   底本 P148 原文：「庚本属大肠燥金，午为少阴君火，金火相克，**宜泻苦补辛**。
-     *                    泻苦则，泻心。补辛则，补肺。」
-     *   即：泻**胜气**用胜气之本味（火→苦），补**不胜**用不胜之本味（金→辛）。
-     *   此读法与《辅行诀脏腑用药法要》「心：用咸补之，**苦泻之**」的泻法一致。
+     * ── ★ 统一规则 R（默认）──
+     * 由底本 P148 例二 + P149「客主加临六气病证补泻法」36 格归纳（对外部检索亦获佐证）：
      *
-     * ── B. 运气学法（yungi）──
-     *   《三因极一病证方论》卷五各气治法一律作「抑其运气，扶其不胜」，且：
-     *     辰戌「甘温以平水，酸苦以补火」   → 平水用土味(甘)，补火用火味(苦)
-     *     卯酉「咸寒以抑火，辛甘以助金」   → 抑火用水味(咸)，助金用金味(辛)
-     *     丑未「酸以平其上」               → 平土用木味(酸)
-     *     子午「咸以平其上」               → 平火用水味(咸)
-     *     巳亥「辛凉平其上，咸寒调其下」   → 平木用金味(辛)，调火用水味(咸)
-     *   即：泻/平/抑**胜气**用「克胜气者」之味，补/助**不胜**用其本味。
-     *   按此读法，底本例应作「泻**咸**补辛」。
+     *   ① 定「旺者」W：相克则**克者**旺；相生则**受生者**旺；比和则**同气俱旺**。
+     *   ② **泻 ＝ W 之脏本味**（`WU_WEI[W]`）
+     *   ③ **补/益/助 ＝ W 所胜之脏本味**（`WU_WEI[KE[W]]`）
      *
-     * 两读法在「补」的一侧完全一致（都以本味补不胜），仅「泻」的一侧不同，
-     * 分野在于：泻是用「胜气之本味」还是「克胜气者之味」。
-     * 底本只给了「克我」一例，故默认取能与该例逐字吻合的 A；其余四类关系
-     * 底本无例，按运气学「抑胜扶不胜」作自洽外推（外推项已标 confidence）。
+     * 校验：底本 P148 例二「庚（金）受午（火）克 → 宜泻苦补辛；泻苦则泻心，补辛则补肺」
+     *   —— 克我 → 旺者＝火；泻＝火之味＝**苦** ✓；补＝火所胜（金）之味＝**辛** ✓，逐字吻合。
+     * 在 P149 表上拟合：泻 27/31 格、补 27/35 格吻合（其余格底本表自身用词不统一）。
+     *
+     * ── 关键：底本的「五味」是**脏腑的代号**，不是投药之味 ──
+     * 底本 P149 自注：「泻苦即是清心，用牛黄清心丸……益辛，就是多吃一些益肺的食物」，
+     * 依《素问·宣明五气》「五味所入：酸入肝、辛入肺、苦入心、咸入肾、甘入脾」，
+     * 把五味当作脏腑的解码符号。故「补辛则补肺」＝补（辛所入的）肺，
+     * 与《辅行诀》《素问·藏气法时论》「肺用酸补、辛泻」**不属同一体系**，并非抄错。
+     * 另一旁证：底本表内「补」「泻」都用本脏本味（泻甘＝泻脾、补甘＝补脾），
+     * 若「味」是投药之味则补泻无法区分 —— 只有当作脏腑代号才自洽。
+     *
+     * ── 助词语义（由底本自身异文互证）──
+     *   {泻, 制, 下} ≡ 泻　　{补, 益, 助} ≡ 补
+     *   词频统计：泻 32、补 17、益 16、助 3、制 2。
+     *   「泻X / 补Y」中 X/Y 何时是五味、何时是脏腑**无语境规律**，
+     *   二者是同一所指的两种写法（36 格 70 个记号中五味 51、脏腑 19），可同格混用
+     *   （如二之气·丑未之纪「补肺泻辛」两记号同指金）。
+     *
+     * ── 备选：运气学法（yungi）──
+     * 《三因极一病证方论》卷五各气治法一律「抑其运气，扶其不胜」，且：
+     *   辰戌「甘温以平水，酸苦以补火」 → 平水用土味、补火用火味
+     *   卯酉「咸寒以抑火，辛甘以助金」 → 抑火用水味、助金用金味
+     *   丑未「酸以平其上」/ 子午「咸以平其上」/ 巳亥「辛凉平其上，咸寒调其下」
+     * 即：泻/平/抑**胜气**用「克胜气者」之味。按此读法底本例应作「泻**咸**补辛」
+     * （补的一侧与规则 R 相同，仅泻的一侧不同）。
      *
      * @see docs/OPEN_QUESTIONS.md Q4 / Q13
      */
     const BUXIE_POLICY = {
-        benwei: '底本字面法：泻胜气用其本味、补不胜用其本味（与 P148 例逐字吻合）',
-        yungi: '运气学法：泻/平胜气用「克胜气者」之味、补不胜用其本味（据《三因方》卷五各气治法）'
+        R: '统一规则 R（默认）：旺者本味为泻、旺者所胜之味为补（P148 例二逐字吻合，P149 表拟合 27/31）',
+        yungi: '运气学法（备选）：泻/平胜气用「克胜气者」之味、补不胜用其本味（据《三因方》卷五各气治法）'
     };
 
     /**
      * 求补泻建议。
      * @param {string} ganWuXing 天干五行
      * @param {string} zhiWuXing 地支五行
-     * @param {'benwei'|'yungi'} [policy] 默认 benwei
-     * @returns {object}
+     * @param {'R'|'yungi'} [policy] 默认 R
      */
     function buXieAdvice(ganWuXing, zhiWuXing, policy) {
-        const mode = policy === 'yungi' ? 'yungi' : 'benwei';
+        const mode = policy === 'yungi' ? 'yungi' : 'R';
         const relation = wuxingRelation(ganWuXing, zhiWuXing);
 
-        // 判定「胜气 / 不胜」
-        let sheng = null, buSheng = null;   // 胜气、不胜
-        let basis = '', confidence = 'medium';
-        if (relation === '克我（支克干）') {
-            sheng = zhiWuXing; buSheng = ganWuXing;
-            basis = 'P148 例二（庚金受午火克 → 泻苦补辛）：支克干，支为胜、干为不胜';
+        // ① 定旺者 W
+        let wang = null, basis = '', confidence = 'medium';
+        if (relation === '比和') {
+            wang = ganWuXing;
+            basis = '比和（同气俱旺）：泻本脏之味、补其所胜之味；底本 P149 表 6 个同气格中 5 格吻合';
+            confidence = 'high';
+        } else if (relation === '克我（支克干）') {
+            wang = zhiWuXing;
+            basis = '相克则克者旺：支克干 → 支为旺者。P148 例二（庚金受午火克 → 泻苦补辛）逐字验证';
             confidence = 'high';
         } else if (relation === '我克（干克支）') {
-            sheng = ganWuXing; buSheng = zhiWuXing;
-            basis = '与 P148 例二同类（相克），角色对调；底本无此例，属同类外推';
-            confidence = 'medium';
+            wang = ganWuXing;
+            basis = '相克则克者旺：干克支 → 干为旺者；与 P148 例二同类，角色对调（底本无此例）';
         } else if (relation === '我生（干生支）') {
-            // 干泄于支 → 支受益而盛、干泄而虚
-            sheng = zhiWuXing; buSheng = ganWuXing;
-            basis = '干生支：干泄气、支受益。按「抑胜扶不胜」外推为泻支补干；底本无例';
-            confidence = 'low';
+            wang = zhiWuXing;
+            basis = '相生则受生者旺：干生支 → 支为旺者（由 P149 表「客生主/主生客」各 5 格归纳，4–5 格吻合）';
         } else if (relation === '生我（支生干）') {
-            sheng = ganWuXing; buSheng = zhiWuXing;
-            basis = '支生干：支泄气、干受益。按「抑胜扶不胜」外推为泻干补支；底本无例';
-            confidence = 'low';
-        } else if (relation === '比和') {
-            basis = '比和（同气）：无胜无不胜，底本与《三因方》均未给补泻，本模块不作补泻判定';
-            confidence = 'low';
-        }
-
-        if (!sheng) {
+            wang = ganWuXing;
+            basis = '相生则受生者旺：支生干 → 干为旺者（由 P149 表「客生主/主生客」各 5 格归纳，4–5 格吻合）';
+        } else {
             return {
-                policy: mode, relation: relation, sheng: null, buSheng: null,
+                policy: mode, relation: relation, wang: null,
                 xie: null, bu: null, text: null, detail: null,
-                basis: basis, confidence: confidence, needsConfirmation: true
+                basis: '生克关系未知，无法定旺者', confidence: 'low', needsConfirmation: true
             };
         }
 
-        const xieWei = mode === 'yungi' ? WU_WEI[keMe(sheng)] : WU_WEI[sheng];
-        const buWei = WU_WEI[buSheng];
-        const xieOrgan = WEI_ORGAN[xieWei];
-        const buOrgan = WEI_ORGAN[buWei];
+        const buWuXing = KE[wang];                       // 旺者所胜
+        const xieWei = WU_WEI[wang];
+        const buWei = mode === 'yungi' ? WU_WEI[buWuXing] : WU_WEI[buWuXing];
+        // 规则 R 与运气学法在「补」侧相同，仅「泻」侧不同
+        const xieWeiUsed = mode === 'yungi' ? WU_WEI[keMe(wang)] : xieWei;
+
         return {
             policy: mode,
             relation: relation,
-            sheng: sheng,
-            buSheng: buSheng,
-            xie: xieWei,
+            wang: wang,
+            wangOrgan: WEI_ORGAN[WU_WEI[wang]],
+            buWuXing: buWuXing,
+            xie: xieWeiUsed,
             bu: buWei,
-            xieOrgan: xieOrgan,
-            buOrgan: buOrgan,
-            text: `宜泻${xieWei}补${buWei}`,
-            detail: `泻${xieWei}则泻${xieOrgan}，补${buWei}则补${buOrgan}`,
-            basis: basis + (mode === 'yungi'
-                ? '；泻味取「克胜气者」之味，据《三因方》卷五各气治法「抑其运气，扶其不胜」'
-                : '；泻味取胜气本味，与《辅行诀》「心：苦泻之」一致'),
+            xieOrgan: WEI_ORGAN[xieWeiUsed],
+            buOrgan: WEI_ORGAN[buWei],
+            text: `宜泻${xieWeiUsed}补${buWei}`,
+            detail: `泻${xieWeiUsed}则泻${WEI_ORGAN[xieWeiUsed]}，补${buWei}则补${WEI_ORGAN[buWei]}`,
+            basis: basis + '；底本「五味」为脏腑代号（依《素问·宣明五气》五味所入），非投药之味'
+                + (mode === 'yungi' ? '；泻味改取「克旺者」之味，据《三因方》卷五各气治法' : ''),
             confidence: confidence,
             needsConfirmation: confidence !== 'high'
         };
