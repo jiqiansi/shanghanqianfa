@@ -70,18 +70,20 @@ function sixtyJiaZi() {
 const NO_FORMULA_YAOHAO = new Set(['霍辛', '霍癸', '劳辛', '劳癸']);
 
 /**
- * ⚠️ 书中未明确、尚待人工确认的归并缺口。
+ * 归并规则依据（2026 年外部检索后更新）：
  *
- * 痉字号（五证 痉甲~痉戊）、湿字号（六证 湿甲~湿己）、破字号（六证 破甲~破己）
- * 的证数都少于十，理论上需要把十天干归并；但书中**没有**写出这三类字号的归并规则
- * （P071 只写了喝字号的「庚为甲一、辛为乙二、壬为丙三」；
- *   P046 只写了阳明水字号的「戊己庚归丙，辛壬癸归丁」；
- *   P059/P123 只写了少阴地字号的「戊己归甲，庚辛归乙，壬癸归丙」）。
+ *  · **破字号（六证）原书明文**：「假如破字號下六證，亦依上太陽月字號下所退」
+ *    → 庚辛归戊、壬癸归己。出处：《重編傷寒必用運氣全書》明正德八年熊氏厚德堂刊本
+ *    （識典古籍 NA08333）、《普濟方》卷一百二十四 四庫全書本。
+ *  · **坎字号（九证）原书明文**：「坎字號下九證，癸字只納壬」。
+ *  · 湿字号（六证）无逐字明文，按破字号同一体例沿用。
+ *  · 痉字号（五证）原书证数只有 10/9/6/5/4/3，五证仅痉一例、无同类先例，
+ *    维持**低置信外推**，且只在 taiyangSpecialPolicy='juan10' 时才会产生痉字号药号。
  *
- * 在用户确认之前，实现保持**不归并、直取天干**的原行为，并把缺口显式列在这里，
- * 避免用臆测的映射污染算法。
+ * 因此默认策略下**可达药号已零缺口**；`KNOWN_UNRESOLVED` 保留为空集，
+ * 用于记录「一旦将来改动策略或数据，哪些药号会重新变成缺口」。
  */
-const KNOWN_UNRESOLVED = new Set(['痉庚', '痉壬', '湿庚', '湿壬', '破庚', '破壬']);
+const KNOWN_UNRESOLVED = new Set();
 
 describe('药号歌诀覆盖率（chayao.js ⇄ shanghanCore.js）', () => {
   const jueMap = loadYaohaoJueMap();
@@ -113,9 +115,25 @@ describe('药号歌诀覆盖率（chayao.js ⇄ shanghanCore.js）', () => {
     });
   });
 
-  test('待确认缺口只应出现在痉/湿/破三类字号中', () => {
-    const prefixes = new Set([...KNOWN_UNRESOLVED].map(y => y.slice(0, -1)));
-    expect([...prefixes].sort()).toEqual(['痉', '破', '湿'].sort());
+  test('默认策略下可达药号**零缺口**（破/坎归并已获原书明文）', () => {
+    expect([...KNOWN_UNRESOLVED]).toEqual([]);
+  });
+
+  test('juan10 策略下仅痉字号的低置信外推项会越界（已知且已登记）', () => {
+    const SHANGHAN = require('../static/js/shanghanCore.js');
+    const DIZHI2 = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+    const GAN2 = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+    const jz2 = [];
+    for (let i = 0; i < 60; i++) jz2.push(GAN2[i % 10] + DIZHI2[i % 12]);
+    const jueMap = loadYaohaoJueMap();
+    const gaps = new Set();
+    DIZHI2.forEach(nz => jz2.forEach(d => {
+      const r = SHANGHAN.calculate('甲' + nz, d, 'male', { taiyangSpecialPolicy: 'juan10' });
+      if (!jueMap[r.yaohao] && !NO_FORMULA_YAOHAO.has(r.yaohao)) gaps.add(r.yaohao);
+    }));
+    // 痉字号的低置信外推把可达的 5 个阳干映射到痉甲~痉戊，故不再有越界药号；
+    // 剩下的只有书中明写「无方」的霍/劳 辛癸四证（已白名单）。
+    expect([...gaps]).toEqual([]);
   });
 
   test('每个药号的「字号」部分都在已知字号集合内', () => {
