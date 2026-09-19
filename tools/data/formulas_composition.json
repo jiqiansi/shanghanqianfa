@@ -5,170 +5,478 @@
     "primarySource": "https://www.fane8.com/book/173/197709.html",
     "primarySource2": "https://www.fane8.com/book/173/197712.html",
     "fetchedAt": "2026-09-19",
-    "pending": ["ziwan_tang", "wuweizi_tang", "fuhe_tang"]
+    "pending": [],
+    "daizhigeSource": "https://daizhige.org/%E5%8C%BB%E8%97%8F/%E4%B8%89%E5%9B%A0%E6%9E%81%E4%B8%80%E7%97%85%E8%AF%81%E6%96%B9%E8%AE%BA.html",
+    "complete": true
   },
   "fuzi_shanzhuyu_tang": {
     "name": "附子山茱萸汤",
     "group": "五运·甲年土太过",
     "herbs": [
-      { "name": "附子", "processing": "炮，去皮脐", "dose": "各一两" },
-      { "name": "山茱萸", "processing": "", "dose": "各一两" },
-      { "name": "木瓜干", "processing": "", "dose": "各半两" },
-      { "name": "乌梅", "processing": "", "dose": "各半两" },
-      { "name": "半夏", "processing": "汤洗去滑", "dose": "各三分" },
-      { "name": "肉豆蔻", "processing": "", "dose": "各三分" },
-      { "name": "丁香", "processing": "", "dose": "各一分" },
-      { "name": "藿香", "processing": "", "dose": "各一分" }
+      {
+        "name": "附子",
+        "processing": "炮，去皮脐",
+        "dose": "各一两"
+      },
+      {
+        "name": "山茱萸",
+        "processing": "",
+        "dose": "各一两"
+      },
+      {
+        "name": "木瓜干",
+        "processing": "",
+        "dose": "各半两"
+      },
+      {
+        "name": "乌梅",
+        "processing": "",
+        "dose": "各半两"
+      },
+      {
+        "name": "半夏",
+        "processing": "汤洗去滑",
+        "dose": "各三分"
+      },
+      {
+        "name": "肉豆蔻",
+        "processing": "",
+        "dose": "各三分"
+      },
+      {
+        "name": "丁香",
+        "processing": "",
+        "dose": "各一分"
+      },
+      {
+        "name": "藿香",
+        "processing": "",
+        "dose": "各一分"
+      }
     ],
     "usage": "上剉散。每服四钱，水盏半，姜钱七片、枣一枚，煎七分，去滓，食前服。",
     "indication": "治肾经受湿，腹痛寒厥，足痿不收，腰脽痛，行步艰难，甚则中满，食不下，或肠鸣溏泄。",
-    "sources": ["https://www.fane8.com/book/173/197709.html"],
+    "sources": [
+      "https://www.fane8.com/book/173/197709.html"
+    ],
     "confidence": "high"
   },
   "chuanlian_fuling_tang": {
     "name": "川连茯苓汤",
     "group": "五运·丙年水太过",
     "herbs": [
-      { "name": "黄连", "processing": "", "dose": "各一两" },
-      { "name": "茯苓", "processing": "", "dose": "各一两" },
-      { "name": "麦门冬", "processing": "去心", "dose": "各半两" },
-      { "name": "车前子", "processing": "炒", "dose": "各半两" },
-      { "name": "通草", "processing": "", "dose": "各半两" },
-      { "name": "远志", "processing": "去心，姜汁制，炒", "dose": "各半两" },
-      { "name": "半夏", "processing": "汤洗去滑", "dose": "各一分" },
-      { "name": "黄芩", "processing": "", "dose": "各一分" },
-      { "name": "甘草", "processing": "炙", "dose": "各一分" }
+      {
+        "name": "黄连",
+        "processing": "",
+        "dose": "各一两"
+      },
+      {
+        "name": "茯苓",
+        "processing": "",
+        "dose": "各一两"
+      },
+      {
+        "name": "麦门冬",
+        "processing": "去心",
+        "dose": "各半两"
+      },
+      {
+        "name": "车前子",
+        "processing": "炒",
+        "dose": "各半两"
+      },
+      {
+        "name": "通草",
+        "processing": "",
+        "dose": "各半两"
+      },
+      {
+        "name": "远志",
+        "processing": "去心，姜汁制，炒",
+        "dose": "各半两"
+      },
+      {
+        "name": "半夏",
+        "processing": "汤洗去滑",
+        "dose": "各一分"
+      },
+      {
+        "name": "黄芩",
+        "processing": "",
+        "dose": "各一分"
+      },
+      {
+        "name": "甘草",
+        "processing": "炙",
+        "dose": "各一分"
+      }
     ],
     "usage": "上剉散。每服四钱，水盏半，姜钱七片、枣一枚，煎七分，去滓，食前服。",
     "indication": "治心虚为寒冷所中，身热心躁，手足反寒，心腹肿病，喘咳自汗，甚则大肠便血。",
-    "sources": ["https://www.fane8.com/book/173/197709.html"],
+    "sources": [
+      "https://www.fane8.com/book/173/197709.html"
+    ],
     "confidence": "high"
   },
   "maimendong_tang": {
     "name": "麦门冬汤",
     "group": "五运·戊年火太过",
     "herbs": [
-      { "name": "麦门冬", "processing": "去心", "dose": "各等份" },
-      { "name": "香白芷", "processing": "", "dose": "各等份" },
-      { "name": "半夏", "processing": "汤洗去滑", "dose": "各等份" },
-      { "name": "竹叶", "processing": "", "dose": "各等份" },
-      { "name": "甘草", "processing": "炙", "dose": "各等份" },
-      { "name": "钟乳粉", "processing": "", "dose": "各等份" },
-      { "name": "桑白皮", "processing": "", "dose": "各等份" },
-      { "name": "紫菀", "processing": "取茸", "dose": "各等份" },
-      { "name": "人参", "processing": "", "dose": "各等份" }
+      {
+        "name": "麦门冬",
+        "processing": "去心",
+        "dose": "各等份"
+      },
+      {
+        "name": "香白芷",
+        "processing": "",
+        "dose": "各等份"
+      },
+      {
+        "name": "半夏",
+        "processing": "汤洗去滑",
+        "dose": "各等份"
+      },
+      {
+        "name": "竹叶",
+        "processing": "",
+        "dose": "各等份"
+      },
+      {
+        "name": "甘草",
+        "processing": "炙",
+        "dose": "各等份"
+      },
+      {
+        "name": "钟乳粉",
+        "processing": "",
+        "dose": "各等份"
+      },
+      {
+        "name": "桑白皮",
+        "processing": "",
+        "dose": "各等份"
+      },
+      {
+        "name": "紫菀",
+        "processing": "取茸",
+        "dose": "各等份"
+      },
+      {
+        "name": "人参",
+        "processing": "",
+        "dose": "各等份"
+      }
     ],
     "usage": "上剉散。每服四钱，水盏半，姜二片、枣一枚，煎七分，去滓，食前服。",
     "indication": "治肺经受热，上气咳喘，咯血痰壅，嗌干耳聋，泄泻，胸胁满，痛连肩背，两臂膊疼，息高。",
-    "sources": ["https://www.fane8.com/book/173/197709.html"],
+    "sources": [
+      "https://www.fane8.com/book/173/197709.html"
+    ],
     "confidence": "high"
   },
   "lingshu_tang": {
     "name": "苓术汤",
-    "alsoKnownAs": ["苍术汤（底本名，通行本作苓术汤）"],
+    "alsoKnownAs": [
+      "苍术汤（底本名，通行本作苓术汤）"
+    ],
     "group": "五运·壬年木太过",
     "herbs": [
-      { "name": "白茯苓", "processing": "", "dose": "各等份" },
-      { "name": "厚朴", "processing": "姜汁制，炒", "dose": "各等份" },
-      { "name": "白术", "processing": "", "dose": "各等份" },
-      { "name": "青皮", "processing": "", "dose": "各等份" },
-      { "name": "干姜", "processing": "炮", "dose": "各等份" },
-      { "name": "半夏", "processing": "汤泡去滑", "dose": "各等份" },
-      { "name": "草果", "processing": "去皮", "dose": "各等份" },
-      { "name": "甘草", "processing": "炙", "dose": "各等份" }
+      {
+        "name": "白茯苓",
+        "processing": "",
+        "dose": "各等份"
+      },
+      {
+        "name": "厚朴",
+        "processing": "姜汁制，炒",
+        "dose": "各等份"
+      },
+      {
+        "name": "白术",
+        "processing": "",
+        "dose": "各等份"
+      },
+      {
+        "name": "青皮",
+        "processing": "",
+        "dose": "各等份"
+      },
+      {
+        "name": "干姜",
+        "processing": "炮",
+        "dose": "各等份"
+      },
+      {
+        "name": "半夏",
+        "processing": "汤泡去滑",
+        "dose": "各等份"
+      },
+      {
+        "name": "草果",
+        "processing": "去皮",
+        "dose": "各等份"
+      },
+      {
+        "name": "甘草",
+        "processing": "炙",
+        "dose": "各等份"
+      }
     ],
     "usage": "上剉散。每服四钱，水盏半，姜三片、枣两枚，煎七分，去滓，食前服之。",
     "indication": "治脾胃感风，飧泄注下，肠鸣腹满，四肢重滞，忽忽善怒，眩冒颠晕，或左胁偏疼。",
-    "sources": ["https://www.fane8.com/book/173/197709.html"],
+    "sources": [
+      "https://www.fane8.com/book/173/197709.html"
+    ],
     "confidence": "high"
   },
   "niuxi_mugua_tang": {
     "name": "牛膝木瓜汤",
     "group": "五运·庚年金太过",
     "herbs": [
-      { "name": "牛膝", "processing": "酒浸", "dose": "各一两" },
-      { "name": "木瓜", "processing": "", "dose": "各一两" },
-      { "name": "芍药", "processing": "", "dose": "各三分" },
-      { "name": "杜仲", "processing": "去皮，姜制，炒丝断", "dose": "各三分" },
-      { "name": "枸杞子", "processing": "", "dose": "各三分" },
-      { "name": "黄松节", "processing": "", "dose": "各三分" },
-      { "name": "菟丝子", "processing": "酒浸", "dose": "各三分" },
-      { "name": "天麻", "processing": "", "dose": "各三分" },
-      { "name": "甘草", "processing": "炙", "dose": "半两" }
+      {
+        "name": "牛膝",
+        "processing": "酒浸",
+        "dose": "各一两"
+      },
+      {
+        "name": "木瓜",
+        "processing": "",
+        "dose": "各一两"
+      },
+      {
+        "name": "芍药",
+        "processing": "",
+        "dose": "各三分"
+      },
+      {
+        "name": "杜仲",
+        "processing": "去皮，姜制，炒丝断",
+        "dose": "各三分"
+      },
+      {
+        "name": "枸杞子",
+        "processing": "",
+        "dose": "各三分"
+      },
+      {
+        "name": "黄松节",
+        "processing": "",
+        "dose": "各三分"
+      },
+      {
+        "name": "菟丝子",
+        "processing": "酒浸",
+        "dose": "各三分"
+      },
+      {
+        "name": "天麻",
+        "processing": "",
+        "dose": "各三分"
+      },
+      {
+        "name": "甘草",
+        "processing": "炙",
+        "dose": "半两"
+      }
     ],
     "usage": "上剉散。每服四钱，水盏半，姜三片、枣一枚，煎七分，去滓，食前服。",
     "indication": "治肝虚遇岁气，燥湿更胜，胁连小腹拘急疼痛，耳聋目赤，咳逆，肩背连尻、阴、股、膝、髀、腨、胻皆痛，悉主之。",
-    "sources": ["https://www.fane8.com/book/173/197709.html"],
+    "sources": [
+      "https://www.fane8.com/book/173/197709.html"
+    ],
     "confidence": "high"
   },
   "congrong_niuxi_tang": {
     "name": "苁蓉牛膝汤",
     "group": "五运·丁年木不及",
     "herbs": [
-      { "name": "肉苁蓉", "processing": "酒浸", "dose": "各等份" },
-      { "name": "牛膝", "processing": "酒浸", "dose": "各等份" },
-      { "name": "木瓜干", "processing": "", "dose": "各等份" },
-      { "name": "白芍药", "processing": "", "dose": "各等份" },
-      { "name": "熟地黄", "processing": "", "dose": "各等份" },
-      { "name": "当归", "processing": "", "dose": "各等份" },
-      { "name": "甘草", "processing": "炙", "dose": "各等份" }
+      {
+        "name": "肉苁蓉",
+        "processing": "酒浸",
+        "dose": "各等份"
+      },
+      {
+        "name": "牛膝",
+        "processing": "酒浸",
+        "dose": "各等份"
+      },
+      {
+        "name": "木瓜干",
+        "processing": "",
+        "dose": "各等份"
+      },
+      {
+        "name": "白芍药",
+        "processing": "",
+        "dose": "各等份"
+      },
+      {
+        "name": "熟地黄",
+        "processing": "",
+        "dose": "各等份"
+      },
+      {
+        "name": "当归",
+        "processing": "",
+        "dose": "各等份"
+      },
+      {
+        "name": "甘草",
+        "processing": "炙",
+        "dose": "各等份"
+      }
     ],
     "usage": "上为剉散。每服四钱，水盏半，姜三片、乌梅半个，煎七分，去滓，食前服。筋痿脚弱，镑鹿角屑同煎。",
     "indication": "治肝虚为燥热所伤，胠胁并小腹痛，肠鸣溏泄，或发热，遍体疮疡，咳嗽肢满，鼻鼽。",
-    "sources": ["https://www.fane8.com/book/173/197709.html"],
+    "sources": [
+      "https://www.fane8.com/book/173/197709.html"
+    ],
     "confidence": "high"
   },
   "baizhu_houpo_tang": {
     "name": "白术厚朴汤",
     "group": "五运·己年土不及",
     "herbs": [
-      { "name": "白术", "processing": "", "dose": "各三两" },
-      { "name": "厚朴", "processing": "姜炒", "dose": "各三两" },
-      { "name": "半夏", "processing": "汤洗", "dose": "各三两" },
-      { "name": "桂心", "processing": "", "dose": "各三两" },
-      { "name": "藿香", "processing": "", "dose": "各三两" },
-      { "name": "青皮", "processing": "", "dose": "各三两" },
-      { "name": "干姜", "processing": "炮", "dose": "各半两" },
-      { "name": "甘草", "processing": "炙", "dose": "各半两" }
+      {
+        "name": "白术",
+        "processing": "",
+        "dose": "各三两"
+      },
+      {
+        "name": "厚朴",
+        "processing": "姜炒",
+        "dose": "各三两"
+      },
+      {
+        "name": "半夏",
+        "processing": "汤洗",
+        "dose": "各三两"
+      },
+      {
+        "name": "桂心",
+        "processing": "",
+        "dose": "各三两"
+      },
+      {
+        "name": "藿香",
+        "processing": "",
+        "dose": "各三两"
+      },
+      {
+        "name": "青皮",
+        "processing": "",
+        "dose": "各三两"
+      },
+      {
+        "name": "干姜",
+        "processing": "炮",
+        "dose": "各半两"
+      },
+      {
+        "name": "甘草",
+        "processing": "炙",
+        "dose": "各半两"
+      }
     ],
     "usage": "上剉散。每服四钱，水盏半，姜三片、枣一枚，煎七分，去滓，食前服之。",
     "indication": "治脾虚风冷所伤，心腹胀满疼痛，四肢筋骨重弱，肌肉瞤动酸[疒/斯]，善怒，霍乱吐泻。或胸胁暴痛，下引小腹，善太息，食少失味。",
-    "sources": ["https://www.fane8.com/book/173/197709.html"],
+    "sources": [
+      "https://www.fane8.com/book/173/197709.html"
+    ],
     "confidence": "high"
   },
   "huangqi_fushen_tang": {
     "name": "黄芪茯神汤",
-    "alsoKnownAs": ["黄芪茯神明理汤（底本名，『明理』为衍文）"],
+    "alsoKnownAs": [
+      "黄芪茯神明理汤（底本名，『明理』为衍文）"
+    ],
     "group": "五运·癸年火不及",
     "herbs": [
-      { "name": "黄芪", "processing": "", "dose": "各等份" },
-      { "name": "茯神", "processing": "", "dose": "各等份" },
-      { "name": "远志", "processing": "去心，姜汁淹，炒", "dose": "各等份" },
-      { "name": "紫河车", "processing": "", "dose": "各等份" },
-      { "name": "酸枣仁", "processing": "炒", "dose": "各等份" }
+      {
+        "name": "黄芪",
+        "processing": "",
+        "dose": "各等份"
+      },
+      {
+        "name": "茯神",
+        "processing": "",
+        "dose": "各等份"
+      },
+      {
+        "name": "远志",
+        "processing": "去心，姜汁淹，炒",
+        "dose": "各等份"
+      },
+      {
+        "name": "紫河车",
+        "processing": "",
+        "dose": "各等份"
+      },
+      {
+        "name": "酸枣仁",
+        "processing": "炒",
+        "dose": "各等份"
+      }
     ],
     "usage": "上剉散。每服四大钱，水盏半，姜三片、枣一个，煎七分，去滓，食前服。",
     "indication": "治心虚挟寒，心胸中痛，两胁连肩背，肢满噎塞，郁冒，髋髀挛痛，不能屈伸。或下利溏泄，饮食不进，腹痛，手足痿痹，不能任身。",
-    "sources": ["https://www.fane8.com/book/173/197709.html"],
+    "sources": [
+      "https://www.fane8.com/book/173/197709.html"
+    ],
     "confidence": "high"
   },
   "jingshun_tang": {
     "name": "静顺汤",
     "group": "六气·辰戌太阳寒水司天",
     "herbs": [
-      { "name": "白茯苓", "processing": "", "dose": "各一两" },
-      { "name": "木瓜干", "processing": "", "dose": "各一两" },
-      { "name": "附子", "processing": "炮，去皮脐", "dose": "各二分" },
-      { "name": "牛膝", "processing": "酒浸", "dose": "各二分" },
-      { "name": "防风", "processing": "去叉", "dose": "各半两" },
-      { "name": "诃子", "processing": "炮，去核", "dose": "各半两" },
-      { "name": "甘草", "processing": "炙", "dose": "各半两" },
-      { "name": "干姜", "processing": "炮", "dose": "各半两" }
+      {
+        "name": "白茯苓",
+        "processing": "",
+        "dose": "各一两"
+      },
+      {
+        "name": "木瓜干",
+        "processing": "",
+        "dose": "各一两"
+      },
+      {
+        "name": "附子",
+        "processing": "炮，去皮脐",
+        "dose": "各二分"
+      },
+      {
+        "name": "牛膝",
+        "processing": "酒浸",
+        "dose": "各二分"
+      },
+      {
+        "name": "防风",
+        "processing": "去叉",
+        "dose": "各半两"
+      },
+      {
+        "name": "诃子",
+        "processing": "炮，去核",
+        "dose": "各半两"
+      },
+      {
+        "name": "甘草",
+        "processing": "炙",
+        "dose": "各半两"
+      },
+      {
+        "name": "干姜",
+        "processing": "炮",
+        "dose": "各半两"
+      }
     ],
     "usage": "上为剉散。每服四大钱，水盏半，煎七分，去滓，食前服。",
     "modifications": "其年自大寒至春分，宜去附子，加枸杞半两；自春分至小满，依前入附子、枸杞；自小满至大暑，去附子、木瓜、干姜，加人参、枸杞、地榆、香白芷、生姜各二分；自大暑至秋分，依正方，加石榴皮半两；自秋分至小雪，依正方；自小雪至大寒，去牛膝，加当归、芍药、阿胶炒各三分。",
     "indication": "治辰戌岁，太阳司天，太阴在泉，病身热头痛，呕吐，气郁中满，瞀闷少气，足痿，注下赤白，肌腠疮疡，发为痈疽。",
-    "sources": ["https://www.fane8.com/book/173/197712.html"],
+    "sources": [
+      "https://www.fane8.com/book/173/197712.html"
+    ],
     "confidence": "high",
     "note": "底本作「各二分」，另一版本作「各三分」，此处从底本所据的方剂汇本。"
   },
@@ -176,19 +484,53 @@
     "name": "审平汤",
     "group": "六气·卯酉阳明燥金司天",
     "herbs": [
-      { "name": "远志", "processing": "去心，姜制炒", "dose": "各一两" },
-      { "name": "紫檀香", "processing": "", "dose": "各一两" },
-      { "name": "天门冬", "processing": "去心", "dose": "各三分" },
-      { "name": "山茱萸", "processing": "", "dose": "各三分" },
-      { "name": "白术", "processing": "", "dose": "各半两" },
-      { "name": "白芍药", "processing": "", "dose": "各半两" },
-      { "name": "甘草", "processing": "炙", "dose": "各半两" },
-      { "name": "生姜", "processing": "", "dose": "各半两" }
+      {
+        "name": "远志",
+        "processing": "去心，姜制炒",
+        "dose": "各一两"
+      },
+      {
+        "name": "紫檀香",
+        "processing": "",
+        "dose": "各一两"
+      },
+      {
+        "name": "天门冬",
+        "processing": "去心",
+        "dose": "各三分"
+      },
+      {
+        "name": "山茱萸",
+        "processing": "",
+        "dose": "各三分"
+      },
+      {
+        "name": "白术",
+        "processing": "",
+        "dose": "各半两"
+      },
+      {
+        "name": "白芍药",
+        "processing": "",
+        "dose": "各半两"
+      },
+      {
+        "name": "甘草",
+        "processing": "炙",
+        "dose": "各半两"
+      },
+      {
+        "name": "生姜",
+        "processing": "",
+        "dose": "各半两"
+      }
     ],
     "usage": "上剉散。每服四钱，水盏半，煎七分，去滓，食前服。",
     "modifications": "自大寒至春分，加白茯苓、半夏（汤洗去滑）、紫苏、生姜各半两；自春分至小满，加玄参、白薇各半两；自小满至大暑，去远志、山茱萸、白术，加丹参、泽泻各半两；自大暑至秋分，去远志、白术，加酸枣仁、车前子各半两；自秋分直至大寒，并依正方。",
     "indication": "治卯酉之岁，阳明司天，少阴在泉，病者中热，面浮鼻鼽，小便赤黄，甚则淋，或疠气行，善暴仆，振谵妄，寒疟，痈肿，便血。",
-    "sources": ["https://www.fane8.com/book/173/197712.html"],
+    "sources": [
+      "https://www.fane8.com/book/173/197712.html"
+    ],
     "confidence": "high",
     "note": "底本作「远芷」，通行本作「远志」，已正。"
   },
@@ -196,19 +538,53 @@
     "name": "升明汤",
     "group": "六气·寅申少阳相火司天",
     "herbs": [
-      { "name": "紫檀香", "processing": "", "dose": "各半两" },
-      { "name": "车前子", "processing": "炒", "dose": "各半两" },
-      { "name": "青皮", "processing": "", "dose": "各半两" },
-      { "name": "半夏", "processing": "汤洗", "dose": "各半两" },
-      { "name": "酸枣仁", "processing": "", "dose": "各半两" },
-      { "name": "蔷蘼", "processing": "", "dose": "各半两" },
-      { "name": "生姜", "processing": "", "dose": "各半两" },
-      { "name": "甘草", "processing": "炙", "dose": "各半两" }
+      {
+        "name": "紫檀香",
+        "processing": "",
+        "dose": "各半两"
+      },
+      {
+        "name": "车前子",
+        "processing": "炒",
+        "dose": "各半两"
+      },
+      {
+        "name": "青皮",
+        "processing": "",
+        "dose": "各半两"
+      },
+      {
+        "name": "半夏",
+        "processing": "汤洗",
+        "dose": "各半两"
+      },
+      {
+        "name": "酸枣仁",
+        "processing": "",
+        "dose": "各半两"
+      },
+      {
+        "name": "蔷蘼",
+        "processing": "",
+        "dose": "各半两"
+      },
+      {
+        "name": "生姜",
+        "processing": "",
+        "dose": "各半两"
+      },
+      {
+        "name": "甘草",
+        "processing": "炙",
+        "dose": "各半两"
+      }
     ],
     "usage": "上为剉散。每服四钱，水盏半，煎七分，去滓，食前服。",
     "modifications": "自大寒至春分，加白薇、玄参各半两；自春分至小满，加丁香一钱；自小满至大暑，加漏芦、升麻、赤芍药各半两；自大暑至秋分，加茯苓半两；自秋分至小雪，依正方；自小雪至大寒，加五味子半两。",
     "indication": "治寅申之岁，少阳相火司天，厥阴风木在泉，病者气郁热，血溢目赤，咳逆头痛，胁满呕吐，胸臆不利，聋瞑渴，身重心痛，阳气不藏，疮疡烦躁。",
-    "sources": ["https://www.fane8.com/book/173/197712.html"],
+    "sources": [
+      "https://www.fane8.com/book/173/197712.html"
+    ],
     "confidence": "high",
     "note": "「蔷蘼」异写有墙蘼/蔷靡/蔷薇，保留底本所据文本。"
   },
@@ -216,19 +592,53 @@
     "name": "备化汤",
     "group": "六气·丑未太阴湿土司天",
     "herbs": [
-      { "name": "木瓜干", "processing": "", "dose": "各一两" },
-      { "name": "茯神", "processing": "去木", "dose": "各一两" },
-      { "name": "牛膝", "processing": "酒浸", "dose": "各三分" },
-      { "name": "附子", "processing": "炮，去皮脐", "dose": "各三分" },
-      { "name": "熟地黄", "processing": "", "dose": "各半两" },
-      { "name": "覆盆子", "processing": "", "dose": "各半两" },
-      { "name": "甘草", "processing": "", "dose": "一分" },
-      { "name": "生姜", "processing": "", "dose": "三分" }
+      {
+        "name": "木瓜干",
+        "processing": "",
+        "dose": "各一两"
+      },
+      {
+        "name": "茯神",
+        "processing": "去木",
+        "dose": "各一两"
+      },
+      {
+        "name": "牛膝",
+        "processing": "酒浸",
+        "dose": "各三分"
+      },
+      {
+        "name": "附子",
+        "processing": "炮，去皮脐",
+        "dose": "各三分"
+      },
+      {
+        "name": "熟地黄",
+        "processing": "",
+        "dose": "各半两"
+      },
+      {
+        "name": "覆盆子",
+        "processing": "",
+        "dose": "各半两"
+      },
+      {
+        "name": "甘草",
+        "processing": "",
+        "dose": "一分"
+      },
+      {
+        "name": "生姜",
+        "processing": "",
+        "dose": "三分"
+      }
     ],
     "usage": "上为剉散。每服四大钱，水盏半，煎七分，去滓，食前服。",
     "modifications": "自大寒至春分，依正方；自春分至小满，去附子，加天麻、防风各半两；自小满至大暑，加泽泻三分；自大暑直至大寒，并依正方。",
     "indication": "治丑未之岁，太阴湿土司天，太阳寒水在泉，病者关节不利，筋脉拘急，身重痿弱，或温疠盛行，远近咸若，或胸腹满闷，甚则浮肿，寒疟血溢，腰痛。",
-    "sources": ["https://www.fane8.com/book/173/197712.html"],
+    "sources": [
+      "https://www.fane8.com/book/173/197712.html"
+    ],
     "confidence": "high",
     "note": "「熟地黄」另一版本作「干地黄」，两存。"
   },
@@ -236,20 +646,224 @@
     "name": "正阳汤",
     "group": "六气·子午少阴君火司天",
     "herbs": [
-      { "name": "白薇", "processing": "", "dose": "各半两" },
-      { "name": "玄参", "processing": "", "dose": "各半两" },
-      { "name": "川芎", "processing": "", "dose": "各半两" },
-      { "name": "桑白皮", "processing": "炙", "dose": "各半两" },
-      { "name": "当归", "processing": "", "dose": "各半两" },
-      { "name": "芍药", "processing": "", "dose": "各半两" },
-      { "name": "旋覆花", "processing": "", "dose": "各半两" },
-      { "name": "甘草", "processing": "炙", "dose": "各半两" },
-      { "name": "生姜", "processing": "", "dose": "各半两" }
+      {
+        "name": "白薇",
+        "processing": "",
+        "dose": "各半两"
+      },
+      {
+        "name": "玄参",
+        "processing": "",
+        "dose": "各半两"
+      },
+      {
+        "name": "川芎",
+        "processing": "",
+        "dose": "各半两"
+      },
+      {
+        "name": "桑白皮",
+        "processing": "炙",
+        "dose": "各半两"
+      },
+      {
+        "name": "当归",
+        "processing": "",
+        "dose": "各半两"
+      },
+      {
+        "name": "芍药",
+        "processing": "",
+        "dose": "各半两"
+      },
+      {
+        "name": "旋覆花",
+        "processing": "",
+        "dose": "各半两"
+      },
+      {
+        "name": "甘草",
+        "processing": "炙",
+        "dose": "各半两"
+      },
+      {
+        "name": "生姜",
+        "processing": "",
+        "dose": "各半两"
+      }
     ],
     "usage": "上剉散。每服四钱，水盏半，煎七分，去滓，食前服。",
     "modifications": "自大寒至春分，加杏仁、升麻各半两；自春分至小满，加茯苓、车前子各半两；自小满至大暑，加杏仁、麻仁各一分；自大暑至秋分，加荆芥、茵陈各一分；自秋分至小雪，依正方；自小雪至大寒，加紫苏子半两。",
     "indication": "治子午之岁，少阴君火司天，阳明燥金在泉，病者关节禁固，腰痛，气郁热，小便淋，目赤心痛，寒热更作，咳喘。或鼻鼽，嗌咽吐饮，发黄瘅，喘，甚则连小腹而作寒中，悉主之。",
-    "sources": ["https://www.fane8.com/book/173/197712.html"],
+    "sources": [
+      "https://www.fane8.com/book/173/197712.html"
+    ],
     "confidence": "high"
+  },
+  "ziwan_tang": {
+    "name": "紫菀汤",
+    "group": "五运·乙年金不及",
+    "herbs": [
+      {
+        "name": "紫菀茸",
+        "processing": "",
+        "dose": "各等分"
+      },
+      {
+        "name": "白芷",
+        "processing": "",
+        "dose": "各等分"
+      },
+      {
+        "name": "人参",
+        "processing": "",
+        "dose": "各等分"
+      },
+      {
+        "name": "甘草",
+        "processing": "炙",
+        "dose": "各等分"
+      },
+      {
+        "name": "黄芪",
+        "processing": "",
+        "dose": "各等分"
+      },
+      {
+        "name": "地骨皮",
+        "processing": "",
+        "dose": "各等分"
+      },
+      {
+        "name": "杏仁",
+        "processing": "去皮尖",
+        "dose": "各等分"
+      },
+      {
+        "name": "桑白皮",
+        "processing": "炙",
+        "dose": "各等分"
+      }
+    ],
+    "usage": "上锉散。每服四钱，水盏半，枣一枚，姜三片，煎七分，去滓，食前服之。",
+    "indication": "治肺虚感热，咳嗽喘满，自汗衄血，肩背瞀重，血便注下；或脑户连囟顶痛，发热口疮，心痛。",
+    "sources": [
+      "https://daizhige.org/%E5%8C%BB%E8%97%8F/%E4%B8%89%E5%9B%A0%E6%9E%81%E4%B8%80%E7%97%85%E8%AF%81%E6%96%B9%E8%AE%BA.html"
+    ],
+    "confidence": "high"
+  },
+  "wuweizi_tang": {
+    "name": "五味子汤",
+    "group": "五运·辛年水不及",
+    "herbs": [
+      {
+        "name": "五味子",
+        "processing": "",
+        "dose": "各等分"
+      },
+      {
+        "name": "附子",
+        "processing": "炮，去皮脐",
+        "dose": "各等分"
+      },
+      {
+        "name": "巴戟",
+        "processing": "去心",
+        "dose": "各等分"
+      },
+      {
+        "name": "鹿茸",
+        "processing": "燎去毛，酥炙",
+        "dose": "各等分"
+      },
+      {
+        "name": "山茱萸",
+        "processing": "",
+        "dose": "各等分"
+      },
+      {
+        "name": "熟地黄",
+        "processing": "",
+        "dose": "各等分"
+      },
+      {
+        "name": "杜仲",
+        "processing": "制炒",
+        "dose": "各等分"
+      }
+    ],
+    "usage": "上锉散。每服四钱，水盏半，姜七片，盐少许，煎七分，去滓，食前服之。",
+    "indication": "治肾虚坐卧湿地，腰膝重着疼痛，腹胀满，濡泄无度，步行艰难，足痿清厥；甚则浮肿，面色不常，或筋骨并辟，目视KT KT，膈中咽痛。",
+    "sources": [
+      "https://daizhige.org/%E5%8C%BB%E8%97%8F/%E4%B8%89%E5%9B%A0%E6%9E%81%E4%B8%80%E7%97%85%E8%AF%81%E6%96%B9%E8%AE%BA.html"
+    ],
+    "confidence": "high"
+  },
+  "fuhe_tang": {
+    "name": "敷和汤",
+    "group": "六气·巳亥厥阴风木司天",
+    "herbs": [
+      {
+        "name": "半夏",
+        "processing": "汤洗",
+        "dose": "各半两"
+      },
+      {
+        "name": "枣子",
+        "processing": "",
+        "dose": "各半两"
+      },
+      {
+        "name": "五味子",
+        "processing": "",
+        "dose": "各半两"
+      },
+      {
+        "name": "枳实",
+        "processing": "麸炒",
+        "dose": "各半两"
+      },
+      {
+        "name": "茯苓",
+        "processing": "",
+        "dose": "各半两"
+      },
+      {
+        "name": "诃子",
+        "processing": "炮，去核",
+        "dose": "各半两"
+      },
+      {
+        "name": "干姜",
+        "processing": "炮",
+        "dose": "各半两"
+      },
+      {
+        "name": "橘皮",
+        "processing": "",
+        "dose": "各半两"
+      },
+      {
+        "name": "甘草",
+        "processing": "炙",
+        "dose": "各半两"
+      }
+    ],
+    "usage": "上为锉散。每服四钱，水盏半，煎七分，去滓，食前服。",
+    "modifications": "自大寒至春分，加鼠粘子一分；自春分至小满，加麦门冬（去心）、山药各一分；自小满至大暑，加紫菀一分；自大暑至秋分，加泽泻、山栀仁各一分；自秋分直至大寒，并依正方。",
+    "indication": "治巳亥之岁，厥阴风木司天，少阳相火在泉，病者中热，而反右胁下寒，耳鸣，泪出掉眩，燥湿相搏，民病黄瘅浮肿，时作瘟疠。",
+    "sources": [
+      "https://daizhige.org/%E5%8C%BB%E8%97%8F/%E4%B8%89%E5%9B%A0%E6%9E%81%E4%B8%80%E7%97%85%E8%AF%81%E6%96%B9%E8%AE%BA.html",
+      "https://ypk.39.net/f30698.html"
+    ],
+    "confidence": "high"
+  },
+  "_liuqiZhiFa": {
+    "太阳寒水": "用甘温以平水，酸苦以补火，抑其运气，扶其不胜。",
+    "阳明燥金": "宜咸寒以抑火，辛甘以助金，汗之，清之，散之，安其运气。",
+    "少阳相火": "宜咸寒平其上，辛温治其内，宜酸渗之，泄之，渍之，发之。",
+    "太阴湿土": "用酸以平其上，甘温治其下，以苦燥之，温之，甚则发之，泄之，赞其阳火，令御其寒。",
+    "少阴君火": "宜咸以平其上，苦热以治其内，咸以软之，苦以发之，酸以收之。",
+    "厥阴风木": "宜用辛凉平其上，咸寒调其下，畏火之气，无妄犯之。"
   }
 }

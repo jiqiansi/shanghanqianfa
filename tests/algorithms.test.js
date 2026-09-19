@@ -377,17 +377,48 @@ describe('五运受病起例（丁部三）', () => {
     expect(r.buxie.text).toBe('宜泻苦补辛');
     expect(r.buxie.xieOrgan).toBe('心');
     expect(r.buxie.buOrgan).toBe('肺');
-    expect(r.buxieInferred).toBe(true);
+    expect(r.buxie.confidence).toBe('high');
+    // 底本只此一例，故其「泻」侧另有运气学读法（泻咸补辛），一并返回
+    expect(r.buxieYunQi.text).toBe('宜泻咸补辛');
   });
 
-  test('未写明的生克关系不臆断补泻', () => {
-    // 找一个「比和」的例子：巳(木) + 干木 → 甲乙
-    const r = wuYunShouBing.wuYunShouBing('巳', '乙巳');
-    expect(r.relation).toBeDefined();
-    if (r.relation !== '克我（支克干）') {
-      expect(r.buxie).toBeNull();
-      expect(r.buxieNote).toContain('书中未写');
-    }
+  test('五类生克关系的补泻规则齐备（Q4）', () => {
+    // 克我：底本有例，confidence=high
+    expect(wuYunShouBing.buXieAdvice('金', '火').confidence).toBe('high');
+    expect(wuYunShouBing.buXieAdvice('金', '火').text).toBe('宜泻苦补辛');
+    // 我克：同类外推
+    expect(wuYunShouBing.buXieAdvice('金', '木').relation).toBe('我克（干克支）');
+    expect(wuYunShouBing.buXieAdvice('金', '木').confidence).toBe('medium');
+    expect(wuYunShouBing.buXieAdvice('金', '木').text).toMatch(/^宜泻.+补.+$/);
+    // 我生 / 生我：低置信外推，但仍给出建议
+    expect(wuYunShouBing.buXieAdvice('金', '水').confidence).toBe('low');
+    expect(wuYunShouBing.buXieAdvice('水', '金').confidence).toBe('low');
+    // 比和：不臆断
+    const bihe = wuYunShouBing.buXieAdvice('金', '金');
+    expect(bihe.relation).toBe('比和');
+    expect(bihe.text).toBeNull();
+    expect(bihe.needsConfirmation).toBe(true);
+    expect(bihe.basis).toContain('不作补泻判定');
+  });
+
+  test('补泻两套读法：底本字面法（默认）与运气学法', () => {
+    expect(wuYunShouBing.BUXIE_POLICY.benwei).toContain('底本字面法');
+    expect(wuYunShouBing.BUXIE_POLICY.yungi).toContain('运气学法');
+    // 克我：底本作泻苦补辛；运气学「抑胜扶不胜」作泻咸补辛（补相同、泻不同）
+    const benwei = wuYunShouBing.buXieAdvice('金', '火', 'benwei');
+    const yungi = wuYunShouBing.buXieAdvice('金', '火', 'yungi');
+    expect(benwei.text).toBe('宜泻苦补辛');
+    expect(yungi.text).toBe('宜泻咸补辛');
+    expect(benwei.bu).toBe(yungi.bu);
+    // 《三因方》卷五各气治法佐证：卯酉「咸寒以抑火，辛甘以助金」
+    expect(yungi.basis).toContain('抑其运气，扶其不胜');
+  });
+
+  test('底本例二同时给出两套读法（不一致时并列）', () => {
+    const r = wuYunShouBing.wuYunShouBing('丑', '甲子');
+    expect(r.buxie.text).toBe('宜泻苦补辛');
+    expect(r.buxieSame).toBe(false);
+    expect(r.buxieYunQi.text).toBe('宜泻咸补辛');
   });
 
   test('天盘为 12 宫完整加载', () => {

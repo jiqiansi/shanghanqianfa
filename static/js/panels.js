@@ -228,9 +228,12 @@
                     <div class="wy-step"><b>5</b> 天干五行 <b>${esc(r.ganWuXing)}</b> × 地支五行 <b>${esc(r.zhiWuXing)}</b> → <b>${esc(r.relation)}</b></div>
                 </div>
                 ${r.buxie
-                    ? `<div class="wy-buxie">${esc(r.buxie.text)}　<span class="wy-detail">${esc(r.buxie.detail)}</span></div>`
-                    : ''}
-                <div class="panel-note">${esc(r.buxieNote)}</div>`;
+                    ? `<div class="wy-buxie">${esc(r.buxie.text)}　<span class="wy-detail">${esc(r.buxie.detail)}</span></div>` +
+                      `<div class="wy-basis">依据（${esc(r.buxie.policy === 'benwei' ? '底本字面法' : '运气学法')}）：${esc(r.buxie.basis)}` +
+                      `　置信度 <b>${esc(r.buxie.confidence)}</b></div>` +
+                      (r.buxieYunQi ? `<div class="wy-alt">另一种读法（运气学「抑其运气，扶其不胜」）：<b>${esc(r.buxieYunQi.text)}</b>　${esc(r.buxieYunQi.detail)}</div>` : '')
+                    : `<div class="wy-none">本例属「${esc(r.relation)}」，底本与《三因方》均未给补泻，不作判定</div>`}
+                <div class="panel-note">补泻规则底本只给了「克我」一例（P148 庚金受午火克），其余四类按「抑胜扶不胜」外推，置信度见上。</div>`;
 
             // 12 宫加载图
             const DIZHI = ShanghanAlgorithms.wuYunShouBing.DIZHI;

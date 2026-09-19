@@ -123,6 +123,109 @@
         return '未知';
     }
 
+    /** 克「我」者（用于「抑胜」取味） */
+    function keMe(w) {
+        return Object.keys(KE).find(k => KE[k] === w) || null;
+    }
+
+    /**
+     * 补泻规则的两套读法（均可切换）。
+     *
+     * ── A. 本味法（benwei，默认）──
+     *   底本 P148 原文：「庚本属大肠燥金，午为少阴君火，金火相克，**宜泻苦补辛**。
+     *                    泻苦则，泻心。补辛则，补肺。」
+     *   即：泻**胜气**用胜气之本味（火→苦），补**不胜**用不胜之本味（金→辛）。
+     *   此读法与《辅行诀脏腑用药法要》「心：用咸补之，**苦泻之**」的泻法一致。
+     *
+     * ── B. 运气学法（yungi）──
+     *   《三因极一病证方论》卷五各气治法一律作「抑其运气，扶其不胜」，且：
+     *     辰戌「甘温以平水，酸苦以补火」   → 平水用土味(甘)，补火用火味(苦)
+     *     卯酉「咸寒以抑火，辛甘以助金」   → 抑火用水味(咸)，助金用金味(辛)
+     *     丑未「酸以平其上」               → 平土用木味(酸)
+     *     子午「咸以平其上」               → 平火用水味(咸)
+     *     巳亥「辛凉平其上，咸寒调其下」   → 平木用金味(辛)，调火用水味(咸)
+     *   即：泻/平/抑**胜气**用「克胜气者」之味，补/助**不胜**用其本味。
+     *   按此读法，底本例应作「泻**咸**补辛」。
+     *
+     * 两读法在「补」的一侧完全一致（都以本味补不胜），仅「泻」的一侧不同，
+     * 分野在于：泻是用「胜气之本味」还是「克胜气者之味」。
+     * 底本只给了「克我」一例，故默认取能与该例逐字吻合的 A；其余四类关系
+     * 底本无例，按运气学「抑胜扶不胜」作自洽外推（外推项已标 confidence）。
+     *
+     * @see docs/OPEN_QUESTIONS.md Q4 / Q13
+     */
+    const BUXIE_POLICY = {
+        benwei: '底本字面法：泻胜气用其本味、补不胜用其本味（与 P148 例逐字吻合）',
+        yungi: '运气学法：泻/平胜气用「克胜气者」之味、补不胜用其本味（据《三因方》卷五各气治法）'
+    };
+
+    /**
+     * 求补泻建议。
+     * @param {string} ganWuXing 天干五行
+     * @param {string} zhiWuXing 地支五行
+     * @param {'benwei'|'yungi'} [policy] 默认 benwei
+     * @returns {object}
+     */
+    function buXieAdvice(ganWuXing, zhiWuXing, policy) {
+        const mode = policy === 'yungi' ? 'yungi' : 'benwei';
+        const relation = wuxingRelation(ganWuXing, zhiWuXing);
+
+        // 判定「胜气 / 不胜」
+        let sheng = null, buSheng = null;   // 胜气、不胜
+        let basis = '', confidence = 'medium';
+        if (relation === '克我（支克干）') {
+            sheng = zhiWuXing; buSheng = ganWuXing;
+            basis = 'P148 例二（庚金受午火克 → 泻苦补辛）：支克干，支为胜、干为不胜';
+            confidence = 'high';
+        } else if (relation === '我克（干克支）') {
+            sheng = ganWuXing; buSheng = zhiWuXing;
+            basis = '与 P148 例二同类（相克），角色对调；底本无此例，属同类外推';
+            confidence = 'medium';
+        } else if (relation === '我生（干生支）') {
+            // 干泄于支 → 支受益而盛、干泄而虚
+            sheng = zhiWuXing; buSheng = ganWuXing;
+            basis = '干生支：干泄气、支受益。按「抑胜扶不胜」外推为泻支补干；底本无例';
+            confidence = 'low';
+        } else if (relation === '生我（支生干）') {
+            sheng = ganWuXing; buSheng = zhiWuXing;
+            basis = '支生干：支泄气、干受益。按「抑胜扶不胜」外推为泻干补支；底本无例';
+            confidence = 'low';
+        } else if (relation === '比和') {
+            basis = '比和（同气）：无胜无不胜，底本与《三因方》均未给补泻，本模块不作补泻判定';
+            confidence = 'low';
+        }
+
+        if (!sheng) {
+            return {
+                policy: mode, relation: relation, sheng: null, buSheng: null,
+                xie: null, bu: null, text: null, detail: null,
+                basis: basis, confidence: confidence, needsConfirmation: true
+            };
+        }
+
+        const xieWei = mode === 'yungi' ? WU_WEI[keMe(sheng)] : WU_WEI[sheng];
+        const buWei = WU_WEI[buSheng];
+        const xieOrgan = WEI_ORGAN[xieWei];
+        const buOrgan = WEI_ORGAN[buWei];
+        return {
+            policy: mode,
+            relation: relation,
+            sheng: sheng,
+            buSheng: buSheng,
+            xie: xieWei,
+            bu: buWei,
+            xieOrgan: xieOrgan,
+            buOrgan: buOrgan,
+            text: `宜泻${xieWei}补${buWei}`,
+            detail: `泻${xieWei}则泻${xieOrgan}，补${buWei}则补${buOrgan}`,
+            basis: basis + (mode === 'yungi'
+                ? '；泻味取「克胜气者」之味，据《三因方》卷五各气治法「抑其运气，扶其不胜」'
+                : '；泻味取胜气本味，与《辅行诀》「心：苦泻之」一致'),
+            confidence: confidence,
+            needsConfirmation: confidence !== 'high'
+        };
+    }
+
     /**
      * 五运受病起例（杂病）。
      *
@@ -157,31 +260,14 @@
         const ganSteps = (DIZHI.indexOf(shouBingZhi) - DIZHI.indexOf('寅') + 12) % 12;
         const shouBingGan = TIANGAN[(TIANGAN.indexOf(yinGan) + ganSteps) % 10];
 
-        // 第 5 步：天干五行 vs 地支五行 → 生克与补泻
+        // 第 5 步：天干五行 vs 地支五行 → 生克与补泻（两套读法，默认底本字面法）
         const ganWuXing = GAN_WUXING[shouBingGan];
         const zhiWuXing = ZHI_WUXING[shouBingZhi];
         const relation = wuxingRelation(ganWuXing, zhiWuXing);
-
-        let buxie = null;
-        let buxieInferred = false;
-        let buxieNote;
-        if (relation === '克我（支克干）') {
-            // P148 例二：庚金受午火克 → 宜泻苦补辛；泻苦则泻心，补辛则补肺
-            const xieWei = WU_WEI[zhiWuXing];
-            const buWei = WU_WEI[ganWuXing];
-            buxie = {
-                xie: xieWei, bu: buWei,
-                xieOrgan: WEI_ORGAN[xieWei], buOrgan: WEI_ORGAN[buWei],
-                text: `宜泻${xieWei}补${buWei}`,
-                detail: `泻${xieWei}则泻${WEI_ORGAN[xieWei]}，补${buWei}则补${WEI_ORGAN[buWei]}`
-            };
-            buxieInferred = true;
-            buxieNote = '按 P148 例二（庚金受午火克 → 泻苦补辛）的规则外推；' +
-                        '「克我 → 泻克者之味、补本行之味」书中只此一例，属归纳，需人工确认。';
-        } else {
-            buxieNote = `书中只写了「支克干」一类的补泻（P148 例二）；本例属「${relation}」，` +
-                        '书中未写，故不作补泻判定，需人工确认。';
-        }
+        const buxie = buXieAdvice(ganWuXing, zhiWuXing, 'benwei');
+        const buxieYunQi = buXieAdvice(ganWuXing, zhiWuXing, 'yungi');
+        // 两读法若一致（补相同、泻相同），就不再并列展示
+        const buxieSame = buxie.xie === buxieYunQi.xie && buxie.bu === buxieYunQi.bu;
 
         return {
             // 输入
@@ -205,13 +291,16 @@
             zhiWuXing: zhiWuXing,
             relation: relation,
             buxie: buxie,
-            buxieInferred: buxieInferred,
-            buxieNote: buxieNote,
+            buxieYunQi: buxieSame ? null : buxieYunQi,
+            buxieSame: buxieSame,
+            buxiePolicy: BUXIE_POLICY,
             // 存疑
             needsConfirmation: [
                 'P147「从此处起本命（得病日地支）」的括注与例一/例二矛盾；' +
                 '两例均用**年命地支**，本实现从例。',
-                '五运受病与六气受病如何取舍、如何合用，书中只说「可以结合但不能混淆」。'
+                '五运受病与六气受病如何取舍、如何合用，书中只说「可以结合但不能混淆」。',
+                '补泻规则底本只给了「克我」一例；其余四类关系按「抑胜扶不胜」外推，' +
+                '见 buxie.basis / buxie.confidence。'
             ]
         };
     }
@@ -227,7 +316,9 @@
         WEI_ORGAN,
         WU_HU_DUN,
         VERSES,
+        BUXIE_POLICY,
         wuxingRelation,
+        buXieAdvice,
         wuYunShouBing
     };
 });

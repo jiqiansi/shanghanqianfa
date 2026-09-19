@@ -391,12 +391,62 @@
                 "yun": "金",
                 "type": "不及",
                 "indication": "咳喘。肩背痛；流鼻涕；血便；心痛；口疮（火克金）等",
-                "herbs": null,
-                "usage": null,
+                "herbs": [
+                        {
+                                "name": "紫菀茸",
+                                "processing": "",
+                                "dose": "各等分"
+                        },
+                        {
+                                "name": "白芷",
+                                "processing": "",
+                                "dose": "各等分"
+                        },
+                        {
+                                "name": "人参",
+                                "processing": "",
+                                "dose": "各等分"
+                        },
+                        {
+                                "name": "甘草",
+                                "processing": "炙",
+                                "dose": "各等分"
+                        },
+                        {
+                                "name": "黄芪",
+                                "processing": "",
+                                "dose": "各等分"
+                        },
+                        {
+                                "name": "地骨皮",
+                                "processing": "",
+                                "dose": "各等分"
+                        },
+                        {
+                                "name": "杏仁",
+                                "processing": "去皮尖",
+                                "dose": "各等分"
+                        },
+                        {
+                                "name": "桑白皮",
+                                "processing": "炙",
+                                "dose": "各等分"
+                        }
+                ],
+                "usage": "上锉散。每服四钱，水盏半，枣一枚，姜三片，煎七分，去滓，食前服之。",
                 "verse": null,
                 "theoryText": "《素问·气交变大论》云：“岁金不及，炎火乃行。”金不及，火乘之，木侮之。理论上考虑心、肺、肝，泻火、扶金、柔木。因“炎火乃行”，故以泻火为要。",
                 "sourcePage": "P142",
-                "ocrFlags": null
+                "ocrFlags": null,
+                "nameInSource": null,
+                "alsoKnownAs": null,
+                "modification": null,
+                "indicationFromSanYin": "治肺虚感热，咳嗽喘满，自汗衄血，肩背瞀重，血便注下；或脑户连囟顶痛，发热口疮，心痛。",
+                "compositionSources": [
+                        "https://daizhige.org/%E5%8C%BB%E8%97%8F/%E4%B8%89%E5%9B%A0%E6%9E%81%E4%B8%80%E7%97%85%E8%AF%81%E6%96%B9%E8%AE%BA.html"
+                ],
+                "compositionConfidence": "high",
+                "compositionNote": null
         },
         {
                 "id": "wuyun-07",
@@ -531,12 +581,57 @@
                 "yun": "水",
                 "type": "不及",
                 "indication": "肾虚；腰膝疼；脾胃病（土克水）等",
-                "herbs": null,
-                "usage": null,
+                "herbs": [
+                        {
+                                "name": "五味子",
+                                "processing": "",
+                                "dose": "各等分"
+                        },
+                        {
+                                "name": "附子",
+                                "processing": "炮，去皮脐",
+                                "dose": "各等分"
+                        },
+                        {
+                                "name": "巴戟",
+                                "processing": "去心",
+                                "dose": "各等分"
+                        },
+                        {
+                                "name": "鹿茸",
+                                "processing": "燎去毛，酥炙",
+                                "dose": "各等分"
+                        },
+                        {
+                                "name": "山茱萸",
+                                "processing": "",
+                                "dose": "各等分"
+                        },
+                        {
+                                "name": "熟地黄",
+                                "processing": "",
+                                "dose": "各等分"
+                        },
+                        {
+                                "name": "杜仲",
+                                "processing": "制炒",
+                                "dose": "各等分"
+                        }
+                ],
+                "usage": "上锉散。每服四钱，水盏半，姜七片，盐少许，煎七分，去滓，食前服之。",
                 "verse": null,
                 "theoryText": "《素问·气交变大论》云：“岁水不及，湿乃大行。”水不及，土乘之，火侮之。理论上考虑脾、肾、心，燥土、温水、泻火。因湿乃大行，故以燥土为主。",
                 "sourcePage": "P142",
-                "ocrFlags": null
+                "ocrFlags": null,
+                "nameInSource": null,
+                "alsoKnownAs": null,
+                "modification": null,
+                "indicationFromSanYin": "治肾虚坐卧湿地，腰膝重着疼痛，腹胀满，濡泄无度，步行艰难，足痿清厥；甚则浮肿，面色不常，或筋骨并辟，目视KT KT，膈中咽痛。",
+                "compositionSources": [
+                        "https://daizhige.org/%E5%8C%BB%E8%97%8F/%E4%B8%89%E5%9B%A0%E6%9E%81%E4%B8%80%E7%97%85%E8%AF%81%E6%96%B9%E8%AE%BA.html"
+                ],
+                "compositionConfidence": "high",
+                "compositionNote": null
         },
         {
                 "id": "wuyun-10",
@@ -1273,8 +1368,54 @@
                 "zaiquan": "少阳相火",
                 "zaiquanBranches": "寅申",
                 "indication": "中热右胁痛耳鸣聋黄疽感冒",
-                "herbs": null,
-                "usage": null,
+                "herbs": [
+                        {
+                                "name": "半夏",
+                                "processing": "汤洗",
+                                "dose": "各半两"
+                        },
+                        {
+                                "name": "枣子",
+                                "processing": "",
+                                "dose": "各半两"
+                        },
+                        {
+                                "name": "五味子",
+                                "processing": "",
+                                "dose": "各半两"
+                        },
+                        {
+                                "name": "枳实",
+                                "processing": "麸炒",
+                                "dose": "各半两"
+                        },
+                        {
+                                "name": "茯苓",
+                                "processing": "",
+                                "dose": "各半两"
+                        },
+                        {
+                                "name": "诃子",
+                                "processing": "炮，去核",
+                                "dose": "各半两"
+                        },
+                        {
+                                "name": "干姜",
+                                "processing": "炮",
+                                "dose": "各半两"
+                        },
+                        {
+                                "name": "橘皮",
+                                "processing": "",
+                                "dose": "各半两"
+                        },
+                        {
+                                "name": "甘草",
+                                "processing": "炙",
+                                "dose": "各半两"
+                        }
+                ],
+                "usage": "上为锉散。每服四钱，水盏半，煎七分，去滓，食前服。",
                 "modification": "大寒至春分加鼠粘八分。春分至小满加麦门冬、山药各三钱。小满至大暑加紫苑三分。大暑至秋分加泽泻、山棱仁各五钱。秋分至大寒用原方。",
                 "modificationItems": [
                         {
@@ -1342,7 +1483,17 @@
                         "「紫苑」当作「紫菀」",
                         "「山棱仁」药名可疑",
                         "「鼠粘」当为「鼠粘子」之省"
-                ]
+                ],
+                "nameInSource": null,
+                "alsoKnownAs": null,
+                "modificationFromSanYin": "自大寒至春分，加鼠粘子一分；自春分至小满，加麦门冬（去心）、山药各一分；自小满至大暑，加紫菀一分；自大暑至秋分，加泽泻、山栀仁各一分；自秋分直至大寒，并依正方。",
+                "indicationFromSanYin": "治巳亥之岁，厥阴风木司天，少阳相火在泉，病者中热，而反右胁下寒，耳鸣，泪出掉眩，燥湿相搏，民病黄瘅浮肿，时作瘟疠。",
+                "compositionSources": [
+                        "https://daizhige.org/%E5%8C%BB%E8%97%8F/%E4%B8%89%E5%9B%A0%E6%9E%81%E4%B8%80%E7%97%85%E8%AF%81%E6%96%B9%E8%AE%BA.html",
+                        "https://ypk.39.net/f30698.html"
+                ],
+                "compositionConfidence": "high",
+                "compositionNote": null
         }
 ];
 
@@ -1419,6 +1570,6 @@
         /** 底本是否给出方剂组成 —— 底本为 false，组成由本项目据《三因方》补全 */
         SOURCE_HAS_HERBS: false,
         /** 本项目是否已把 16 方组成补全 */
-        HAS_HERBS: false
+        HAS_HERBS: true
     };
 });

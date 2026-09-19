@@ -1717,3 +1717,23 @@ footer {
     font-size: 0.82rem;
     color: #9ab8a9;
 }
+
+/* 五运受病 · 补泻依据与两读法 */
+.wy-basis,
+.wy-alt {
+    font-size: 0.8rem;
+    line-height: 1.7;
+    color: #6b8a7a;
+    padding: 6px 0;
+}
+
+.wy-alt {
+    color: #7a6a3a;
+    border-top: 1px dashed #e0d5a8;
+}
+
+.wy-none {
+    font-size: 0.86rem;
+    color: #9ab8a9;
+    padding: 6px 0;
+}
