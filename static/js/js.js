@@ -42,6 +42,18 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
     
+    /**
+     * 读取「太阳卯日/戌日取号策略」下拉框的值。
+     * tubiao（默认）= 以书后半部分 P111＋四张太阳病附表为准（卯→坎、戌→廉）；
+     * juan10 = 以卷十痉/湿/喝三特例为准。
+     * 详见 shanghanCore.prefixTaiyang 注释与 docs/OPEN_QUESTIONS.md Q3。
+     */
+    function taiyangPolicy() {
+        const el = document.getElementById('taiyang-policy');
+        return el ? el.value : 'tubiao';
+    }
+    window.getTaiyangPolicy = taiyangPolicy;
+
     const calculateBtn = document.getElementById('calculate-btn');
     if (calculateBtn) {
         calculateBtn.addEventListener('click', function () { calculatePan(); });
@@ -85,7 +97,8 @@ document.addEventListener('DOMContentLoaded', function() {
         const nianmingGanZhi = yearGan + yearZhi;
         const dayGanZhi = dayGan + dayZhi;
         
-        const result = ShanghanCore.calculate(nianmingGanZhi, dayGanZhi, gender);
+        const result = ShanghanCore.calculate(nianmingGanZhi, dayGanZhi, gender,
+            { taiyangSpecialPolicy: taiyangPolicy() });
         
         document.querySelector('.pan-section').classList.remove('hidden');
         document.querySelector('.result-section').classList.remove('hidden');

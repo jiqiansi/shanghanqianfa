@@ -57,6 +57,12 @@
         }
         window.__activatePanTab = activateTab;
 
+        /** 太阳特例策略（与 js.js 同源，读同一个下拉框） */
+        function taiyangPolicy() {
+            const el = $('taiyang-policy');
+            return el ? el.value : 'tubiao';
+        }
+
         // ---------- 读取当前输入 ----------
         function readInputs() {
             const nianmingGanZhi = $('year-gan').value + $('year-zhi').value;
@@ -129,7 +135,9 @@
         function renderJingShiHe(inp) {
             const host = $('jsh-result');
             if (!host) return;
-            const base = ShanghanCore.calculate(inp.nianmingGanZhi, inp.dayGanZhi, inp.gender);
+            const policy = taiyangPolicy();
+            const base = ShanghanCore.calculate(inp.nianmingGanZhi, inp.dayGanZhi, inp.gender,
+                { taiyangSpecialPolicy: policy });
             const pos = ShanghanCore.getDipanPosition(base.siTian);
             const seenZhi = base.tian1[pos];
             const seenGan = base.tian2[pos];
@@ -157,7 +165,14 @@
                        </div>`
                     : `<div class="jsh-miss">未入霍乱/劳复范围：${esc(h.reason)}</div>`;
             }
-            html += `<div class="jsh-seen">司天 <b>${esc(base.siTian)}</b> · 上见 <b>${esc(seenZhi)}</b> · 天盘天干 <b>${esc(seenGan)}</b></div>`;
+            html += `<div class="jsh-seen">司天 <b>${esc(base.siTian)}</b> · 上见 <b>${esc(seenZhi)}</b> · 天盘天干 <b>${esc(seenGan)}</b>　·　当前主药号 <b>${esc(base.yaohao)}</b></div>`;
+
+            // 并列展示另一种策略下的读法，让矛盾透明可查
+            const other = policy === 'tubiao' ? 'juan10' : 'tubiao';
+            const otherBase = ShanghanCore.calculate(inp.nianmingGanZhi, inp.dayGanZhi, inp.gender,
+                { taiyangSpecialPolicy: other });
+            html += `<div class="jsh-alt">另一种策略（${other === 'tubiao' ? '后半部分/坎廉' : '卷十/痉湿喝'}）下主药号为 <b>${esc(otherBase.yaohao)}</b>；` +
+                    `两者不同时说明本例正落在底本前后矛盾之处（见 docs/OPEN_QUESTIONS.md Q3）。</div>`;
             host.innerHTML = html;
 
             $('jsh-law').innerHTML =
@@ -320,6 +335,19 @@
             const el = $(id);
             if (el) el.addEventListener('change', function () { setTimeout(refreshAll, 0); });
         });
+        // 切换取号策略：持久化并整盘重算（主线由 js.js 的 calculatePan 负责）
+        const policyEl = $('taiyang-policy');
+        if (policyEl) {
+            try {
+                const saved = localStorage.getItem('taiyangPolicy');
+                if (saved) policyEl.value = saved;
+            } catch (e) { /* localStorage 不可用时忽略 */ }
+            policyEl.addEventListener('change', function () {
+                try { localStorage.setItem('taiyangPolicy', this.value); } catch (e) { /* ignore */ }
+                const btn = $('calculate-btn');
+                if (btn) btn.click(); else refreshAll();
+            });
+        }
         // 首次进入即渲染一次
         setTimeout(refreshAll, 0);
     });

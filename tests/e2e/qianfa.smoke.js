@@ -212,6 +212,34 @@ async function main() {
         assert(t.includes('霍丁'), '未见霍丁');
     });
 
+    console.log('\n【6】太阳取号策略开关（Q3：底本前后矛盾的可切换默认值）');
+    check('策略下拉存在且默认为「以书后半部分为准」', () => {
+        const el = doc.getElementById('taiyang-policy');
+        assert(el, '缺少 #taiyang-policy');
+        assertEqual(el.value, 'tubiao');
+    });
+    check('申猴乙卯日：附表策略得坎壬，卷十策略得痉字辈（不同即落在矛盾处）', () => {
+        doc.getElementById('year-zhi').value = '申';
+        doc.getElementById('day-gan').value = '乙';
+        doc.getElementById('day-zhi').value = '卯';
+        doc.getElementById('calculate-btn').click();
+        assertEqual(doc.getElementById('yaohao').textContent, '坎壬');
+
+        const el = doc.getElementById('taiyang-policy');
+        el.value = 'juan10';
+        el.dispatchEvent(new win.Event('change', { bubbles: true }));
+        const after = doc.getElementById('yaohao').textContent;
+        assert(after !== '坎壬', '切到卷十策略后药号应改变');
+        assert(/^痉/.test(after), '卷十策略下应得痉字号，实际 ' + after);
+
+        el.value = 'tubiao';
+        el.dispatchEvent(new win.Event('change', { bubbles: true }));
+        assertEqual(doc.getElementById('yaohao').textContent, '坎壬');
+    });
+    check('痉湿喝盘并列展示另一种策略的主药号', () => {
+        assert(doc.querySelector('#jsh-result .jsh-alt'), '缺少 .jsh-alt 对照行');
+    });
+
     dom.window.close();
 
     console.log('\n──────────────────────────────');

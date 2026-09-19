@@ -393,6 +393,14 @@
                 <!-- ========= 痉湿喝盘 ========= -->
                 <div class="pan-panel" id="pan-jingshihe">
                     <h2><i class="fas fa-temperature-high"></i> 痉湿喝盘（卷十 · 太阳证三特例）</h2>
+                    <div class="policy-bar">
+                        <label for="taiyang-policy"><i class="fas fa-balance-scale"></i> 太阳卯日/戌日取号策略：</label>
+                        <select id="taiyang-policy">
+                            <option value="tubiao">以书后半部分为准（卯→坎字号、戌→廉字号）</option>
+                            <option value="juan10">以卷十特例为准（卯→痉/湿、戌→喝）</option>
+                        </select>
+                        <span class="policy-hint">底本前后矛盾：P111 与四张太阳病附表判卯日为下太阳坎字号，卷十判为痉/湿。默认取后者（红线：以后半部分为准）。</span>
+                    </div>
                     <div class="jsh-result" id="jsh-result"></div>
                     <div class="jsh-law" id="jsh-law"></div>
                 </div>
