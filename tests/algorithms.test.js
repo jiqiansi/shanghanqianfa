@@ -225,23 +225,29 @@ describe('病传推算（卷十三）', () => {
     expect(r.sequence.map(s => s.ganZhi)).toEqual(['乙酉', '甲申', '癸未', '壬午', '辛巳', '庚辰']);
   });
 
-  test('例一 逐日药号：11/12 与书中吻合（第3天为书中自相矛盾处）', () => {
-    const r = bingChuan.bingChuan('乙亥', '甲子', 'male');
-    expect(r.sequence.map(s => s.yaohao)).toEqual(['金乙', '纪甲', '母乙', '人壬', '坤辛', '日庚']);
-    // 书中第 3 天作「太阴母一号（母甲）」，与 P056 规则、P131 附表、例二串抄三重反证矛盾
-    expect(r.resolvedBookErrors[0].adopted).toBe(true);
-    expect(r.resolvedBookErrors[0].evidence).toHaveLength(3);
-    expect(bingChuan.RESOLVED_BOOK_ERRORS[0].correction).toContain('母乙');
-    expect(r.knownIssues.join()).toContain('母乙');
+  test('两例逐日药号 12/12 与书中完全一致', () => {
+    const r1 = bingChuan.bingChuan('乙亥', '甲子', 'male');
+    expect(r1.sequence.map(s => s.yaohao)).toEqual(bingChuan.REGRESSION['乙亥|甲子']);
+    const r2 = bingChuan.bingChuan('己亥', '乙丑', 'female');
+    expect(r2.sequence.map(s => s.yaohao)).toEqual(bingChuan.REGRESSION['己亥|乙丑']);
+    expect(r1.sequence.map(s => s.yaohao)).toEqual(['金乙', '纪甲', '母甲', '人壬', '坤辛', '日庚']);
+    expect(r2.sequence.map(s => s.yaohao)).toEqual(['母甲', '纪戊', '木己', '廉庚', '乾辛', '天壬']);
   });
 
-  test('例一第 3 天采用母乙：由 P131 附表「未日 → 母二号」反证', () => {
+  test('太阴母字号在病传中用「天干定数循环归证」（原书传本明文）', () => {
+    // 癸（第10干）→ 母甲；丁（第4干）→ 母甲
+    expect(bingChuan.muZiHaoZhengWei('癸')).toBe('母甲');
+    expect(bingChuan.muZiHaoZhengWei('丁')).toBe('母甲');
+    expect(bingChuan.muZiHaoZhengWei('甲')).toBe('母甲');
+    expect(bingChuan.muZiHaoZhengWei('乙')).toBe('母乙');
+    expect(bingChuan.muZiHaoZhengWei('丙')).toBe('母丙');
+    expect(bingChuan.muZiHaoZhengWei('戊')).toBe('母乙');
+    expect(bingChuan.muZiHaoZhengWei('己')).toBe('母丙');
+    // 例一第三天（未日、癸干）：底本作「太阴母一号，桂枝汤」= 母甲
     const r = bingChuan.bingChuan('乙亥', '甲子', 'male');
-    const day3 = r.sequence[2];
-    expect(day3.zhi).toBe('未');
-    expect(day3.yaohao).toBe('母乙');
-    // 得病日地支未 ∈ 巳午未申 → 太阴母字号乙证（P112）
-    expect(['巳', '午', '未', '申']).toContain(day3.zhi);
+    expect(r.sequence[2].zhi).toBe('未');
+    expect(r.sequence[2].yaohao).toBe('母甲');
+    expect(r.knownIssues.join()).toContain('循环归证');
   });
 
   test('例二 女 己亥年生人 乙丑日得病：落宫丁未（太阴母甲），顺传', () => {
