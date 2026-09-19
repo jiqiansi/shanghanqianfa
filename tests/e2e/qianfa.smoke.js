@@ -235,6 +235,33 @@ async function main() {
         assert(t.includes('霍丁'), '未见霍丁');
     });
 
+    console.log('\n【5.5】右下角悬浮按钮不得重叠');
+    check('案例按钮与 AI 对话按钮位置不冲突', () => {
+        const qf = doc.getElementById('qf-float-btn');
+        const ai = doc.getElementById('aiChatBtn');
+        assert(qf, '缺少案例悬浮按钮 #qf-float-btn（notebook.js）');
+        assert(ai, '缺少 AI 对话按钮 #aiChatBtn');
+        // jsdom 无布局引擎，改比对会影响定位的内联样式是否相同
+        const pick = (el) => {
+            const st = el.style;
+            const cs = win.getComputedStyle(el);
+            return {
+                bottom: st.bottom || cs.bottom,
+                right: st.right || cs.right,
+                zIndex: st.zIndex || cs.zIndex
+            };
+        };
+        const a = pick(qf);
+        const b = pick(ai);
+        assert(!(a.bottom === b.bottom && a.right === b.right),
+            `两个悬浮按钮位置完全相同（bottom:${b.bottom} right:${b.right}），会互相遮挡`);
+        // 面板打开时也不应盖住案例按钮
+        const panel = doc.getElementById('aiChatPanel');
+        assert(panel, '缺少 AI 对话面板');
+        const pb = panel.style.bottom;
+        assert(parseFloat(pb) > parseFloat(b.bottom), 'AI 面板应位于 AI 按钮上方');
+    });
+
     console.log('\n【6】太阳两层并存模型（Q3：不再切换，两层同时显示）');
     check('已无取号策略下拉（按用户决定去掉开关）', () => {
         assert(!doc.getElementById('taiyang-policy'), '不应再有 #taiyang-policy');
