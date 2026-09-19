@@ -1749,3 +1749,18 @@ footer {
 .jsh-layer b {
     color: #2c6e49;
 }
+
+/* 两感症歌徽标 / 欲解时条文号 */
+.lg-pair {
+    background: #fdf3e0;
+    color: #8a6a1a;
+}
+
+.yj-tiaowen {
+    display: inline-block;
+    padding: 2px 8px;
+    background: #eef3fa;
+    border-radius: 10px;
+    font-size: 0.76rem;
+    color: #3b4fa0;
+}

@@ -100,6 +100,42 @@
         '季': { zhi: ['辰', '戌', '丑', '未'], gong: '辰' }
     };
 
+    /**
+     * ★《伤寒钤法·论两感症歌》的两感配对表（**原书明文**）
+     *
+     *   子不宜戌，丑破酉嫌，寅逢巳是，卯愁未缠，辰最怕午，申忧亥占。
+     *   （元·马宗素《伤寒钤法》传本）
+     *
+     * 六组恰好覆盖十二地支，且**底本卷十一的两个算例逐条命中**：
+     *   例一 戊子鼠年庚辰日 —— 落宫戌、合经子 → 「**子不宜戌**」✓
+     *   例二 丁未羊年庚子日 —— 落宫巳、合经寅 → 「**寅逢巳是**」✓
+     *
+     * 说明：底本把例二的「寅－巳」再解释为「相刑格局」，但歌诀六组中
+     * 只有寅巳申属三刑，其余五组并非相刑 —— 故**相刑不是两感判定条件**，
+     * 只是底本对其中一组的附注。本模块以本表为判据，相刑另作标记。
+     */
+    const LIANG_GAN_PAIRS = [
+        { a: '子', b: '戌', verse: '子不宜戌' },
+        { a: '丑', b: '酉', verse: '丑破酉嫌' },
+        { a: '寅', b: '巳', verse: '寅逢巳是' },
+        { a: '卯', b: '未', verse: '卯愁未缠' },
+        { a: '辰', b: '午', verse: '辰最怕午' },
+        { a: '申', b: '亥', verse: '申忧亥占' }
+    ];
+
+    /**
+     * 查两支是否构成《论两感症歌》中的两感配对。
+     * @returns {{matched:boolean, verse:(string|null)}}
+     */
+    function liangGanPair(zhiA, zhiB) {
+        for (const p of LIANG_GAN_PAIRS) {
+            if ((p.a === zhiA && p.b === zhiB) || (p.a === zhiB && p.b === zhiA)) {
+                return { matched: true, verse: p.verse };
+            }
+        }
+        return { matched: false, verse: null };
+    }
+
     /** 地支相刑（寅巳申三刑 / 丑戌未三刑 / 子卯相刑 / 辰午酉亥自刑） */
     const XING_GROUPS = [
         ['寅', '巳', '申'],
@@ -121,6 +157,8 @@
 
     const VERSES = {
         definition: '两感者，三阳为表，三阴为里，表里同病，即两感。',
+        pairSong: '子不宜戌，丑破酉嫌，寅逢巳是，卯愁未缠，辰最怕午，申忧亥占。' +
+                  '（《伤寒钤法·论两感症歌》）',
         qiJu: '四孟日、四季日起步从辰宫，四仲日起步从巳宫。',
         fuYin: '天地伏吟事往复，病情反复当勤治。',
         jingYao: '肾与膀胱两感伤，心与小肠表里乡，胞络三焦俱是火，肺与大肠不为良，' +
@@ -180,6 +218,9 @@
         // 伏吟：天地盘地支加载相同（书中以结果干支与年命干支相同为标志）
         const isFuYin = (bGan && bZhi) ? (bGan + bZhi === nianmingGanZhi) : false;
 
+        // ★《论两感症歌》配对（原书明文判据）
+        const pair = (aZhi && bZhi) ? liangGanPair(aZhi, bZhi) : { matched: false, verse: null };
+
         return {
             nianmingGanZhi: nianmingGanZhi,
             dayGanZhi: dayGanZhi,
@@ -198,6 +239,8 @@
             liangGanInfo: bInfo,
             // C 判定
             isLiangGan: isLiangGan,
+            pairMatched: pair.matched,
+            pairVerse: pair.verse,
             isFuYin: isFuYin,
             isXing: (aZhi && bZhi) ? isXing(aZhi, bZhi) : false,
             summary: aInfo && bInfo
@@ -205,9 +248,12 @@
                   (isLiangGan ? '，互为表里 → 两感' : '，非表里 → 不成两感')
                 : '推算不完整',
             notes: [
-                '两感判定（互为表里）由书中两例归纳，原文未形式化。',
-                '两感成立后的方剂/药号映射，书中未写。',
-                '「子不宜戌」出处不明，本模块不据此判定。'
+                '两感判据采用《伤寒钤法·论两感症歌》的六组配对口诀（原书明文），' +
+                '底本两例逐条命中。',
+                '「互为表里」是这六组配对的本质（太阳↔少阴、阳明↔太阴、少阳↔厥阴）。',
+                '相刑不是判定条件：歌诀六组中仅寅巳申属三刑，其余五组非刑，' +
+                '底本把例二注为「相刑格局」属对其中一组的附注。',
+                '两感成立后的方剂/药号映射，底本卷十一未写。'
             ]
         };
     }
@@ -220,6 +266,8 @@
         QI_JU,
         VERSES,
         TREATMENT_NOTE,
+        LIANG_GAN_PAIRS,
+        liangGanPair,
         getCategory,
         isXing,
         liangGan

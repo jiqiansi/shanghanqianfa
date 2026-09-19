@@ -106,6 +106,7 @@
             body.innerHTML =
                 `<span class="lg-badge ${r.isLiangGan ? 'lg-yes' : 'lg-no'}">` +
                 `${r.isLiangGan ? '两感成立' : '未成两感'}</span>` +
+                (r.pairMatched ? `<span class="lg-badge lg-pair">两感症歌：${esc(r.pairVerse)}</span>` : '') +
                 (r.isFuYin ? '<span class="lg-badge lg-fuyin">伏吟格局</span>' : '') +
                 (r.isXing ? '<span class="lg-badge lg-xing">相刑格局</span>' : '') +
                 `<div class="lg-summary-text">${esc(r.summary)}</div>`;
@@ -127,8 +128,10 @@
                 <div class="lg-kv"><span>六经</span><b>${esc(infoB.liujing || '')}</b></div>`;
 
             $('lianggan-verse').innerHTML =
-                `<div class="verse-line">${esc(ShanghanAlgorithms.liangGan.VERSES.jingYao)}</div>` +
-                (r.isFuYin ? `<div class="verse-line">${esc(ShanghanAlgorithms.liangGan.VERSES.fuYin)}</div>` : '');
+                `<div class="verse-line"><b>两感症歌：</b>${esc(ShanghanAlgorithms.liangGan.VERSES.pairSong)}</div>` +
+                `<div class="verse-line"><b>精华指要：</b>${esc(ShanghanAlgorithms.liangGan.VERSES.jingYao)}</div>` +
+                (r.isFuYin ? `<div class="verse-line"><b>伏吟：</b>${esc(ShanghanAlgorithms.liangGan.VERSES.fuYin)}</div>` : '') +
+                `<div class="verse-line"><b>治法参考：</b>${esc(ShanghanAlgorithms.liangGan.TREATMENT_NOTE)}</div>`;
         }
 
         // ================= 痉湿喝盘 =================
@@ -283,6 +286,7 @@
                        <span class="yj-jing">${esc(r.jing)}经</span>
                        <span class="yj-hours">${r.hours.map((h, i) => `<span class="yj-hour">${esc(h)}<small>${esc((r.hourClocks || [])[i] || '')}</small></span>`).join('')}<span class="yj-suffix">时欲解</span></span>
                        <span class="yj-clock">${esc(r.clock || '')}</span>
+                       ${r.tiaowen ? `<span class="yj-tiaowen">《伤寒论》第 ${esc(r.tiaowen)} 条</span>` : ''}
                    </div>
                    <div class="yj-verse">${esc(r.verse)}</div>
                    <div class="yj-meaning">${esc(r.meaning || '')}</div>
@@ -313,7 +317,8 @@
                     `<tr${row.nianmingZhi === inp.nianmingZhi ? ' class="cell-hit"' : ''}>` +
                     `<td>${esc(row.nianmingZhi)}</td><td>${esc(row.season)}</td>` +
                     `<td>${esc(row.sanQiu)}</td><td>${esc(row.wuMu)}</td><td>${esc(row.wuxingMu)}</td></tr>`
-                ).join('') + '</tbody>';
+                ).join('') + '</tbody>' +
+                `<div class="panel-note">${esc(S.SOURCE_NOTE)}</div>`;
         }
 
         // ---------- 主刷新 ----------

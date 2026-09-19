@@ -342,6 +342,40 @@ describe('两感推算（卷十一）', () => {
     expect(r.isXing).toBe(true);
   });
 
+  test('两感症歌配对表：六组覆盖十二支，两例逐条命中（Q10）', () => {
+    expect(liangGan.LIANG_GAN_PAIRS).toHaveLength(6);
+    expect(liangGan.VERSES.pairSong).toContain('子不宜戌');
+    const covered = new Set();
+    liangGan.LIANG_GAN_PAIRS.forEach(p => { covered.add(p.a); covered.add(p.b); });
+    expect(covered.size).toBe(12);
+    // 底本两例的自注逐条命中：「子不宜戌」「寅逢巳是」
+    const r1 = liangGan.liangGan('戊子', '庚辰', 'male');
+    expect(r1.pairMatched).toBe(true);
+    expect(r1.pairVerse).toBe('子不宜戌');
+    const r2 = liangGan.liangGan('丁未', '庚子', 'male');
+    expect(r2.pairMatched).toBe(true);
+    expect(r2.pairVerse).toBe('寅逢巳是');
+    // 相刑不是判定条件：六组中仅寅巳申属三刑
+    expect(liangGan.liangGanPair('子', '戌').matched).toBe(true);
+    expect(liangGan.isXing('子', '戌')).toBe(false);
+  });
+
+  test('欲解时补充条文号与含义（现代编号）', () => {
+    expect(yuJieShi.YU_JIE_SHI_TIAOWEN['太阳']).toBe(9);
+    expect(yuJieShi.YU_JIE_SHI_TIAOWEN['厥阴']).toBe(328);
+    const r = yuJieShi.yuJieShi('丑');
+    expect(r.tiaowen).toBe(275);
+    expect(r.meaning).toContain('阳气得以复');
+    expect(r.meaning).toContain('相关时');
+  });
+
+  test('三丘五墓来源与季节基准已登记（Q8）', () => {
+    expect(sanQiuWuMu.SOURCE_NOTE).toContain('卜筮全书');
+    expect(sanQiuWuMu.SOURCE_NOTE).toContain('占病大忌');
+    expect(sanQiuWuMu.SOURCE_NOTE).toContain('节气');
+    expect(sanQiuWuMu.SEVERITY_NOTE).toContain('减杀');
+  });
+
   test('两感治法提示（外部《素问·热论》《伤寒论》301 条，不参与取号）', () => {
     expect(liangGan.TREATMENT_NOTE).toContain('未满三日可汗');
     expect(liangGan.TREATMENT_NOTE).toContain('麻黄附子细辛汤');
