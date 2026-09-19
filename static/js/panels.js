@@ -143,36 +143,38 @@
             const seenGan = base.tian2[pos];
 
             let html = '';
+            html += `<div class="jsh-layer"><b>字号层（主取号）</b>：司天 <b>${esc(base.siTian)}</b> · 上见 <b>${esc(seenZhi)}</b> · 天盘天干 <b>${esc(seenGan)}</b> → 主药号 <b>${esc(base.yaohao)}</b>` +
+                    (policy === 'tubiao' ? '（卯日恒归下太阳坎字号；戌日归中太阳廉字号）' : '（当前为「以附证编号取号」模式）') + '</div>';
+            html += '<div class="jsh-layer"><b>附证层（原书明标「附」的独立附证）</b></div>';
             if (ShanghanAlgorithms.jingShiHe) {
                 const r = ShanghanAlgorithms.jingShiHe.detect(inp.dayZhi, seenZhi, seenGan);
                 html += r.matched
                     ? `<div class="jsh-hit ${r.needsConfirmation ? 'jsh-warn' : ''}">
-                           <div class="jsh-type">${esc(r.type)}症</div>
+                           <div class="jsh-type">附证 · ${esc(r.type)}症</div>
                            <div class="jsh-yaohao">${esc(r.yaohao)}</div>
                            ${r.formula ? `<div class="jsh-formula">${esc(r.formula)}</div>` : ''}
                            <div class="jsh-reason">${esc(r.reason)}</div>
                        </div>`
-                    : `<div class="jsh-miss">未入痉/湿/喝三特例：${esc(r.reason)}</div>`;
+                    : `<div class="jsh-miss">未入痉/湿/暍附证：${esc(r.reason)}</div>`;
             }
             if (ShanghanAlgorithms.huoLuanLaoFu) {
                 const h = ShanghanAlgorithms.huoLuanLaoFu.detect(inp.dayZhi, seenZhi, seenGan);
                 html += h.matched
                     ? `<div class="jsh-hit">
-                           <div class="jsh-type">${esc(h.type)}</div>
+                           <div class="jsh-type">阳明特例 · ${esc(h.type)}</div>
                            <div class="jsh-yaohao">${esc(h.yaohao)}</div>
                            ${h.formula ? `<div class="jsh-formula">${esc(h.formula)}</div>` : '<div class="jsh-formula">书中此证记为「无」（无方）</div>'}
                            <div class="jsh-reason">${esc(h.reason)}</div>
                        </div>`
                     : `<div class="jsh-miss">未入霍乱/劳复范围：${esc(h.reason)}</div>`;
             }
-            html += `<div class="jsh-seen">司天 <b>${esc(base.siTian)}</b> · 上见 <b>${esc(seenZhi)}</b> · 天盘天干 <b>${esc(seenGan)}</b>　·　当前主药号 <b>${esc(base.yaohao)}</b></div>`;
 
-            // 并列展示另一种策略下的读法，让矛盾透明可查
+            // 并列展示另一种模型下的药号
             const other = policy === 'tubiao' ? 'juan10' : 'tubiao';
             const otherBase = ShanghanCore.calculate(inp.nianmingGanZhi, inp.dayGanZhi, inp.gender,
                 { taiyangSpecialPolicy: other });
-            html += `<div class="jsh-alt">另一种策略（${other === 'tubiao' ? '后半部分/坎廉' : '卷十/痉湿喝'}）下主药号为 <b>${esc(otherBase.yaohao)}</b>；` +
-                    `两者不同时说明本例正落在底本前后矛盾之处（见 docs/OPEN_QUESTIONS.md Q3）。</div>`;
+            html += `<div class="jsh-alt">另一种模型（${other === 'tubiao' ? '原书两层：坎/廉' : '附证编号替代主药号'}）下主药号为 <b>${esc(otherBase.yaohao)}</b>。` +
+                    `两者不同时说明本例落在「字号层 / 附证层」的分界上（见 docs/OPEN_QUESTIONS.md Q3）。</div>`;
             host.innerHTML = html;
 
             $('jsh-law').innerHTML =

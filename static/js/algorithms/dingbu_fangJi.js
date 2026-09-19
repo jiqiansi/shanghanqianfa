@@ -711,12 +711,12 @@
                         {
                                 "name": "附子",
                                 "processing": "炮，去皮脐",
-                                "dose": "各二分"
+                                "dose": "各三分"
                         },
                         {
                                 "name": "牛膝",
                                 "processing": "酒浸",
-                                "dose": "各二分"
+                                "dose": "各三分"
                         },
                         {
                                 "name": "防风",
@@ -836,10 +836,12 @@
                 "modificationFromSanYin": "其年自大寒至春分，宜去附子，加枸杞半两；自春分至小满，依前入附子、枸杞；自小满至大暑，去附子、木瓜、干姜，加人参、枸杞、地榆、香白芷、生姜各二分；自大暑至秋分，依正方，加石榴皮半两；自秋分至小雪，依正方；自小雪至大寒，去牛膝，加当归、芍药、阿胶炒各三分。",
                 "indicationFromSanYin": "治辰戌岁，太阳司天，太阴在泉，病身热头痛，呕吐，气郁中满，瞀闷少气，足痿，注下赤白，肌腠疮疡，发为痈疽。",
                 "compositionSources": [
-                        "https://www.fane8.com/book/173/197712.html"
+                        "https://www.fane8.com/book/173/197712.html",
+                        "https://daizhige.org/%E5%8C%BB%E8%97%8F/%E4%B8%89%E5%9B%A0%E6%9E%81%E4%B8%80%E7%97%85%E8%AF%81%E6%96%B9%E8%AE%BA.html",
+                        "http://www.zydcd.com/zhongyi/268ch/"
                 ],
                 "compositionConfidence": "high",
-                "compositionNote": "底本作「各二分」，另一版本作「各三分」，此处从底本所据的方剂汇本。"
+                "compositionNote": "底本所据的方剂汇本作「各二分」，但殆知阁、中医大辞典、云端中医三家全文与dayi.org.cn 均作「各**三分**」，《东医宝鉴》折算同；本表从多数作三分。"
         },
         {
                 "id": "liuqi-02",

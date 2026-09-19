@@ -1737,3 +1737,15 @@ footer {
     color: #9ab8a9;
     padding: 6px 0;
 }
+
+/* 痉湿喝盘 · 两层模型 */
+.jsh-layer {
+    font-size: 0.84rem;
+    color: #4a7a60;
+    padding: 6px 0;
+    line-height: 1.8;
+}
+
+.jsh-layer b {
+    color: #2c6e49;
+}
