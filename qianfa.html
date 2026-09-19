@@ -259,7 +259,19 @@
                         <div></div>
                     </div>
                 </div>
-                
+
+                <!-- ========= 多盘 Tab 切换 ========= -->
+                <div class="pan-tabs" id="pan-tabs">
+                    <div class="pan-tab active" data-pan="tiandi"><i class="fas fa-compass"></i> 天地盘</div>
+                    <div class="pan-tab" data-pan="bingchuan"><i class="fas fa-route"></i> 病传盘</div>
+                    <div class="pan-tab" data-pan="lianggan"><i class="fas fa-layer-group"></i> 两感盘</div>
+                    <div class="pan-tab" data-pan="jingshihe"><i class="fas fa-temperature-high"></i> 痉湿喝盘</div>
+                    <div class="pan-tab" data-pan="kezhu"><i class="fas fa-yin-yang"></i> 客主加临</div>
+                    <div class="pan-tab" data-pan="wuyun"><i class="fas fa-leaf"></i> 五运受病</div>
+                    <div class="pan-tab" data-pan="zaji"><i class="fas fa-clock"></i> 欲解时 · 三丘五墓</div>
+                </div>
+
+                <div class="pan-panel active" id="pan-tiandi">
                 <h2><i class="fas fa-compass"></i> 天地盘</h2>              
                 <table class="pan-table">
                     <tr>
@@ -348,6 +360,72 @@
                     <div class="legend-item">
                         <span class="legend-color legend-dipan"></span>
                         <span>地盘</span>
+                    </div>
+                </div>
+                </div> <!-- pan-tiandi 结束 -->
+
+                <!-- ========= 病传盘 ========= -->
+                <div class="pan-panel" id="pan-bingchuan">
+                    <h2><i class="fas fa-route"></i> 病传盘（卷十三 · 男逆女顺 · 六日传变）</h2>
+                    <div class="panel-note" id="bingchuan-note"></div>
+                    <div class="bingchuan-grid" id="bingchuan-grid"></div>
+                    <div class="bingchuan-issues" id="bingchuan-issues"></div>
+                </div>
+
+                <!-- ========= 两感盘 ========= -->
+                <div class="pan-panel" id="pan-lianggan">
+                    <h2><i class="fas fa-layer-group"></i> 两感盘（卷十一 · 表里同病）</h2>
+                    <div class="lianggan-summary" id="lianggan-summary"></div>
+                    <div class="lianggan-cards">
+                        <div class="lianggan-card" id="lianggan-card-a">
+                            <div class="lg-card-head"><i class="fas fa-dot-circle"></i> 铃法格局（本经）</div>
+                            <div class="lg-card-body" id="lianggan-a-body"></div>
+                        </div>
+                        <div class="lianggan-vs"><i class="fas fa-arrows-alt-h"></i></div>
+                        <div class="lianggan-card" id="lianggan-card-b">
+                            <div class="lg-card-head"><i class="fas fa-dot-circle"></i> 两感分析（合经）</div>
+                            <div class="lg-card-body" id="lianggan-b-body"></div>
+                        </div>
+                    </div>
+                    <div class="panel-verse" id="lianggan-verse"></div>
+                </div>
+
+                <!-- ========= 痉湿喝盘 ========= -->
+                <div class="pan-panel" id="pan-jingshihe">
+                    <h2><i class="fas fa-temperature-high"></i> 痉湿喝盘（卷十 · 太阳证三特例）</h2>
+                    <div class="jsh-result" id="jsh-result"></div>
+                    <div class="jsh-law" id="jsh-law"></div>
+                </div>
+
+                <!-- ========= 客主加临 ========= -->
+                <div class="pan-panel" id="pan-kezhu">
+                    <h2><i class="fas fa-yin-yang"></i> 客主加临（丁部二 · P149 六气病证补泻法）</h2>
+                    <div class="kezhu-current" id="kezhu-current"></div>
+                    <div class="table-scroll">
+                        <table class="data-table" id="kezhu-table"></table>
+                    </div>
+                    <div class="panel-note">表中「主气」为行，「客气」按年支六纪（司天）分列。当前排盘所在列已高亮。</div>
+                </div>
+
+                <!-- ========= 五运受病 ========= -->
+                <div class="pan-panel" id="pan-wuyun">
+                    <h2><i class="fas fa-leaf"></i> 五运受病起例（丁部三 · 杂病）</h2>
+                    <div class="wy-result" id="wy-result"></div>
+                    <div class="wy-pan-host" id="wy-pan-host"></div>
+                    <div class="wy-formula" id="wy-formula"></div>
+                </div>
+
+                <!-- ========= 欲解时 · 三丘五墓 ========= -->
+                <div class="pan-panel" id="pan-zaji">
+                    <h2><i class="fas fa-clock"></i> 欲解时（卷十二）</h2>
+                    <div class="yujieshi-result" id="yujieshi-result"></div>
+                    <div class="table-scroll">
+                        <table class="data-table" id="yujieshi-table"></table>
+                    </div>
+                    <h2><i class="fas fa-mountain"></i> 三丘五墓（卷十四 · 棺墓法章）</h2>
+                    <div class="sanqiu-result" id="sanqiu-result"></div>
+                    <div class="table-scroll">
+                        <table class="data-table" id="sanqiu-table"></table>
                     </div>
                 </div>
             </div>
@@ -477,8 +555,19 @@
 <script src="static/js/dateConverter.js"></script>
 <!-- 伤寒核心模块 -->
 <script src="static/js/shanghanCore.js"></script>
+<!-- 扩展算法模块（纯函数，卷九–卷十四 + 丁部） -->
+<script src="static/js/algorithms/juan09_huoLuanLaoFu.js"></script>
+<script src="static/js/algorithms/juan10_jingShiHe.js"></script>
+<script src="static/js/algorithms/juan11_liangGan.js"></script>
+<script src="static/js/algorithms/juan12_yuJieShi.js"></script>
+<script src="static/js/algorithms/juan13_bingChuan.js"></script>
+<script src="static/js/algorithms/juan14_sanQiuWuMu.js"></script>
+<script src="static/js/algorithms/dingbu_wuYunShouBing.js"></script>
+<script src="static/js/algorithms/dingbu_keZhuJiaLin.js"></script>
+<script src="static/js/algorithms/dingbu_fangJi.js"></script>
 <!-- 页面逻辑 -->
 <script src="static/js/js.js"></script>
+<script src="static/js/panels.js"></script>
 <script src="static/js/notebook.js"></script>
 <script src="static/js/chayao.js"></script>
 <script src="static/js/main.js"></script>

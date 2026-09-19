@@ -1012,3 +1012,585 @@ footer {
         flex-direction: column;
     }
 }
+/* ============================================================
+   Step 3：多盘 Tab 与各扩展盘面样式
+   （渲染逻辑见 static/js/panels.js，算法层见 static/js/algorithms/）
+   ============================================================ */
+
+.pan-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #d4e8d9;
+}
+
+.pan-tab {
+    padding: 8px 16px;
+    border-radius: 20px;
+    background: #eaf4ef;
+    color: #2c6e49;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border: 1px solid #d4e8d9;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.pan-tab:hover {
+    background: #d9ece2;
+}
+
+.pan-tab.active {
+    background: linear-gradient(to right, #2c6e49, #4daa7d);
+    color: #fff;
+    border-color: #2c6e49;
+    box-shadow: 0 3px 8px rgba(44, 110, 73, 0.25);
+}
+
+.pan-tab i {
+    margin-right: 6px;
+}
+
+.pan-panel {
+    display: none;
+}
+
+.pan-panel.active {
+    display: block;
+}
+
+.pan-panel h2 {
+    font-size: 1.15rem;
+    color: #2c6e49;
+    margin: 26px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #eaf4ef;
+}
+
+.pan-panel h2:first-child {
+    margin-top: 6px;
+}
+
+.panel-note {
+    font-size: 0.82rem;
+    color: #6b8a7a;
+    line-height: 1.6;
+    margin: 10px 0;
+}
+
+.panel-verse {
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: #f5f2e8;
+    border-left: 4px solid #b8a86a;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    color: #5c5340;
+    line-height: 1.9;
+}
+
+.verse-line {
+    display: block;
+}
+
+.table-scroll {
+    overflow-x: auto;
+    margin: 12px 0;
+}
+
+.data-table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.82rem;
+    background: #fff;
+}
+
+.data-table th,
+.data-table td {
+    border: 1px solid #d9e8df;
+    padding: 7px 8px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.data-table th {
+    background: #eaf4ef;
+    color: #2c6e49;
+    font-weight: 600;
+}
+
+.data-table td.left {
+    text-align: left;
+    line-height: 1.6;
+}
+
+.data-table tr.cell-hit td,
+.data-table td.cell-hit,
+.data-table th.cell-hit {
+    background: #fff6cc;
+    box-shadow: inset 0 0 0 2px #e0c14a;
+}
+
+.data-table .row-head {
+    background: #f2f9f5;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.data-table .row-head small,
+.data-table th small {
+    color: #6b8a7a;
+    font-weight: 400;
+}
+
+.data-table .keqi,
+.data-table .bingji,
+.data-table .buxie {
+    display: block;
+    line-height: 1.5;
+}
+
+.data-table .keqi {
+    font-weight: 600;
+    color: #2c6e49;
+}
+
+.data-table .bingji {
+    color: #7a6a3a;
+    font-size: 0.78rem;
+}
+
+.data-table .buxie {
+    color: #a04b3c;
+    font-size: 0.78rem;
+}
+
+/* ---------- 病传盘 ---------- */
+.bingchuan-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.bc-card {
+    background: #fff;
+    border: 1px solid #d4e8d9;
+    border-radius: 10px;
+    padding: 14px 10px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    position: relative;
+}
+
+.bc-card.bc-first {
+    border-color: #4daa7d;
+    background: #f4fbf7;
+}
+
+.bc-day {
+    font-size: 0.75rem;
+    color: #6b8a7a;
+    margin-bottom: 6px;
+}
+
+.bc-gz {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #2c6e49;
+    letter-spacing: 2px;
+}
+
+.bc-jing {
+    font-size: 0.82rem;
+    color: #4a7a60;
+    margin-top: 4px;
+}
+
+.bc-zu {
+    font-size: 0.75rem;
+    color: #7f9c8b;
+    margin-top: 2px;
+}
+
+.bc-yaohao {
+    margin-top: 8px;
+    display: inline-block;
+    padding: 3px 12px;
+    background: #eaf4ef;
+    border-radius: 12px;
+    color: #2c6e49;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.bingchuan-issues {
+    font-size: 0.82rem;
+    color: #7a6a3a;
+    background: #fdfaf0;
+    border: 1px dashed #e0d5a8;
+    border-radius: 8px;
+    padding: 12px 16px;
+    line-height: 1.7;
+}
+
+.bingchuan-issues ul {
+    margin: 6px 0 0 18px;
+}
+
+/* ---------- 两感盘 ---------- */
+.lianggan-summary {
+    margin: 12px 0;
+}
+
+.lg-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 14px;
+    font-size: 0.85rem;
+    margin-right: 8px;
+    font-weight: 600;
+}
+
+.lg-yes {
+    background: #dff3e6;
+    color: #1f7a45;
+}
+
+.lg-no {
+    background: #f2f2f2;
+    color: #777;
+}
+
+.lg-fuyin {
+    background: #e7ecfb;
+    color: #3b4fa0;
+}
+
+.lg-xing {
+    background: #fdeaea;
+    color: #b03a2e;
+}
+
+.lg-summary-text {
+    margin-top: 10px;
+    color: #4a7a60;
+    font-size: 0.9rem;
+}
+
+.lianggan-cards {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.lianggan-card {
+    flex: 1;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid #d4e8d9;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.lg-card-head {
+    background: #eaf4ef;
+    color: #2c6e49;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 10px 14px;
+}
+
+.lg-card-body {
+    padding: 14px;
+}
+
+.lg-kv {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 5px 0;
+    border-bottom: 1px dashed #eaf4ef;
+    font-size: 0.85rem;
+}
+
+.lg-kv span {
+    color: #7f9c8b;
+    white-space: nowrap;
+}
+
+.lg-kv b {
+    color: #2c6e49;
+    text-align: right;
+}
+
+.lianggan-vs {
+    display: flex;
+    align-items: center;
+    color: #b8cdc1;
+    font-size: 1.4rem;
+}
+
+/* ---------- 痉湿喝盘 ---------- */
+.jsh-hit,
+.jsh-miss {
+    background: #fff;
+    border: 1px solid #d4e8d9;
+    border-left: 4px solid #4daa7d;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+}
+
+.jsh-hit.jsh-warn {
+    border-left-color: #e0a800;
+    background: #fffdf5;
+}
+
+.jsh-miss {
+    border-left-color: #c9d6cf;
+    color: #7f9c8b;
+    font-size: 0.88rem;
+}
+
+.jsh-type {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #2c6e49;
+}
+
+.jsh-yaohao {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #a04b3c;
+    letter-spacing: 2px;
+    margin: 6px 0;
+}
+
+.jsh-formula {
+    color: #4a7a60;
+    font-size: 0.9rem;
+}
+
+.jsh-reason,
+.jsh-seen {
+    margin-top: 10px;
+    font-size: 0.82rem;
+    color: #6b8a7a;
+    line-height: 1.7;
+}
+
+.jsh-law {
+    margin-top: 16px;
+    font-size: 0.82rem;
+    color: #6b8a7a;
+    line-height: 1.8;
+}
+
+.law-item {
+    padding: 4px 0;
+}
+
+/* ---------- 客主加临 ---------- */
+.kezhu-current {
+    background: #f4fbf7;
+    border: 1px solid #cde4d7;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 0.87rem;
+    color: #4a7a60;
+    margin-bottom: 12px;
+    line-height: 1.8;
+}
+
+/* ---------- 五运受病 ---------- */
+.wy-steps {
+    display: grid;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.wy-step {
+    background: #f8fcf9;
+    border: 1px solid #e1efe7;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.87rem;
+    color: #4a7a60;
+}
+
+.wy-step b:first-child {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    line-height: 20px;
+    text-align: center;
+    background: #4daa7d;
+    color: #fff;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    margin-right: 8px;
+}
+
+.wy-buxie {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #a04b3c;
+    margin: 12px 0;
+}
+
+.wy-detail {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: #6b8a7a;
+}
+
+.wy-pan {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    max-width: 420px;
+    margin: 14px auto;
+}
+
+.wy-cell {
+    border: 1px solid #d4e8d9;
+    border-radius: 8px;
+    background: #fff;
+    padding: 10px 4px;
+    text-align: center;
+}
+
+.wy-cell .wy-zhi {
+    display: block;
+    font-size: 0.72rem;
+    color: #9ab8a9;
+}
+
+.wy-cell .wy-val {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #2c6e49;
+}
+
+.wy-cell.wy-wang {
+    background: #eaf4ef;
+    border-color: #4daa7d;
+}
+
+.wy-cell.wy-day {
+    box-shadow: inset 0 0 0 2px #e0c14a;
+}
+
+.wuyun-formula {
+    margin-top: 14px;
+}
+
+.wf-item {
+    font-size: 0.87rem;
+    color: #4a7a60;
+    padding: 5px 0;
+    line-height: 1.7;
+}
+
+/* ---------- 欲解时 / 三丘五墓 ---------- */
+.yj-main {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: #fff;
+    border: 1px solid #d4e8d9;
+    border-left: 4px solid #4daa7d;
+    border-radius: 10px;
+    padding: 16px 20px;
+}
+
+.yj-jing {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #2c6e49;
+}
+
+.yj-hours {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.yj-hour {
+    display: inline-block;
+    min-width: 34px;
+    padding: 4px 8px;
+    background: #eaf4ef;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: 600;
+    color: #2c6e49;
+}
+
+.yj-suffix {
+    color: #6b8a7a;
+    font-size: 0.85rem;
+    margin-left: 4px;
+}
+
+.yj-verse {
+    margin-top: 10px;
+    font-size: 0.88rem;
+    color: #5c5340;
+}
+
+.yj-meng {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: #6b8a7a;
+}
+
+.sq-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: #fff;
+    border: 1px solid #d4e8d9;
+    border-left: 4px solid #9ab8a9;
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 0.87rem;
+    color: #4a7a60;
+}
+
+.sq-head.sq-xiong {
+    border-left-color: #c0392b;
+    background: #fdf6f5;
+}
+
+.sq-badge {
+    font-weight: 700;
+    color: #2c6e49;
+    white-space: nowrap;
+}
+
+.sq-head.sq-xiong .sq-badge {
+    color: #c0392b;
+}
+
+@media (max-width: 700px) {
+    .lianggan-cards {
+        flex-direction: column;
+    }
+
+    .lianggan-vs {
+        justify-content: center;
+        transform: rotate(90deg);
+    }
+
+    .wy-pan {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

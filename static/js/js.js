@@ -23,17 +23,31 @@ document.addEventListener('DOMContentLoaded', function() {
     dayZhiSelect.value = "子";
     updateCurrentValues();
     
-    yearGanSelect.addEventListener('change', updateCurrentValues);
-    yearZhiSelect.addEventListener('change', updateCurrentValues);
-    dayGanSelect.addEventListener('change', updateCurrentValues);
-    dayZhiSelect.addEventListener('change', updateCurrentValues);
-    genderSelect.addEventListener('change', updateCurrentValues);
+    yearGanSelect.addEventListener('change', onInputChanged);
+    yearZhiSelect.addEventListener('change', onInputChanged);
+    dayGanSelect.addEventListener('change', onInputChanged);
+    dayZhiSelect.addEventListener('change', onInputChanged);
+    genderSelect.addEventListener('change', onInputChanged);
+
+    /**
+     * 干支/性别变化 → 同步顶部当前值并重算盘面。
+     * 注：日期模式（main.js）自动换算干支时会派发 change 事件，
+     * 因此这里也必须重算，否则会出现「输入框已更新、盘面还是旧结果」的不一致。
+     */
+    function onInputChanged() {
+        updateCurrentValues();
+        if (document.querySelector('.pan-section') &&
+            !document.querySelector('.pan-section').classList.contains('hidden')) {
+            calculatePan({ scroll: false });
+        }
+    }
     
     const calculateBtn = document.getElementById('calculate-btn');
     if (calculateBtn) {
-        calculateBtn.addEventListener('click', calculatePan);
-        // 页面打开后先用默认干支生成一份盘面，避免盘区为空
-        setTimeout(calculatePan, 0);
+        calculateBtn.addEventListener('click', function () { calculatePan(); });
+        // 页面打开后先用默认干支生成一份盘面，避免盘区为空。
+        // 首次渲染不滚动页面，否则一进页面就被拽到盘区、看不到顶部输入区。
+        setTimeout(function () { calculatePan({ scroll: false }); }, 0);
     } else {
         console.error('找不到排盘计算按钮');
     }
@@ -54,7 +68,12 @@ document.addEventListener('DOMContentLoaded', function() {
     // 此前它只存在于本闭包内，外部调用静默失效（缺陷修复）。
     window.updateCurrentValues = updateCurrentValues;
     
-    function calculatePan() {
+    /**
+     * 排盘主流程
+     * @param {{scroll?:boolean}} [options] scroll=false 时不滚动到盘区（首次自动渲染用）
+     */
+    function calculatePan(options) {
+        const opts = options || {};
         console.log('开始排盘计算...');
         
         const yearGan = yearGanSelect.value;
@@ -70,7 +89,9 @@ document.addEventListener('DOMContentLoaded', function() {
         
         document.querySelector('.pan-section').classList.remove('hidden');
         document.querySelector('.result-section').classList.remove('hidden');
-        document.querySelector('.pan-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (opts.scroll !== false) {
+            document.querySelector('.pan-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
         
         document.getElementById('si-tian').textContent = result.siTian;
         document.getElementById('si-di').textContent = result.siDi;

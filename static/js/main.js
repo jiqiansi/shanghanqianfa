@@ -233,6 +233,20 @@
         updateLunarDayDropdown(pair.dayId, year, month, prevDay, isLeap);
     }
 
+    /**
+     * 设置「年命/得病日」下拉框的值，并在值确实变化时派发 change 事件。
+     *
+     * 为什么必须派发 change：js.js 与 panels.js 都靠 change 事件重算盘面。
+     * 旧代码直接写 `.value = ...`，导致日期模式自动换算出的干支只改了输入框，
+     * 盘面仍停留在上一次结果（输入框与结果不一致）。
+     */
+    function setSelectValue(id, value) {
+        const el = document.getElementById(id);
+        if (!el || el.value === value) return;
+        el.value = value;
+        el.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+
     // 核心函数：根据当前选择的日期计算干支，并更新手动输入框和当前显示
     function updateGanZhiFromDateSelections() {
         if (typeof Solar === 'undefined' || typeof Lunar === 'undefined') {
@@ -283,8 +297,8 @@
                 nianmingGanZhi = lunar.getYearInGanZhi();
             }
             if (nianmingGanZhi && nianmingGanZhi.length >= 2) {
-                document.getElementById('year-gan').value = nianmingGanZhi[0];
-                document.getElementById('year-zhi').value = nianmingGanZhi[1];
+                setSelectValue('year-gan', nianmingGanZhi[0]);
+                setSelectValue('year-zhi', nianmingGanZhi[1]);
                 document.getElementById('current-year').textContent = nianmingGanZhi;
             }
         }
@@ -315,8 +329,8 @@
         if (sickLunar) {
             const dayGanZhi = sickLunar.getDayInGanZhi();
             if (dayGanZhi && dayGanZhi.length >= 2) {
-                document.getElementById('day-gan').value = dayGanZhi[0];
-                document.getElementById('day-zhi').value = dayGanZhi[1];
+                setSelectValue('day-gan', dayGanZhi[0]);
+                setSelectValue('day-zhi', dayGanZhi[1]);
                 document.getElementById('current-day').textContent = dayGanZhi;
             }
         }
@@ -375,15 +389,15 @@
             if (typeof DateConverter !== 'undefined') {
                 const nianmingGanZhi = DateConverter.getNianmingGanZhiBySolar(birth.year, birth.month, birth.day);
                 if (nianmingGanZhi && nianmingGanZhi.length >= 2) {
-                    document.getElementById('year-gan').value = nianmingGanZhi[0];
-                    document.getElementById('year-zhi').value = nianmingGanZhi[1];
+                    setSelectValue('year-gan', nianmingGanZhi[0]);
+                    setSelectValue('year-zhi', nianmingGanZhi[1]);
                     document.getElementById('current-year').textContent = nianmingGanZhi;
                 }
             } else {
                 // 回退
                 const nianmingGanZhi = lunar.getYearInGanZhi();
-                document.getElementById('year-gan').value = nianmingGanZhi[0];
-                document.getElementById('year-zhi').value = nianmingGanZhi[1];
+                setSelectValue('year-gan', nianmingGanZhi[0]);
+                setSelectValue('year-zhi', nianmingGanZhi[1]);
                 document.getElementById('current-year').textContent = nianmingGanZhi;
             }
             const genderSelect = document.getElementById('gender');
