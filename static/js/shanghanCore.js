@@ -206,12 +206,21 @@
         return g; // 甲→甲、乙→乙、丙→丙、丁→丁
     };
     const mapKunGan = (g) => g === '癸' ? '壬' : g;
+    // 太阳**喝症**天干归并（喝字号只三证：喝甲/喝乙/喝丙）
+    // 依据书 P071：「戌日生太阳病，同时在戌出现天干为庚或者辛、壬三个天干为喝症。
+    //             庚为甲一、辛为乙二、壬为丙三。」
+    const mapHeGan = (g) => {
+        if (g === '庚') return '甲';
+        if (g === '辛') return '乙';
+        if (g === '壬') return '丙';
+        return g;
+    };
 
     function prefixTaiyang(d) {
         // d 包含 dayZhi, tian1, tian2, siTian
         if (d.dayZhi === '卯' && d.tian1 === '辰') return { prefix: '痉', mapper: (g) => g };
         if (d.dayZhi === '卯' && d.tian1 === '戌') return { prefix: '湿', mapper: (g) => g };
-        if (d.dayZhi === '戌' && ['庚','辛','壬'].includes(d.tian2)) return { prefix: '喝', mapper: (g) => g };
+        if (d.dayZhi === '戌' && ['庚','辛','壬'].includes(d.tian2)) return { prefix: '喝', mapper: mapHeGan };
         if (d.tian1 !== '辰' && d.tian1 !== '戌') return null;
         let prefix = '', mapper = (g) => g;
         switch (d.siTian) {

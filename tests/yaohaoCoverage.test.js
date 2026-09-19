@@ -53,6 +53,36 @@ function sixtyJiaZi() {
   return list;
 }
 
+/**
+ * 已知且**有据可查**的「无歌诀药号」白名单。
+ *
+ * 这些药号在算法上是可达的，但 chayao.js 的歌诀表中没有条目，
+ * 因为书中对它们有明确交代（不是遗漏，也不是归并规则缺失）：
+ *
+ *  - 霍辛 / 霍癸、劳辛 / 劳癸：
+ *      P129「巳蛇命人阳明病用药推算表」中霍乱号一行直接给出
+ *      「癸无｜乙热五苓散寒理中汤｜丁四逆汤｜己通脉四逆加猪胆｜辛无」，
+ *      即霍乱／劳复的天干**不归并**（直取），其中辛、癸两干为「无方」之证。
+ *
+ * 其余可达但缺歌诀的药号（痉庚/痉壬、湿庚/湿壬、破庚/破壬）**不在此白名单**，
+ * 它们属于「书中未明确归并规则」的待确认项，另见 KNOWN_UNRESOLVED 说明。
+ */
+const NO_FORMULA_YAOHAO = new Set(['霍辛', '霍癸', '劳辛', '劳癸']);
+
+/**
+ * ⚠️ 书中未明确、尚待人工确认的归并缺口。
+ *
+ * 痉字号（五证 痉甲~痉戊）、湿字号（六证 湿甲~湿己）、破字号（六证 破甲~破己）
+ * 的证数都少于十，理论上需要把十天干归并；但书中**没有**写出这三类字号的归并规则
+ * （P071 只写了喝字号的「庚为甲一、辛为乙二、壬为丙三」；
+ *   P046 只写了阳明水字号的「戊己庚归丙，辛壬癸归丁」；
+ *   P059/P123 只写了少阴地字号的「戊己归甲，庚辛归乙，壬癸归丙」）。
+ *
+ * 在用户确认之前，实现保持**不归并、直取天干**的原行为，并把缺口显式列在这里，
+ * 避免用臆测的映射污染算法。
+ */
+const KNOWN_UNRESOLVED = new Set(['痉庚', '痉壬', '湿庚', '湿壬', '破庚', '破壬']);
+
 describe('药号歌诀覆盖率（chayao.js ⇄ shanghanCore.js）', () => {
   const jueMap = loadYaohaoJueMap();
 
@@ -60,18 +90,32 @@ describe('药号歌诀覆盖率（chayao.js ⇄ shanghanCore.js）', () => {
     expect(Object.keys(jueMap).length).toBeGreaterThan(200);
   });
 
-  test('穷举全部可达药号，均能在歌诀表中找到条目', () => {
+  test('穷举全部可达药号，均能在歌诀表中找到条目（白名单除外）', () => {
     const missing = new Map(); // 药号 → 触发它的输入示例
     DIZHI.forEach(nmZhi => {
       sixtyJiaZi().forEach(dayGanZhi => {
         const r = ShanghanCore.calculate('甲' + nmZhi, dayGanZhi, 'male');
         const yh = r.yaohao;
-        if (!jueMap[yh] && !missing.has(yh)) {
+        if (jueMap[yh]) return;
+        if (NO_FORMULA_YAOHAO.has(yh)) return;
+        if (KNOWN_UNRESOLVED.has(yh)) return;
+        if (!missing.has(yh)) {
           missing.set(yh, `年命${nmZhi} 得病日${dayGanZhi} (${r.disease})`);
         }
       });
     });
     expect([...missing.entries()].map(([k, v]) => `${k} ← ${v}`)).toEqual([]);
+  });
+
+  test('白名单中的「无方」药号确实不可在歌诀表中找到（防止白名单过期）', () => {
+    [...NO_FORMULA_YAOHAO, ...KNOWN_UNRESOLVED].forEach(yh => {
+      expect(jueMap[yh]).toBeUndefined();
+    });
+  });
+
+  test('待确认缺口只应出现在痉/湿/破三类字号中', () => {
+    const prefixes = new Set([...KNOWN_UNRESOLVED].map(y => y.slice(0, -1)));
+    expect([...prefixes].sort()).toEqual(['痉', '破', '湿'].sort());
   });
 
   test('每个药号的「字号」部分都在已知字号集合内', () => {
@@ -91,3 +135,4 @@ describe('药号歌诀覆盖率（chayao.js ⇄ shanghanCore.js）', () => {
     expect([...bad]).toEqual([]);
   });
 });
+
