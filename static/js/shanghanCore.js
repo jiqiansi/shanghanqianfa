@@ -187,11 +187,23 @@
         if (g === '壬' || g === '癸') return '己';
         return g;
     };
+    // 少阴**地字号**天干归并（地字号只三证：地甲/地乙/地丙）
+    // 依据书 P059：「由于天干有十个，所以戊己归甲字号，庚辛归乙字号，壬癸归丙字号。」
+    // P058 另作「丁戊己纳甲 庚辛纳乙 壬癸纳丙」，两处互补，取并集后 10 干恰好归满 3 证。
+    // ⚠️ 需人工确认：P058 含「丁归甲」而 P059 从「戊」起，两页 OCR 略有出入。
     const mapShaoyinGan = (g) => {
-        if (g === '戊' || g === '己') return '甲';
+        if (g === '丁' || g === '戊' || g === '己') return '甲';
         if (g === '庚' || g === '辛') return '乙';
         if (g === '壬' || g === '癸') return '丙';
-        return g;
+        return g; // 甲→甲、乙→乙、丙→丙
+    };
+    // 阳明**水字号**天干归并（水字号只四证：水甲～水丁）
+    // 依据书 P046：「水字号…四证…症号：戊己庚归丙，辛壬癸归丁。」
+    // 由丙部例题 P126（未羊命人、乙丑日得病）交叉验证：天盘干辛 → 药号水丁。
+    const mapYangmingShuiGan = (g) => {
+        if (g === '戊' || g === '己' || g === '庚') return '丙';
+        if (g === '辛' || g === '壬' || g === '癸') return '丁';
+        return g; // 甲→甲、乙→乙、丙→丙、丁→丁
     };
     const mapKunGan = (g) => g === '癸' ? '壬' : g;
 
@@ -229,7 +241,10 @@
             '巳':'土', '亥':'土', '子':'金', '午':'金', '丑':'水', '未':'水'
         };
         const prefix = map[d.dayZhi];
-        return prefix ? { prefix, mapper: (g) => g } : null;
+        if (!prefix) return null;
+        // 五行号中只有「水字号」不足十证，需要把十天干归并到四证上
+        if (prefix === '水') return { prefix, mapper: mapYangmingShuiGan };
+        return { prefix, mapper: (g) => g };
     }
 
     function prefixShaoyang() {
@@ -246,12 +261,15 @@
 
     function prefixShaoyin(d) {
         if (d.tian1 !== '子' && d.tian1 !== '午') return null;
-        let prefix = '';
-        if (['子','丑','寅','卯'].includes(d.dayZhi)) prefix = '天';
-        else if (['辰','巳','午','未'].includes(d.dayZhi)) prefix = '人';
-        else if (['申','酉','戌','亥'].includes(d.dayZhi)) prefix = '地';
-        else return null;
-        return { prefix, mapper: mapShaoyinGan };
+        // 天字号、人字号各管十证（天甲~天癸 / 人甲~人癸），天干**直取**不归并。
+        // 交叉验证（书后半部分）：
+        //   P121 申猴命人甲寅日 → 天盘干庚 → 「天庚」（若归并则得天乙，与书矛盾）
+        //   P134 戌狗命人丁卯日 → 天盘干壬 → 「天壬」（若归并则得天丙，与书矛盾）
+        // 地字号只三证（地甲/地乙/地丙），此时才需要把十天干归并。
+        if (['子','丑','寅','卯'].includes(d.dayZhi)) return { prefix: '天', mapper: (g) => g };
+        if (['辰','巳','午','未'].includes(d.dayZhi)) return { prefix: '人', mapper: (g) => g };
+        if (['申','酉','戌','亥'].includes(d.dayZhi)) return { prefix: '地', mapper: mapShaoyinGan };
+        return null;
     }
 
     function prefixJueyin(d) {

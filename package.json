@@ -1,0 +1,24 @@
+{
+  "name": "shanghanqianfa",
+  "version": "1.0.0",
+  "description": "基于 HTML5 开发的《伤寒钤法》排盘程序，用于中医六经辨证与药号推算。",
+  "main": "static/js/shanghanCore.js",
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:core": "jest tests/shanghanCore",
+    "serve": "python3 -m http.server 8765 --bind 127.0.0.1"
+  },
+  "keywords": [
+    "伤寒钤法",
+    "中医",
+    "运气",
+    "排盘"
+  ],
+  "author": "清源",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "jest": "^30.5.2"
+  }
+}
