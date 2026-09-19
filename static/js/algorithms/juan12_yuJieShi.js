@@ -75,6 +75,45 @@
         '少阳寅卯辰为先；阳明申酉戌相连；太阳巳午未汗至；' +
         '太阴亥子丑门边；少阴子丑寅为伴；厥阴丑寅卯相穿。';
 
+    /**
+     * 现代钟点换算（**非古书原文**，仅供界面参考）。
+     *
+     * 依据：本项目底本歌诀与《伤寒论》通行本六经欲解时完全一致
+     *   （太阳「从巳至未上」、阳明「从申至戌上」、少阳「从寅至辰上」、
+     *     太阴「从亥至丑上」、少阴「从子至寅上」、厥阴「从丑至卯上」），
+     *   而底本全书 153 页**没有**任何「时辰」的钟点定义。
+     * 下表按中医通行换算（子时 23:00–01:00 起算，一辰两小时）给出，
+     * 属**现代约定**而非底本内容，界面引用时已明确标注。
+     *
+     * 注意：子时跨日，太阴（亥子丑）、少阴（子丑寅）、厥阴（丑寅卯）
+     * 的区间跨越午夜，本表按连续区间给出，不规定日界归属（底本亦未规定）。
+     */
+    const YU_JIE_SHI_CLOCK = {
+        '少阳': '03:00–09:00',
+        '阳明': '15:00–21:00',
+        '太阳': '09:00–15:00',
+        '太阴': '21:00–次日03:00',
+        '少阴': '23:00–次日05:00',
+        '厥阴': '01:00–07:00'
+    };
+
+    /** 十二时辰的钟点（通行约定，供 UI 展开显示） */
+    const SHI_CHEN_CLOCK = {
+        '子': '23–01', '丑': '01–03', '寅': '03–05', '卯': '05–07',
+        '辰': '07–09', '巳': '09–11', '午': '11–13', '未': '13–15',
+        '申': '15–17', '酉': '17–19', '戌': '19–21', '亥': '21–23'
+    };
+
+    /**
+     * 「欲解时」的含义（外部《伤寒论》注家与教材的通行解释，**非底本内容**）：
+     *   指六经经气各自当旺的时辰，此时正气得助、邪气易退，
+     *   病势每多在此段时间内缓解或汗出而解，故临床亦常借此时机择时给药。
+     *   底本 P075 只说「六解时即六经旺时」，未展开解释。
+     */
+    const YU_JIE_SHI_MEANING =
+        '六经经气当旺之时，正气得助、邪气易退，病多于此际缓解或汗出而解；' +
+        '临床亦常借此择时给药。（此解释取自《伤寒论》注家与通行教材，底本只作「六经旺时」）';
+
     // 孟仲季法（P080）
     const MENG_ZHONG_JI = {
         meng: { name: '四孟', zhi: ['寅', '申', '巳', '亥'], numbers: [1, 4, 7], text: '此是病人出汗日' },
@@ -113,12 +152,16 @@
         } else {
             notes.push('六经由调用方指定（已由钤法/针法推得病经的情形）。');
         }
-        notes.push('书中未定义时辰的钟点边界，此处只给地支三辰。');
+        notes.push('底本未定义时辰的钟点边界；clock/hourClocks 为通行的现代换算（子时 23:00 起算），非古书原文。');
         return {
             dayZhi: dayZhi,
             jing: jing,
             hours: YU_JIE_SHI[jing].slice(),
             verse: YU_JIE_SHI_VERSE[jing],
+            // 现代钟点换算（非古书原文，见 YU_JIE_SHI_CLOCK 注释）
+            clock: YU_JIE_SHI_CLOCK[jing],
+            hourClocks: YU_JIE_SHI[jing].map(z => SHI_CHEN_CLOCK[z]),
+            meaning: YU_JIE_SHI_MEANING,
             source: opts.jing ? 'explicit' : 'dayZhi',
             notes: notes
         };
@@ -151,6 +194,8 @@
         return ['少阳', '阳明', '太阳', '太阴', '少阴', '厥阴'].map(jing => ({
             jing: jing,
             hours: YU_JIE_SHI[jing].slice(),
+            clock: YU_JIE_SHI_CLOCK[jing],
+            hourClocks: YU_JIE_SHI[jing].map(z => SHI_CHEN_CLOCK[z]),
             verse: YU_JIE_SHI_VERSE[jing]
         }));
     }
@@ -160,6 +205,9 @@
         YU_JIE_SHI,
         YU_JIE_SHI_VERSE,
         YU_JIE_SHI_SONG,
+        YU_JIE_SHI_CLOCK,
+        SHI_CHEN_CLOCK,
+        YU_JIE_SHI_MEANING,
         MENG_ZHONG_JI,
         getLiuJing,
         yuJieShi,

@@ -67,6 +67,11 @@ describe('三丘五墓（卷十四）', () => {
     });
   });
 
+  test('凶度与结合方式在模块中显式登记（底本未明确）', () => {
+    expect(sanQiuWuMu.SEVERITY_NOTE).toContain('未分级');
+    expect(sanQiuWuMu.SEVERITY_NOTE).toContain('棺墓法');
+  });
+
   test('未命中时不给出「吉」的断语（书中未明确）', () => {
     const r = sanQiuWuMu.judgeSanQiuWuMu('卯', '午');
     expect(r.hit).toBeNull();
@@ -100,8 +105,28 @@ describe('欲解时（卷十二）', () => {
     expect(r.source).toBe('explicit');
   });
 
-  test('孟仲季法（P080）', () => {
-    expect(yuJieShi.mengZhongJi('寅').numbers).toEqual([1, 4, 7]);
+  test('现代钟点换算（通行约定，非古书原文）', () => {
+    // 太阳「从巳至未上」= 09:00–15:00；阳明「从申至戌上」= 15:00–21:00
+    expect(yuJieShi.YU_JIE_SHI_CLOCK['太阳']).toBe('09:00–15:00');
+    expect(yuJieShi.YU_JIE_SHI_CLOCK['阳明']).toBe('15:00–21:00');
+    expect(yuJieShi.YU_JIE_SHI_CLOCK['少阳']).toBe('03:00–09:00');
+    expect(yuJieShi.YU_JIE_SHI_CLOCK['太阴']).toContain('次日');
+    // 每个地支时辰 2 小时，12 辰覆盖全天
+    const all = Object.values(yuJieShi.SHI_CHEN_CLOCK);
+    expect(all).toHaveLength(12);
+    expect(yuJieShi.SHI_CHEN_CLOCK['子']).toBe('23–01');
+    expect(yuJieShi.SHI_CHEN_CLOCK['午']).toBe('11–13');
+  });
+
+  test('yuJieShi 返回钟点与含义字段', () => {
+    const r = yuJieShi.yuJieShi('丑');
+    expect(r.clock).toBe('21:00–次日03:00');
+    expect(r.hourClocks).toEqual(['21–23', '23–01', '01–03']);
+    expect(r.meaning).toContain('六经旺时'.slice(0, 2));
+    expect(r.notes.join()).toContain('非古书原文');
+  });
+
+  test('孟仲季法（P080）', () => {    expect(yuJieShi.mengZhongJi('寅').numbers).toEqual([1, 4, 7]);
     expect(yuJieShi.mengZhongJi('子').numbers).toEqual([2, 5, 8]);
     expect(yuJieShi.mengZhongJi('辰').numbers).toEqual([3, 6, 9]);
     expect(yuJieShi.mengZhongJi('寅').text).toBe('此是病人出汗日');
@@ -256,6 +281,17 @@ describe('病传推算（卷十三）', () => {
     expect(r.sequence[0].yaohao).toBe(r.luoGongYaohao);
   });
 
+  test('第七日及以后：按同一方向继续步进（底本未写，已登记）', () => {
+    const r = bingChuan.bingChuan('乙亥', '甲子', 'male', { days: 12 });
+    expect(r.sequence).toHaveLength(12);
+    // 六日走遍六条足经各一次；第七日回到第一日之经，但干支继续前进
+    const jing6 = r.sequence.slice(0, 6).map(s => s.jing);
+    expect(new Set(jing6).size).toBe(6);
+    expect(r.sequence[6].jing).toBe(r.sequence[0].jing);
+    expect(r.sequence[6].ganZhi).not.toBe(r.sequence[0].ganZhi);
+    expect(r.knownIssues.join()).toContain('第七日');
+  });
+
   test('传变日不再套用太阳痉/湿/喝三特例（P085 例二第四天应为廉庚）', () => {
     const r = bingChuan.bingChuan('己亥', '乙丑', 'female');
     const day4 = r.sequence[3];
@@ -298,6 +334,12 @@ describe('两感推算（卷十一）', () => {
     expect(r.liangGanInfo.zang).toBe('三焦');
     expect(r.isLiangGan).toBe(true);
     expect(r.isXing).toBe(true);
+  });
+
+  test('两感治法提示（外部《素问·热论》《伤寒论》301 条，不参与取号）', () => {
+    expect(liangGan.TREATMENT_NOTE).toContain('未满三日可汗');
+    expect(liangGan.TREATMENT_NOTE).toContain('麻黄附子细辛汤');
+    expect(liangGan.TREATMENT_NOTE).toContain('不参与取号');
   });
 
   test('地支相刑判定', () => {

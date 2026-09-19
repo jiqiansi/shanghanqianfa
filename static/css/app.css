@@ -1643,3 +1643,33 @@ footer {
     font-size: 0.8rem;
     color: #c0392b;
 }
+
+/* 欲解时 · 时辰钟点 */
+.yj-hour small {
+    display: block;
+    font-size: 0.62rem;
+    font-weight: 400;
+    color: #9ab8a9;
+}
+
+.yj-clock {
+    display: inline-block;
+    padding: 3px 10px;
+    background: #f5f2e8;
+    border-radius: 12px;
+    font-size: 0.82rem;
+    color: #7a6a3a;
+}
+
+.yj-meaning {
+    margin-top: 8px;
+    font-size: 0.84rem;
+    color: #5c5340;
+    line-height: 1.8;
+}
+
+.data-table td small {
+    display: block;
+    font-size: 0.66rem;
+    color: #9ab8a9;
+}

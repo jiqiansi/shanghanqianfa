@@ -261,18 +261,22 @@
             $('yujieshi-result').innerHTML = r
                 ? `<div class="yj-main">
                        <span class="yj-jing">${esc(r.jing)}经</span>
-                       <span class="yj-hours">${r.hours.map(h => `<span class="yj-hour">${esc(h)}</span>`).join('')}<span class="yj-suffix">时欲解</span></span>
+                       <span class="yj-hours">${r.hours.map((h, i) => `<span class="yj-hour">${esc(h)}<small>${esc((r.hourClocks || [])[i] || '')}</small></span>`).join('')}<span class="yj-suffix">时欲解</span></span>
+                       <span class="yj-clock">${esc(r.clock || '')}</span>
                    </div>
                    <div class="yj-verse">${esc(r.verse)}</div>
+                   <div class="yj-meaning">${esc(r.meaning || '')}</div>
+                   <div class="panel-note">钟点为按子时 23:00 起算的现代换算，底本无时辰钟点定义。</div>
                    ${m ? `<div class="yj-meng">孟仲季法：得病日 <b>${esc(m.dayZhi)}</b> 属 <b>${esc(m.categoryName)}</b>，` +
                          `应 <b>${m.numbers.join('、')}</b> —— ${esc(m.text)}</div>` : ''}`
                 : '';
 
             const host = $('yujieshi-table');
-            host.innerHTML = '<thead><tr><th>六经</th><th>欲解时</th><th>歌诀</th></tr></thead><tbody>' +
+            host.innerHTML = '<thead><tr><th>六经</th><th>欲解时</th><th>现代钟点</th><th>歌诀</th></tr></thead><tbody>' +
                 Y.getTable().map(row =>
                     `<tr${row.jing === (r && r.jing) ? ' class="cell-hit"' : ''}>` +
-                    `<td>${esc(row.jing)}</td><td>${row.hours.map(esc).join(' · ')}</td><td class="left">${esc(row.verse)}</td></tr>`
+                    `<td>${esc(row.jing)}</td><td>${row.hours.map((h, i) => esc(h) + '<small>' + esc((row.hourClocks || [])[i] || '') + '</small>').join(' · ')}</td>` +
+                    `<td>${esc(row.clock || '')}</td><td class="left">${esc(row.verse)}</td></tr>`
                 ).join('') + '</tbody>';
 
             if (!ShanghanAlgorithms.sanQiuWuMu) return;
