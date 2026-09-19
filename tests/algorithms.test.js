@@ -1,0 +1,442 @@
+/**
+ * tests/algorithms.test.js
+ *
+ * 新增算法模块的单元测试。
+ *
+ * 覆盖：
+ *   - 三丘五墓（卷十四）
+ *   - 欲解时（卷十二）
+ *   - 霍乱劳复（卷九）
+ *   - 痉湿喝（卷十）
+ *   - 病传推算（卷十三）
+ *   - 两感推算（卷十一）
+ *   - 五运受病（丁部三）
+ *   - 客主加临（丁部二，含 P149 六气病证补泻法 6×6 表）
+ *   - 五运六气配方（丁部一，纯数据）
+ *
+ * 验证基准红线：只用书中**后半部分**（P109–P139）与卷九–卷十四、丁部的正文数据；
+ * 严禁使用 Page 24–28 等前半部分例题。
+ */
+
+'use strict';
+
+const sanQiuWuMu = require('../static/js/algorithms/juan14_sanQiuWuMu.js');
+const yuJieShi = require('../static/js/algorithms/juan12_yuJieShi.js');
+const huoLuanLaoFu = require('../static/js/algorithms/juan09_huoLuanLaoFu.js');
+const jingShiHe = require('../static/js/algorithms/juan10_jingShiHe.js');
+const bingChuan = require('../static/js/algorithms/juan13_bingChuan.js');
+const liangGan = require('../static/js/algorithms/juan11_liangGan.js');
+const wuYunShouBing = require('../static/js/algorithms/dingbu_wuYunShouBing.js');
+const keZhu = require('../static/js/algorithms/dingbu_keZhuJiaLin.js');
+const fangJi = require('../static/js/algorithms/dingbu_fangJi.js');
+
+// ────────────────────────────── 三丘五墓 ──────────────────────────────
+describe('三丘五墓（卷十四）', () => {
+  test('四季三丘：春丑夏辰秋未冬戌（P089 歌诀）', () => {
+    expect(sanQiuWuMu.SAN_QIU_BY_SEASON).toEqual({ 春: '丑', 夏: '辰', 秋: '未', 冬: '戌' });
+  });
+
+  test('五墓 = 三丘对宫 = 本季五行之墓', () => {
+    expect(sanQiuWuMu.WU_MU_BY_SEASON).toEqual({ 春: '未', 夏: '戌', 秋: '丑', 冬: '辰' });
+    // 五墓必须恒等于三丘的六冲对宫
+    ['春', '夏', '秋', '冬'].forEach(season => {
+      const qiu = sanQiuWuMu.SAN_QIU_BY_SEASON[season];
+      const mu = sanQiuWuMu.WU_MU_BY_SEASON[season];
+      expect(sanQiuWuMu.CHONG[qiu]).toBe(mu);
+    });
+  });
+
+  test('书中两例：卯命属春（三丘丑/五墓未）；辰命未日病为凶', () => {
+    const mao = sanQiuWuMu.getSanQiuWuMu('卯');
+    expect({ season: mao.season, sanQiu: mao.sanQiu, wuMu: mao.wuMu })
+      .toEqual({ season: '春', sanQiu: '丑', wuMu: '未' });
+
+    const chen = sanQiuWuMu.getSanQiuWuMu('辰');
+    expect(chen.season).toBe('春');
+    // P090「辰命，未日病。辰属春，春属木，木墓在未，故病势凶险。」
+    expect(sanQiuWuMu.judgeSanQiuWuMu('辰', '未').isXiong).toBe(true);
+    expect(sanQiuWuMu.judgeSanQiuWuMu('辰', '未').hit).toBe('五墓');
+  });
+
+  test('十二支对照表：三丘与五墓恒为六冲对宫', () => {
+    sanQiuWuMu.getTable().forEach(row => {
+      expect(row).not.toBeNull();
+      expect(sanQiuWuMu.CHONG[row.sanQiu]).toBe(row.wuMu);
+      expect(row.chongOfSanQiu).toBe(row.wuMu);
+      expect(row.wuxingMu).toBe(row.wuMu);
+    });
+  });
+
+  test('未命中时不给出「吉」的断语（书中未明确）', () => {
+    const r = sanQiuWuMu.judgeSanQiuWuMu('卯', '午');
+    expect(r.hit).toBeNull();
+    expect(r.isXiong).toBe(false);
+    expect(r.note).toContain('未命中');
+  });
+});
+
+// ────────────────────────────── 欲解时 ──────────────────────────────
+describe('欲解时（卷十二）', () => {
+  test('六经欲解时与 P075 歌诀逐项一致', () => {
+    expect(yuJieShi.YU_JIE_SHI).toEqual({
+      少阳: ['寅', '卯', '辰'],
+      阳明: ['申', '酉', '戌'],
+      太阳: ['巳', '午', '未'],
+      太阴: ['亥', '子', '丑'],
+      少阴: ['子', '丑', '寅'],
+      厥阴: ['丑', '寅', '卯']
+    });
+  });
+
+  test('书中例：乙丑日得病 → 丑属太阴 → 亥子丑时欲解', () => {
+    const r = yuJieShi.yuJieShi('丑');
+    expect(r.jing).toBe('太阴');
+    expect(r.hours).toEqual(['亥', '子', '丑']);
+  });
+
+  test('允许调用方指定六经（钤法已推得病经的情形）', () => {
+    const r = yuJieShi.yuJieShi('丑', { jing: '少阳' });
+    expect(r.hours).toEqual(['寅', '卯', '辰']);
+    expect(r.source).toBe('explicit');
+  });
+
+  test('孟仲季法（P080）', () => {
+    expect(yuJieShi.mengZhongJi('寅').numbers).toEqual([1, 4, 7]);
+    expect(yuJieShi.mengZhongJi('子').numbers).toEqual([2, 5, 8]);
+    expect(yuJieShi.mengZhongJi('辰').numbers).toEqual([3, 6, 9]);
+    expect(yuJieShi.mengZhongJi('寅').text).toBe('此是病人出汗日');
+  });
+
+  test('十二支全部能判出孟仲季', () => {
+    ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥']
+      .forEach(z => expect(yuJieShi.mengZhongJi(z)).not.toBeNull());
+  });
+});
+
+// ────────────────────────────── 霍乱劳复 ──────────────────────────────
+describe('霍乱劳复（卷九）', () => {
+  test('寅日上见卯酉 → 霍乱；申日上见卯酉 → 劳复', () => {
+    expect(huoLuanLaoFu.detect('寅', '酉', '丁').type).toBe('霍乱');
+    expect(huoLuanLaoFu.detect('申', '卯', '乙').type).toBe('劳复');
+  });
+
+  test('P130 基准例：亥猪命人甲寅日 → 霍丁', () => {
+    const r = huoLuanLaoFu.detect('寅', '酉', '丁');
+    expect(r.yaohao).toBe('霍丁');
+    expect(r.formula).toBe('四逆汤');
+  });
+
+  test('上见非卯酉时不成霍乱/劳复', () => {
+    expect(huoLuanLaoFu.detect('寅', '辰', '丁').matched).toBe(false);
+    expect(huoLuanLaoFu.detect('子', '酉', '丁').matched).toBe(false);
+  });
+
+  test('辛、癸为书中明写的「无方」之证（P129 附表）', () => {
+    const xin = huoLuanLaoFu.detect('寅', '酉', '辛');
+    expect(xin.matched).toBe(true);
+    expect(xin.yaohao).toBe('霍辛');
+    expect(xin.hasFormula).toBe(false);
+    expect(xin.formula).toBeNull();
+    expect(huoLuanLaoFu.NO_FORMULA).toContain('霍癸');
+    expect(huoLuanLaoFu.NO_FORMULA).toContain('劳辛');
+    expect(huoLuanLaoFu.NO_FORMULA).toContain('劳癸');
+  });
+
+  test('药号天干直取、不归并（由 P129 巳蛇阳明表逐格反推验证）', () => {
+    // 年命巳、寅日：甲→癸、丙→乙、戊→丁、庚→己、壬→辛
+    const expectMap = { 甲: '癸', 丙: '乙', 戊: '丁', 庚: '己', 壬: '辛' };
+    Object.keys(expectMap).forEach(gan => {
+      const r = huoLuanLaoFu.detect('寅', '酉', expectMap[gan]);
+      expect(r.yaohao).toBe('霍' + expectMap[gan]);
+    });
+  });
+});
+
+// ────────────────────────────── 痉湿喝 ──────────────────────────────
+describe('痉湿喝（卷十）', () => {
+  test('卯日见辰 → 痉；卯日见戌 → 湿；戌日见庚辛壬 → 喝', () => {
+    expect(jingShiHe.detect('卯', '辰', '甲').type).toBe('痉');
+    expect(jingShiHe.detect('卯', '戌', '甲').type).toBe('湿');
+    expect(jingShiHe.detect('戌', '戌', '庚').type).toBe('喝');
+  });
+
+  test('喝字号天干归并：庚为甲一、辛为乙二、壬为丙三（P071 明文）', () => {
+    expect(jingShiHe.detect('戌', '戌', '庚').yaohao).toBe('喝甲');
+    expect(jingShiHe.detect('戌', '辰', '辛').yaohao).toBe('喝乙');
+    expect(jingShiHe.detect('戌', '戌', '壬').yaohao).toBe('喝丙');
+  });
+
+  test('戌日但天干不在庚辛壬之列 → 不成喝症', () => {
+    expect(jingShiHe.detect('戌', '戌', '甲').matched).toBe(false);
+    expect(jingShiHe.detect('戌', '戌', '乙').matched).toBe(false);
+  });
+
+  test('证数自校验：痉5 + 湿6 + 喝3 = 14（P068「共十四证」）', () => {
+    expect(jingShiHe.SPECS['痉'].zhengCount + jingShiHe.SPECS['湿'].zhengCount + jingShiHe.SPECS['喝'].zhengCount).toBe(14);
+  });
+
+  test('痉/湿天干归并规则书中未写：越界时标 needsConfirmation', () => {
+    const r = jingShiHe.detect('卯', '辰', '庚');
+    expect(r.yaohao).toBe('痉庚');
+    expect(r.needsConfirmation).toBe(true);
+    expect(r.reason).toContain('书中未写天干归并规则');
+  });
+});
+
+// ────────────────────────────── 病传推算 ──────────────────────────────
+describe('病传推算（卷十三）', () => {
+  const YI_1 = ['金乙', '纪甲', '母甲', '人壬', '坤辛', '日庚']; // 书中值（第3天见下）
+  const YI_2 = ['母甲', '纪戊', '木己', '廉庚', '乾辛', '天壬'];
+
+  test('例一 男 乙亥年生人 甲子日得病：落宫乙酉（阳明）', () => {
+    const r = bingChuan.bingChuan('乙亥', '甲子', 'male');
+    expect(r.luoGong).toBe('乙酉');
+    expect(r.luoGongDisease).toBe('阳明经');
+    expect(r.direction).toBe('逆传');
+  });
+
+  test('例一 传变序列与书中一致：乙酉→甲申→癸未→壬午→辛巳→庚辰', () => {
+    const r = bingChuan.bingChuan('乙亥', '甲子', 'male');
+    expect(r.sequence.map(s => s.ganZhi)).toEqual(['乙酉', '甲申', '癸未', '壬午', '辛巳', '庚辰']);
+  });
+
+  test('例一 逐日药号：11/12 与书中吻合（第3天为书中自相矛盾处）', () => {
+    const r = bingChuan.bingChuan('乙亥', '甲子', 'male');
+    expect(r.sequence.map(s => s.yaohao)).toEqual(['金乙', '纪甲', '母乙', '人壬', '坤辛', '日庚']);
+    // 书中第 3 天作「太阴母一号（母甲）」，与 P056 规则（未属巳午未申 → 母乙）矛盾，已在 knownIssues 登记
+    expect(r.knownIssues.join()).toContain('母乙');
+  });
+
+  test('例二 女 己亥年生人 乙丑日得病：落宫丁未（太阴母甲），顺传', () => {
+    const r = bingChuan.bingChuan('己亥', '乙丑', 'female');
+    expect(r.luoGong).toBe('丁未');
+    expect(r.luoGongYaohao).toBe('母甲');
+    expect(r.direction).toBe('顺传');
+  });
+
+  test('例二 六日逐日药号与书中 6/6 完全一致', () => {
+    const r = bingChuan.bingChuan('己亥', '乙丑', 'female');
+    expect(r.sequence.map(s => s.ganZhi)).toEqual(['丁未', '戊申', '己酉', '庚戌', '辛亥', '壬子']);
+    expect(r.sequence.map(s => s.yaohao)).toEqual(YI_2);
+  });
+
+  test('只传足经、不传手经（P083）', () => {
+    const r = bingChuan.bingChuan('己亥', '乙丑', 'female');
+    r.sequence.forEach(s => {
+      expect(s.zuJing.startsWith('足')).toBe(true);
+      expect(s.fu).toMatch(/^(膀胱|胃|胆|脾|肾|肝)$/);
+    });
+  });
+
+  test('男逆女顺：以落宫为起点逐日反向对称', () => {
+    const DIZHI = bingChuan.DIZHI;
+    const male = bingChuan.bingChuan('乙亥', '甲子', 'male');
+    const female = bingChuan.bingChuan('乙亥', '甲子', 'female');
+    const base = DIZHI.indexOf(male.sequence[0].zhi);
+    expect(male.sequence.map(s => s.zhi))
+      .toEqual([0, 1, 2, 3, 4, 5].map(i => DIZHI[((base - i) % 12 + 12) % 12]));
+    expect(female.sequence.map(s => s.zhi))
+      .toEqual([0, 1, 2, 3, 4, 5].map(i => DIZHI[(base + i) % 12]));
+  });
+
+  test('第 1 天药号等于主线排盘药号', () => {
+    const r = bingChuan.bingChuan('乙亥', '甲子', 'male');
+    expect(r.sequence[0].yaohao).toBe(r.luoGongYaohao);
+  });
+
+  test('传变日不再套用太阳痉/湿/喝三特例（P085 例二第四天应为廉庚）', () => {
+    const r = bingChuan.bingChuan('己亥', '乙丑', 'female');
+    const day4 = r.sequence[3];
+    expect(day4.zhi).toBe('戌');
+    expect(day4.yaohao).toBe('廉庚');
+    expect(day4.yaohao).not.toBe('喝甲');
+  });
+});
+
+// ────────────────────────────── 两感推算 ──────────────────────────────
+describe('两感推算（卷十一）', () => {
+  test('起局表：孟/季起辰宫，仲起巳宫（P072）', () => {
+    expect(liangGan.QI_JU['孟'].gong).toBe('辰');
+    expect(liangGan.QI_JU['季'].gong).toBe('辰');
+    expect(liangGan.QI_JU['仲'].gong).toBe('巳');
+  });
+
+  test('伤寒地支所属歌：戌=手太阳小肠、子=足少阴肾、巳=手厥阴心包、寅=手少阳三焦', () => {
+    expect(liangGan.ZHI_SUO_SHU['戌']).toEqual({ jing: '手太阳', zang: '小肠', liujing: '太阳' });
+    expect(liangGan.ZHI_SUO_SHU['子']).toEqual({ jing: '足少阴', zang: '肾', liujing: '少阴' });
+    expect(liangGan.ZHI_SUO_SHU['巳']).toEqual({ jing: '手厥阴', zang: '心包络', liujing: '厥阴' });
+    expect(liangGan.ZHI_SUO_SHU['寅']).toEqual({ jing: '手少阳', zang: '三焦', liujing: '少阳' });
+  });
+
+  test('例一 戊子鼠年 庚辰日：小肠 ↔ 肾，两感成立，且为伏吟', () => {
+    const r = liangGan.liangGan('戊子', '庚辰', 'male');
+    expect(r.luoGong).toBe('戌');
+    expect(r.luoGongInfo.zang).toBe('小肠');
+    expect(r.liangGanGanZhi).toBe('戊子');
+    expect(r.liangGanInfo.zang).toBe('肾');
+    expect(r.isLiangGan).toBe(true);
+    expect(r.isFuYin).toBe(true);
+  });
+
+  test('例二 丁未羊年 庚子日：心包 ↔ 三焦，两感成立，且寅巳相刑', () => {
+    const r = liangGan.liangGan('丁未', '庚子', 'male');
+    expect(r.luoGong).toBe('巳');
+    expect(r.luoGongInfo.zang).toBe('心包络');
+    expect(r.liangGanGanZhi).toBe('壬寅');
+    expect(r.liangGanInfo.zang).toBe('三焦');
+    expect(r.isLiangGan).toBe(true);
+    expect(r.isXing).toBe(true);
+  });
+
+  test('地支相刑判定', () => {
+    expect(liangGan.isXing('寅', '巳')).toBe(true);
+    expect(liangGan.isXing('丑', '未')).toBe(true);
+    expect(liangGan.isXing('子', '卯')).toBe(true);
+    expect(liangGan.isXing('辰', '辰')).toBe(true);
+    expect(liangGan.isXing('子', '午')).toBe(false);
+  });
+});
+
+// ────────────────────────────── 五运受病 ──────────────────────────────
+describe('五运受病起例（丁部三）', () => {
+  test('五运旺支：甲己未、乙庚酉、丙辛子、丁壬卯、戊癸午（P147 起例歌）', () => {
+    expect(wuYunShouBing.WANG_ZHI_BY_YUN).toEqual({ 土: '未', 金: '酉', 水: '子', 木: '卯', 火: '午' });
+  });
+
+  test('例一 巳蛇命人 丙子日：水运旺子 → 见巳 → 厥阴；五虎遁得癸', () => {
+    const r = wuYunShouBing.wuYunShouBing('巳', '丙子');
+    expect(r.yun).toBe('水');
+    expect(r.wangZhi).toBe('子');
+    expect(r.shouBingZhi).toBe('巳');
+    expect(r.jing).toBe('厥阴');
+    expect(r.shouBingGan).toBe('癸');
+  });
+
+  test('例二 乙丑命人 甲子日：土运旺未 → 见午 → 少阴；得庚；泻苦补辛', () => {
+    const r = wuYunShouBing.wuYunShouBing('丑', '甲子');
+    expect(r.yun).toBe('土');
+    expect(r.wangZhi).toBe('未');
+    expect(r.shouBingZhi).toBe('午');
+    expect(r.jing).toBe('少阴');
+    expect(r.shouBingGan).toBe('庚');
+    expect(r.relation).toBe('克我（支克干）');
+    expect(r.buxie.text).toBe('宜泻苦补辛');
+    expect(r.buxie.xieOrgan).toBe('心');
+    expect(r.buxie.buOrgan).toBe('肺');
+    expect(r.buxieInferred).toBe(true);
+  });
+
+  test('未写明的生克关系不臆断补泻', () => {
+    // 找一个「比和」的例子：巳(木) + 干木 → 甲乙
+    const r = wuYunShouBing.wuYunShouBing('巳', '乙巳');
+    expect(r.relation).toBeDefined();
+    if (r.relation !== '克我（支克干）') {
+      expect(r.buxie).toBeNull();
+      expect(r.buxieNote).toContain('书中未写');
+    }
+  });
+
+  test('天盘为 12 宫完整加载', () => {
+    const r = wuYunShouBing.wuYunShouBing('巳', '丙子');
+    expect(Object.keys(r.tianPan)).toHaveLength(12);
+    expect(r.tianPan[r.wangZhi]).toBe('巳');
+  });
+});
+
+// ────────────────────────────── 客主加临 ──────────────────────────────
+describe('客主加临（丁部二）', () => {
+  test('P149 大表：6 行 × 6 列 = 36 格，无空格', () => {
+    expect(keZhu.BU_XIE_BIAO).toHaveLength(6);
+    let count = 0;
+    keZhu.BU_XIE_BIAO.forEach(row => {
+      expect(row.cells).toHaveLength(6);
+      row.cells.forEach(c => {
+        expect(c.keqi).toBeTruthy();
+        expect(c.bingji).toBeTruthy();
+        expect(c.buxie).toBeTruthy();
+        count++;
+      });
+    });
+    expect(count).toBe(36);
+  });
+
+  test('行＝主气六步，且与 P076 三会局次序一致', () => {
+    expect(keZhu.BU_XIE_BIAO.map(r => r.step))
+      .toEqual(['初之气', '二之气', '三之气', '四之气', '五之气', '六之气']);
+    expect(keZhu.BU_XIE_BIAO.map(r => r.mainQi))
+      .toEqual(['厥阴风木', '少阴君火', '少阳相火', '太阴湿土', '阳明燥金', '太阳寒水']);
+  });
+
+  test('客气自校验：机械推出的客气与表中 36 格首字 36/36 一致', () => {
+    const mismatch = [];
+    ['子', '丑', '寅', '卯', '辰', '巳'].forEach(zhi => {
+      for (let step = 1; step <= 6; step++) {
+        const t = keZhu.getBuXie(zhi, step);
+        const c = keZhu.getKeqiByStep(zhi, step);
+        if (t.keqi !== c) mismatch.push(`${zhi}/${step}: ${t.keqi} vs ${c}`);
+      }
+    });
+    expect(mismatch).toEqual([]);
+  });
+
+  test('三之气＝司天、六之气＝在泉', () => {
+    expect(keZhu.getKeqiByStep('子', 3)).toBe('少阴君火');
+    expect(keZhu.getKeqiByStep('子', 6)).toBe('阳明燥金');
+    expect(keZhu.getKeqiByStep('丑', 3)).toBe('太阴湿土');
+    expect(keZhu.getKeqiByStep('丑', 6)).toBe('太阳寒水');
+  });
+
+  test('抽查补泻格（P149 逐格原文）', () => {
+    expect(keZhu.getBuXie('子', 1)).toMatchObject({ keqi: '太阳寒水', bingji: '脾胃受邪', buxie: '泻酸助甘' });
+    expect(keZhu.getBuXie('巳', 3)).toMatchObject({ keqi: '厥阴风木', bingji: '肺经受邪', buxie: '泻苦益辛' });
+    expect(keZhu.getBuXie('卯', 5)).toMatchObject({ keqi: '厥阴风木', bingji: '以金制木', buxie: '泻肺益肝' });
+    expect(keZhu.getBuXie('辰', 6)).toMatchObject({ keqi: '太阴湿土', bingji: '以上克下', buxie: '泻脾益肾' });
+  });
+
+  test('四步法与主线三司同源', () => {
+    const r = keZhu.siBuFa('亥', '寅');
+    expect(r.siTian).toBe('寅');
+    expect(r.siDi).toBe('巳');
+    expect(r.siRen).toBe('辰');
+    expect(r.zuoGong).toBe('酉');
+    expect(r.jing).toBe('阳明');
+  });
+});
+
+// ────────────────────────────── 五运六气配方 ──────────────────────────────
+describe('五运六气配方（丁部一）', () => {
+  test('十个五运配方：太过 5 + 不及 5', () => {
+    expect(fangJi.WU_YUN_FANG).toHaveLength(10);
+    expect(fangJi.WU_YUN_FANG.filter(f => f.type === '太过')).toHaveLength(5);
+    expect(fangJi.WU_YUN_FANG.filter(f => f.type === '不及')).toHaveLength(5);
+  });
+
+  test('六个六气配方：按司天分组各一', () => {
+    expect(fangJi.LIU_QI_FANG).toHaveLength(6);
+    const sitians = fangJi.LIU_QI_FANG.map(f => f.sitian).sort();
+    expect(sitians).toEqual(['厥阴风木', '太阴湿土', '少阳相火', '少阴君火', '太阳寒水', '阳明燥金'].sort());
+  });
+
+  test('方名抽查（P142/P143 原文）', () => {
+    expect(fangJi.getWuYunFangByGan('甲').name).toBe('附子山茱萸汤');
+    expect(fangJi.getWuYunFangByGan('癸').name).toBe('黄芪茯神明理汤');
+    expect(fangJi.getLiuQiFangBySitian('太阳寒水').name).toBe('静顺汤');
+    expect(fangJi.getLiuQiFangByZhi('子').name).toBe('正阳汤');
+    expect(fangJi.getLiuQiFangByZhi('辰').name).toBe('静顺汤');
+  });
+
+  test('书中未给方剂组成：herbs 必须为 null，不得臆造', () => {
+    [...fangJi.WU_YUN_FANG, ...fangJi.LIU_QI_FANG].forEach(f => {
+      expect(f.herbs).toBeNull();
+    });
+    expect(fangJi.HAS_HERBS).toBe(false);
+  });
+
+  test('五运配方按天干配五运（甲己土/乙庚金/丙辛水/丁壬木/戊癸火）', () => {
+    expect(fangJi.YUN_BY_GAN['甲']).toBe('土');
+    expect(fangJi.YUN_BY_GAN['乙']).toBe('金');
+    expect(fangJi.YUN_BY_GAN['丙']).toBe('水');
+    expect(fangJi.YUN_BY_GAN['丁']).toBe('木');
+    expect(fangJi.YUN_BY_GAN['戊']).toBe('火');
+  });
+});

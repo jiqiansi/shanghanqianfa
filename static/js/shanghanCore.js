@@ -216,11 +216,22 @@
         return g;
     };
 
-    function prefixTaiyang(d) {
+    /**
+     * 太阳经药号前缀。
+     * @param {object} d {dayZhi, tian1, tian2, siTian}
+     * @param {boolean} [skipSpecials] 为 true 时跳过痉/湿/喝三特例，直接走
+     *        日/月/贪/巨/禄/文/廉/武/破/震/离/兑/坎 系列。
+     *        用途：卷十三病传推算中，痉/湿/喝是**得病日**的特例，
+     *        传变日（第 2 日起）应按常规太阳字号取号 —— 依据 P085 例二
+     *        第四天「戌病…廉字号，庚药」，若按喝症取号则得「喝甲」，与书矛盾。
+     */
+    function prefixTaiyang(d, skipSpecials) {
         // d 包含 dayZhi, tian1, tian2, siTian
-        if (d.dayZhi === '卯' && d.tian1 === '辰') return { prefix: '痉', mapper: (g) => g };
-        if (d.dayZhi === '卯' && d.tian1 === '戌') return { prefix: '湿', mapper: (g) => g };
-        if (d.dayZhi === '戌' && ['庚','辛','壬'].includes(d.tian2)) return { prefix: '喝', mapper: mapHeGan };
+        if (!skipSpecials) {
+            if (d.dayZhi === '卯' && d.tian1 === '辰') return { prefix: '痉', mapper: (g) => g };
+            if (d.dayZhi === '卯' && d.tian1 === '戌') return { prefix: '湿', mapper: (g) => g };
+            if (d.dayZhi === '戌' && ['庚','辛','壬'].includes(d.tian2)) return { prefix: '喝', mapper: mapHeGan };
+        }
         if (d.tian1 !== '辰' && d.tian1 !== '戌') return null;
         let prefix = '', mapper = (g) => g;
         switch (d.siTian) {
@@ -384,9 +395,10 @@
      * @param {string} dayZhi - 得病日地支
      * @param {string} tian1 - 司天宫位的地支
      * @param {string} siTian - 司天地支
+     * @param {{skipTaiyangSpecials?:boolean}} [options] 见 prefixTaiyang 说明
      * @returns {string} 格式化后的药号
      */
-    function formatYaohao(disease, tian2, dayZhi, tian1, siTian) {
+    function formatYaohao(disease, tian2, dayZhi, tian1, siTian, options) {
         const d = {
             dayZhi: dayZhi,
             tian1: tian1,
@@ -394,13 +406,14 @@
             siTian: siTian,
             disease: disease
         };
+        const opts = options || {};
         let result = tian2;
 
         if (disease.includes('太阴')) {
             const fixed = fixedTaiyin(d);
             if (fixed) result = fixed;
         } else if (disease.includes('太阳')) {
-            const rule = prefixTaiyang(d);
+            const rule = prefixTaiyang(d, opts.skipTaiyangSpecials);
             if (rule) {
                 const mappedGan = rule.mapper(tian2);
                 result = rule.prefix + mappedGan;
