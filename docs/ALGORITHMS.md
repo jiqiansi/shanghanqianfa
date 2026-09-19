@@ -115,6 +115,12 @@
 | 等价性 | 五墓 ≡ 三丘之六冲对宫 ≡ 本季五行之墓（木未/火戌/金丑/水土辰）—— 两种定义逐项自洽 |
 | 判定 | `此法以本命之丘墓日得病为凶`；未命中时**不给吉的断语**（书中未写） |
 
+### 异文登记表 —— `variants.js`
+
+把全部异文集中登记并在「异文对照」盘**并存展示**（不取一弃一）：
+每条含 `kind`（传本异文 / 底本讹误 / 书中未明确）、`topic`、`readings[]`（各说 + 出处）、
+`adopted`（本项目采纳）、`reason`、`switchable`。当前 33 条。
+
 ### 丁部一 · 五运六气配方 —— `dingbu_fangJi.js`
 
 | 项 | 内容 |
@@ -159,7 +165,8 @@
 | 核心基线 | `tests/shanghanCore.baseline.test.js` | 三司 / 天盘 / 六经 / 药号 / 阴阳日定律 / 结构不变量 |
 | 药号覆盖 | `tests/yaohaoCoverage.test.js` | 穷举 12 属相 × 60 甲子 = 720 组，核对药号 ⇄ 歌诀表；白名单显式登记缺口 |
 | 扩展算法 | `tests/algorithms.test.js` | 九个模块的书中例题回归 + 表结构自校验 |
-| 端到端 | `tests/e2e/qianfa.smoke.js` | jsdom 真实加载 qianfa.html，点按钮后断言 7 个盘面渲染、无重复 id、无脚本异常 |
+| 异文登记 | `tests/algorithms.test.js` | `variants.js` 的 33 条异文：id 唯一、每条至少并列两说、采纳与理由齐备 |
+| 端到端 | `tests/e2e/qianfa.smoke.js` | jsdom 真实加载 qianfa.html，点按钮后断言 8 个盘面渲染、两层同时显示、异文筛选可用、无重复 id、无脚本异常 |
 
 ### 红线（写测试时必须遵守）
 

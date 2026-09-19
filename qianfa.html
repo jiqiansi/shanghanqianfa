@@ -269,6 +269,7 @@
                     <div class="pan-tab" data-pan="kezhu"><i class="fas fa-yin-yang"></i> 客主加临</div>
                     <div class="pan-tab" data-pan="wuyun"><i class="fas fa-leaf"></i> 五运受病</div>
                     <div class="pan-tab" data-pan="zaji"><i class="fas fa-clock"></i> 欲解时 · 三丘五墓</div>
+                    <div class="pan-tab" data-pan="yiwen"><i class="fas fa-code-branch"></i> 异文对照</div>
                 </div>
 
                 <div class="pan-panel active" id="pan-tiandi">
@@ -390,16 +391,24 @@
                     <div class="panel-verse" id="lianggan-verse"></div>
                 </div>
 
-                <!-- ========= 痉湿喝盘 ========= -->
+                <!-- ========= 痉湿喝盘（两层并存，同时显示） ========= -->
                 <div class="pan-panel" id="pan-jingshihe">
                     <h2><i class="fas fa-temperature-high"></i> 痉湿喝盘（卷十 · 太阳证三特例）</h2>
-                    <div class="policy-bar">
-                        <label for="taiyang-policy"><i class="fas fa-balance-scale"></i> 太阳卯日/戌日取号模型：</label>
-                        <select id="taiyang-policy">
-                            <option value="tubiao">原书两层模型（主药号走坎/廉，痉湿喝作附证标注）</option>
-                            <option value="juan10">以附证编号替代主药号（卷十读法）</option>
-                        </select>
-                        <span class="policy-hint">《伤寒钤法》原书传本为「两层并存」：卯日太阳病一律归<b>下太阳坎字号</b>（选药），同时申命见辰另标<b>附证·痉</b>、寅命见戌另标<b>附证·湿</b>；痉/湿/暍是原书明标「附」的独立附证，不计入正传二百一十一条阳证阴证之数。故底本 P111（卯→坎）与卷十（卯见辰→痉）并不矛盾。切换第二项可改为「以附证编号取号」。</span>
+                    <div class="panel-note">
+                        《伤寒钤法》原书传本为「<b>两层并存</b>」：<b>字号层</b>卯日太阳病一律归
+                        <b>下太阳坎字号</b>（选药）；<b>附证层</b>另有申命见辰之<b>痉</b>、寅命见戌之<b>湿</b>。
+                        痉/湿/暍是原书明标「附」的独立附证，不计入正传二百一十一条阳证阴证之数。
+                        故底本 P111（卯→坎）与卷十（卯见辰→痉）并不矛盾 —— 两层同时成立，本盘两层都列。
+                    </div>
+                    <div class="jsh-layers">
+                        <div class="jsh-col" id="jsh-layer-zihao">
+                            <div class="jsh-col-head"><i class="fas fa-layer-group"></i> 字号层 · 主取号</div>
+                            <div class="jsh-col-body" id="jsh-zihao-body"></div>
+                        </div>
+                        <div class="jsh-col" id="jsh-layer-fuzheng">
+                            <div class="jsh-col-head"><i class="fas fa-tag"></i> 附证层 · 病名标注</div>
+                            <div class="jsh-col-body" id="jsh-fuzheng-body"></div>
+                        </div>
                     </div>
                     <div class="jsh-result" id="jsh-result"></div>
                     <div class="jsh-law" id="jsh-law"></div>
@@ -435,6 +444,18 @@
                     <div class="table-scroll">
                         <table class="data-table" id="sanqiu-table"></table>
                     </div>
+                </div>
+
+                <!-- ========= 异文对照 ========= -->
+                <div class="pan-panel" id="pan-yiwen">
+                    <h2><i class="fas fa-code-branch"></i> 异文对照（并存展示，不取一弃一）</h2>
+                    <div class="panel-note">
+                        汇总底本抄刻讹误、原书各传本之间的异文、以及书中未明确的取号口径。
+                        每条并列「各说 + 出处」，并标明本项目采纳哪一说及理由。
+                    </div>
+                    <div class="yw-stats" id="yw-stats"></div>
+                    <div class="yw-filter" id="yw-filter"></div>
+                    <div class="yw-list" id="yw-list"></div>
                 </div>
             </div>
             
@@ -573,6 +594,7 @@
 <script src="static/js/algorithms/dingbu_wuYunShouBing.js"></script>
 <script src="static/js/algorithms/dingbu_keZhuJiaLin.js"></script>
 <script src="static/js/algorithms/dingbu_fangJi.js"></script>
+<script src="static/js/algorithms/variants.js"></script>
 <!-- 页面逻辑 -->
 <script src="static/js/js.js"></script>
 <script src="static/js/panels.js"></script>

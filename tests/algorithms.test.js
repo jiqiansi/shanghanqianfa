@@ -29,6 +29,7 @@ const liangGan = require('../static/js/algorithms/juan11_liangGan.js');
 const wuYunShouBing = require('../static/js/algorithms/dingbu_wuYunShouBing.js');
 const keZhu = require('../static/js/algorithms/dingbu_keZhuJiaLin.js');
 const fangJi = require('../static/js/algorithms/dingbu_fangJi.js');
+const variants = require('../static/js/algorithms/variants.js');
 
 // ────────────────────────────── 三丘五墓 ──────────────────────────────
 describe('三丘五墓（卷十四）', () => {
@@ -606,5 +607,49 @@ describe('五运六气配方（丁部一）', () => {
     expect(fangJi.YUN_BY_GAN['丙']).toBe('水');
     expect(fangJi.YUN_BY_GAN['丁']).toBe('木');
     expect(fangJi.YUN_BY_GAN['戊']).toBe('火');
+  });
+});
+
+
+// ────────────────────────────── 异文对照 ──────────────────────────────
+describe('异文对照登记表（variants）', () => {
+  test('条目完整且 id 唯一', () => {
+    const ids = variants.VARIANTS.map(v => v.id);
+    expect(ids.length).toBeGreaterThanOrEqual(25);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  test('每条都必须并列至少两说，并给出采纳与理由', () => {
+    variants.VARIANTS.forEach(v => {
+      expect(Array.isArray(v.readings)).toBe(true);
+      expect(v.readings.length).toBeGreaterThanOrEqual(2);
+      v.readings.forEach(r => {
+        expect(r.text).toBeTruthy();
+        expect(r.source).toBeTruthy();
+      });
+      expect(v.adopted).toBeTruthy();
+      expect(v.reason).toBeTruthy();
+      expect(['传本异文', '底本讹误', '书中未明确']).toContain(v.kind);
+    });
+  });
+
+  test('分类覆盖全部九类且统计自洽', () => {
+    const st = variants.stats();
+    expect(st.total).toBe(variants.VARIANTS.length);
+    expect(Object.values(st.byKind).reduce((a, b) => a + b, 0)).toBe(st.total);
+    expect(Object.values(st.byCategory).reduce((a, b) => a + b, 0)).toBe(st.total);
+    Object.keys(st.byCategory).forEach(c => expect(variants.CATEGORIES).toContain(c));
+  });
+
+  test('关键异文都在册（痉湿喝三系 / 六之气异文 / 静顺汤剂量 / 病传第三天 / 子不宜戌）', () => {
+    const byId = Object.fromEntries(variants.VARIANTS.map(v => [v.id, v]));
+    ['jsh-jing', 'jsh-shi', 'jsh-he', 'jsh-layers', 'kezhu-liuqi',
+     'fangji-jingshun', 'bingchuan-day3', 'lianggan-zi', 'yaohao-po', 'yaohao-kan']
+      .forEach(id => expect(byId[id]).toBeDefined());
+    // 痉湿喝三系异文必须列出三个传本
+    expect(byId['jsh-jing'].readings.length).toBe(3);
+    // 静顺汤剂量必须并列三分/二分
+    expect(byId['fangji-jingshun'].readings.map(r => r.text).join()).toContain('三分');
+    expect(byId['fangji-jingshun'].readings.map(r => r.text).join()).toContain('二分');
   });
 });

@@ -1764,3 +1764,280 @@ footer {
     font-size: 0.76rem;
     color: #3b4fa0;
 }
+
+/* 痉湿喝盘 · 两层并列 */
+.jsh-layers {
+    display: flex;
+    gap: 14px;
+    margin: 14px 0;
+    align-items: stretch;
+}
+
+.jsh-col {
+    flex: 1;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid #d4e8d9;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.jsh-col-head {
+    background: #eaf4ef;
+    color: #2c6e49;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 10px 14px;
+}
+
+.jsh-col-body {
+    padding: 14px;
+}
+
+.jsh-kv {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 0;
+    font-size: 0.84rem;
+    border-bottom: 1px dashed #eaf4ef;
+}
+
+.jsh-kv span {
+    color: #7f9c8b;
+}
+
+.jsh-kv b {
+    color: #2c6e49;
+}
+
+.jsh-big {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #a04b3c;
+    letter-spacing: 3px;
+    text-align: center;
+    padding: 10px 0 4px;
+}
+
+.jsh-note {
+    font-size: 0.78rem;
+    color: #7f9c8b;
+    line-height: 1.7;
+    padding-top: 4px;
+}
+
+.jsh-fz-hit {
+    border-left: 3px solid #4daa7d;
+    background: #f8fcf9;
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+}
+
+.jsh-fz-hit.jsh-warn {
+    border-left-color: #e0a800;
+    background: #fffdf5;
+}
+
+.jsh-fz-type {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #2c6e49;
+}
+
+.jsh-fz-yaohao {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #a04b3c;
+    letter-spacing: 2px;
+    margin: 3px 0;
+}
+
+.jsh-fz-formula {
+    font-size: 0.85rem;
+    color: #4a7a60;
+}
+
+.jsh-fz-reason {
+    margin-top: 6px;
+    font-size: 0.78rem;
+    color: #7f9c8b;
+    line-height: 1.7;
+}
+
+.jsh-alt-note {
+    font-size: 0.8rem;
+    color: #7a6a3a;
+    background: #fdfaf0;
+    border: 1px dashed #e0d5a8;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin-top: 6px;
+    line-height: 1.7;
+}
+
+@media (max-width: 700px) {
+    .jsh-layers {
+        flex-direction: column;
+    }
+}
+
+/* 异文对照盘 */
+.yw-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 14px;
+}
+
+.yw-chip {
+    display: inline-block;
+    padding: 4px 12px;
+    background: #eaf4ef;
+    border-radius: 14px;
+    font-size: 0.82rem;
+    color: #2c6e49;
+}
+
+.yw-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #d4e8d9;
+}
+
+.yw-tab {
+    padding: 5px 14px;
+    border-radius: 16px;
+    background: #f2f9f5;
+    border: 1px solid #d4e8d9;
+    font-size: 0.82rem;
+    color: #4a7a60;
+    cursor: pointer;
+}
+
+.yw-tab.active {
+    background: linear-gradient(to right, #2c6e49, #4daa7d);
+    color: #fff;
+    border-color: #2c6e49;
+}
+
+.yw-tab small {
+    opacity: 0.7;
+}
+
+.yw-item {
+    background: #fff;
+    border: 1px solid #d4e8d9;
+    border-left: 4px solid #9ab8a9;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+}
+
+.yw-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.yw-kind {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-size: 0.74rem;
+    font-weight: 600;
+}
+
+.yw-kind.yw-传本异文 {
+    background: #e7ecfb;
+    color: #3b4fa0;
+}
+
+.yw-kind.yw-底本讹误 {
+    background: #fdeaea;
+    color: #b03a2e;
+}
+
+.yw-kind.yw-书中未明确 {
+    background: #fdf3e0;
+    color: #8a6a1a;
+}
+
+.yw-cat {
+    font-size: 0.74rem;
+    color: #9ab8a9;
+}
+
+.yw-topic {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #2c6e49;
+}
+
+.yw-readings {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.yw-reading {
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    gap: 8px;
+    background: #f8fcf9;
+    border: 1px solid #e1efe7;
+    border-radius: 8px;
+    padding: 8px 12px;
+}
+
+.yw-idx {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    line-height: 20px;
+    text-align: center;
+    background: #cde4d7;
+    color: #2c6e49;
+    border-radius: 50%;
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.yw-text {
+    font-size: 0.87rem;
+    color: #3d5a4c;
+    line-height: 1.75;
+}
+
+.yw-src {
+    grid-column: 2;
+    font-size: 0.76rem;
+    color: #9ab8a9;
+    line-height: 1.6;
+}
+
+.yw-adopted {
+    font-size: 0.86rem;
+    color: #2c6e49;
+    background: #eaf4ef;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin-bottom: 6px;
+}
+
+.yw-sw {
+    color: #8a6a1a;
+    font-size: 0.8rem;
+}
+
+.yw-reason {
+    font-size: 0.82rem;
+    color: #6b8a7a;
+    line-height: 1.8;
+}

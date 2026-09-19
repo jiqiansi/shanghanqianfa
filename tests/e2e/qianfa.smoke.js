@@ -146,8 +146,8 @@ async function main() {
     });
 
     console.log('\n【3】多盘 Tab 结构');
-    check('7 个页签，默认显示天地盘', () => {
-        assertEqual(doc.querySelectorAll('#pan-tabs .pan-tab').length, 7);
+    check('8 个页签，默认显示天地盘', () => {
+        assertEqual(doc.querySelectorAll('#pan-tabs .pan-tab').length, 8);
         assert(doc.getElementById('pan-tiandi').classList.contains('active'));
         assert(!doc.getElementById('pan-bingchuan').classList.contains('active'));
     });
@@ -173,9 +173,12 @@ async function main() {
         assert(doc.getElementById('lianggan-b-body').textContent.includes('起局宫'));
         assert(doc.querySelector('#lianggan-summary .lg-badge'));
     });
-    check('痉湿喝盘：判定结果 + 定律原文', () => {
-        const t = doc.getElementById('jsh-result').textContent;
-        assert(t.includes('上见'), '缺少上见信息');
+    check('痉湿喝盘：字号层 + 附证层两层同时渲染', () => {
+        assert(doc.getElementById('jsh-layer-zihao'), '缺少字号层');
+        assert(doc.getElementById('jsh-layer-fuzheng'), '缺少附证层');
+        assert(doc.getElementById('jsh-zihao-body').textContent.includes('司天'), '字号层缺内容');
+        assert(doc.getElementById('jsh-fuzheng-body').textContent.length > 0, '附证层为空');
+        assert(doc.getElementById('jsh-result').textContent.includes('上见'));
         assert(doc.getElementById('jsh-law').textContent.includes('庚为甲一'));
     });
     check('客主加临：6×6=36 格且当前司天列高亮', () => {
@@ -197,6 +200,26 @@ async function main() {
         assert(doc.querySelector('#sanqiu-result .sq-badge'));
         assertEqual(doc.querySelectorAll('#sanqiu-table tbody tr').length, 12);
     });
+    check('异文对照：条目渲染 + 分类筛选可用', () => {
+        const items = doc.querySelectorAll('#yw-list .yw-item');
+        assert(items.length >= 25, '异文条目过少：' + items.length);
+        // 每条都要有「各说」与「本项目采用」
+        items.forEach(it => {
+            assert(it.querySelectorAll('.yw-reading').length >= 2, '每条异文至少并列两说');
+            assert(it.querySelector('.yw-adopted'), '缺少采纳结论');
+            assert(it.querySelector('.yw-reason'), '缺少理由');
+        });
+        // 三种类型都要出现
+        const kinds = new Set([...doc.querySelectorAll('#yw-list .yw-kind')].map(e => e.textContent));
+        ['传本异文', '底本讹误', '书中未明确'].forEach(k => assert(kinds.has(k), '缺类型 ' + k));
+        // 分类筛选
+        const tabs = doc.querySelectorAll('#yw-filter .yw-tab');
+        assert(tabs.length > 1, '分类筛选未渲染');
+        const target = [...tabs].find(t => t.getAttribute('data-cat') === '方剂');
+        target.click();
+        const after = doc.querySelectorAll('#yw-list .yw-item').length;
+        assert(after > 0 && after < items.length, '筛选后条数应减少');
+    });
 
     console.log('\n【5】改动输入后自动刷新（亥猪命人 · 甲寅日 → 霍丁）');
     doc.getElementById('year-zhi').value = '亥';
@@ -206,38 +229,48 @@ async function main() {
     await sleep(200);
     check('主线药号 = 霍丁（书中 P130 基准例）', () =>
         assertEqual(doc.getElementById('yaohao').textContent, '霍丁'));
-    check('痉湿喝盘同步刷新为霍乱', () => {
-        const t = doc.getElementById('jsh-result').textContent;
+    check('痉湿喝盘同步刷新为霍乱（附证层）', () => {
+        const t = doc.getElementById('jsh-fuzheng-body').textContent;
         assert(t.includes('霍乱'), '未见霍乱');
         assert(t.includes('霍丁'), '未见霍丁');
     });
 
-    console.log('\n【6】太阳取号策略开关（Q3：底本前后矛盾的可切换默认值）');
-    check('策略下拉存在且默认为「以书后半部分为准」', () => {
-        const el = doc.getElementById('taiyang-policy');
-        assert(el, '缺少 #taiyang-policy');
-        assertEqual(el.value, 'tubiao');
+    console.log('\n【6】太阳两层并存模型（Q3：不再切换，两层同时显示）');
+    check('已无取号策略下拉（按用户决定去掉开关）', () => {
+        assert(!doc.getElementById('taiyang-policy'), '不应再有 #taiyang-policy');
     });
-    check('申猴乙卯日：附表策略得坎壬，卷十策略得痉字辈（不同即落在矛盾处）', () => {
-        doc.getElementById('year-zhi').value = '申';
-        doc.getElementById('day-gan').value = '乙';
-        doc.getElementById('day-zhi').value = '卯';
-        doc.getElementById('calculate-btn').click();
+    doc.getElementById('year-zhi').value = '申';
+    doc.getElementById('day-gan').value = '乙';
+    doc.getElementById('day-zhi').value = '卯';
+    doc.getElementById('calculate-btn').click();
+    await sleep(200);
+    check('申猴乙卯日：字号层＝坎壬，附证层＝痉字辈，两层同时出现', () => {
+        // 字号层：卯日恒归下太阳坎字号
         assertEqual(doc.getElementById('yaohao').textContent, '坎壬');
-
-        const el = doc.getElementById('taiyang-policy');
-        el.value = 'juan10';
-        el.dispatchEvent(new win.Event('change', { bubbles: true }));
-        const after = doc.getElementById('yaohao').textContent;
-        assert(after !== '坎壬', '切到卷十策略后药号应改变');
-        assert(/^痉/.test(after), '卷十策略下应得痉字号，实际 ' + after);
-
-        el.value = 'tubiao';
-        el.dispatchEvent(new win.Event('change', { bubbles: true }));
-        assertEqual(doc.getElementById('yaohao').textContent, '坎壬');
+        assert(doc.getElementById('jsh-zihao-body').textContent.includes('坎壬'), '字号层未显示坎壬');
+        assert(doc.getElementById('jsh-zihao-body').textContent.includes('下太阳坎字号'), '字号层缺少坎字号说明');
+        // 附证层：卯见辰 → 附证·痉
+        const fz = doc.getElementById('jsh-fuzheng-body').textContent;
+        assert(fz.includes('附证'), '附证层缺少附证标题');
+        assert(fz.includes('痉'), '附证层未标出痉症');
     });
-    check('痉湿喝盘并列展示另一种策略的主药号', () => {
-        assert(doc.querySelector('#jsh-result .jsh-alt'), '缺少 .jsh-alt 对照行');
+    doc.getElementById('year-zhi').value = '寅';
+    doc.getElementById('calculate-btn').click();
+    await sleep(200);
+    check('寅虎卯日：字号层＝坎丙，附证层＝湿', () => {
+        assert(doc.getElementById('jsh-zihao-body').textContent.includes('坎丙'));
+        assert(doc.getElementById('jsh-fuzheng-body').textContent.includes('湿'));
+    });
+    doc.getElementById('year-zhi').value = '子';
+    doc.getElementById('day-gan').value = '庚';
+    doc.getElementById('day-zhi').value = '戌';
+    doc.getElementById('calculate-btn').click();
+    await sleep(200);
+    check('戌日：字号层＝廉，附证层并列卷十喝字号读法', () => {
+        assert(doc.getElementById('jsh-zihao-body').textContent.includes('廉庚'), '字号层应为廉庚');
+        const fz = doc.getElementById('jsh-fuzheng-body').textContent;
+        assert(fz.includes('喝'), '附证层未列出喝字号读法');
+        assert(fz.includes('喝甲'), '庚应归喝甲（庚为甲一）');
     });
 
     dom.window.close();

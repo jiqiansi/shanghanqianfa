@@ -57,11 +57,11 @@
         }
         window.__activatePanTab = activateTab;
 
-        /** 太阳特例策略（与 js.js 同源，读同一个下拉框） */
-        function taiyangPolicy() {
-            const el = $('taiyang-policy');
-            return el ? el.value : 'tubiao';
-        }
+        /**
+         * 太阳取号固定走「字号层」（原书两层并存模型的取药层）。
+         * 痉/湿/暍作附证层并列展示，**不再切换**（依用户决定）。
+         */
+        const TAIYANG_POLICY = 'tubiao';
 
         // ---------- 读取当前输入 ----------
         function readInputs() {
@@ -134,51 +134,72 @@
                 `<div class="verse-line"><b>治法参考：</b>${esc(ShanghanAlgorithms.liangGan.TREATMENT_NOTE)}</div>`;
         }
 
-        // ================= 痉湿喝盘 =================
+        // ================= 痉湿喝盘（两层并存，同时显示） =================
         function renderJingShiHe(inp) {
             const host = $('jsh-result');
             if (!host) return;
-            const policy = taiyangPolicy();
             const base = ShanghanCore.calculate(inp.nianmingGanZhi, inp.dayGanZhi, inp.gender,
-                { taiyangSpecialPolicy: policy });
+                { taiyangSpecialPolicy: TAIYANG_POLICY });
             const pos = ShanghanCore.getDipanPosition(base.siTian);
             const seenZhi = base.tian1[pos];
             const seenGan = base.tian2[pos];
 
-            let html = '';
-            html += `<div class="jsh-layer"><b>字号层（主取号）</b>：司天 <b>${esc(base.siTian)}</b> · 上见 <b>${esc(seenZhi)}</b> · 天盘天干 <b>${esc(seenGan)}</b> → 主药号 <b>${esc(base.yaohao)}</b>` +
-                    (policy === 'tubiao' ? '（卯日恒归下太阳坎字号；戌日归中太阳廉字号）' : '（当前为「以附证编号取号」模式）') + '</div>';
-            html += '<div class="jsh-layer"><b>附证层（原书明标「附」的独立附证）</b></div>';
+            // ---------- 字号层（主取号）----------
+            let zihao = `<div class="jsh-kv"><span>司天</span><b>${esc(base.siTian)}</b></div>` +
+                        `<div class="jsh-kv"><span>上见</span><b>${esc(seenZhi)}</b></div>` +
+                        `<div class="jsh-kv"><span>天盘天干</span><b>${esc(seenGan)}</b></div>` +
+                        `<div class="jsh-big">${esc(base.yaohao)}</div>` +
+                        `<div class="jsh-note">${esc(base.disease)}　六经主取号</div>`;
+            if (inp.dayZhi === '卯') {
+                zihao += `<div class="jsh-note">卯日得太阳病 → 一律归<b>下太阳坎字号</b>（九证，原书明文「坎字號下九證，癸字只納壬」）</div>`;
+            } else if (inp.dayZhi === '戌') {
+                zihao += `<div class="jsh-note">戌日得太阳病 → 归<b>中太阳廉字号</b>（十证）</div>`;
+            } else {
+                zihao += `<div class="jsh-note">当日非卯/戌，不涉太阳特例</div>`;
+            }
+            $('jsh-zihao-body').innerHTML = zihao;
+
+            // ---------- 附证层（病名标注，不改主药号）----------
+            let fu = '';
             if (ShanghanAlgorithms.jingShiHe) {
                 const r = ShanghanAlgorithms.jingShiHe.detect(inp.dayZhi, seenZhi, seenGan);
-                html += r.matched
-                    ? `<div class="jsh-hit ${r.needsConfirmation ? 'jsh-warn' : ''}">
-                           <div class="jsh-type">附证 · ${esc(r.type)}症</div>
-                           <div class="jsh-yaohao">${esc(r.yaohao)}</div>
-                           ${r.formula ? `<div class="jsh-formula">${esc(r.formula)}</div>` : ''}
-                           <div class="jsh-reason">${esc(r.reason)}</div>
-                       </div>`
-                    : `<div class="jsh-miss">未入痉/湿/暍附证：${esc(r.reason)}</div>`;
+                if (r.matched) {
+                    fu += `<div class="jsh-fz-hit ${r.needsConfirmation ? 'jsh-warn' : ''}">
+                               <div class="jsh-fz-type">附证 · ${esc(r.type)}症</div>
+                               <div class="jsh-fz-yaohao">${esc(r.yaohao)}</div>
+                               ${r.formula ? `<div class="jsh-fz-formula">${esc(r.formula)}</div>` : ''}
+                               <div class="jsh-fz-reason">${esc(r.reason)}</div>
+                           </div>`;
+                } else {
+                    fu += `<div class="jsh-miss">未入痉/湿/暍附证：${esc(r.reason)}</div>`;
+                }
             }
             if (ShanghanAlgorithms.huoLuanLaoFu) {
                 const h = ShanghanAlgorithms.huoLuanLaoFu.detect(inp.dayZhi, seenZhi, seenGan);
-                html += h.matched
-                    ? `<div class="jsh-hit">
-                           <div class="jsh-type">阳明特例 · ${esc(h.type)}</div>
-                           <div class="jsh-yaohao">${esc(h.yaohao)}</div>
-                           ${h.formula ? `<div class="jsh-formula">${esc(h.formula)}</div>` : '<div class="jsh-formula">书中此证记为「无」（无方）</div>'}
-                           <div class="jsh-reason">${esc(h.reason)}</div>
-                       </div>`
-                    : `<div class="jsh-miss">未入霍乱/劳复范围：${esc(h.reason)}</div>`;
+                if (h.matched) {
+                    fu += `<div class="jsh-fz-hit">
+                               <div class="jsh-fz-type">阳明特例 · ${esc(h.type)}</div>
+                               <div class="jsh-fz-yaohao">${esc(h.yaohao)}</div>
+                               <div class="jsh-fz-formula">${h.formula ? esc(h.formula) : '书中此证记为「无」（无方）'}</div>
+                               <div class="jsh-fz-reason">${esc(h.reason)}</div>
+                           </div>`;
+                } else {
+                    fu += `<div class="jsh-miss">未入霍乱/劳复范围：${esc(h.reason)}</div>`;
+                }
             }
+            // 喝症：与原书「戌日从廉字号切出庚辛壬」属同层替代读法，一并列出
+            if (inp.dayZhi === '戌' && ['庚', '辛', '壬'].includes(seenGan)) {
+                const he = ShanghanAlgorithms.jingShiHe.detect(inp.dayZhi, seenZhi, seenGan);
+                fu += `<div class="jsh-alt-note">戌日天盘天干为「${esc(seenGan)}」，卷十另有<b>喝</b>字号读法` +
+                      `（庚为甲一、辛为乙二、壬为丙三）→ <b>${esc(he.yaohao || '')}</b>；` +
+                      `与字号层廉字号属同一层的两种编号，本盘并列不取一。</div>`;
+            }
+            $('jsh-fuzheng-body').innerHTML = fu;
 
-            // 并列展示另一种模型下的药号
-            const other = policy === 'tubiao' ? 'juan10' : 'tubiao';
-            const otherBase = ShanghanCore.calculate(inp.nianmingGanZhi, inp.dayGanZhi, inp.gender,
-                { taiyangSpecialPolicy: other });
-            html += `<div class="jsh-alt">另一种模型（${other === 'tubiao' ? '原书两层：坎/廉' : '附证编号替代主药号'}）下主药号为 <b>${esc(otherBase.yaohao)}</b>。` +
-                    `两者不同时说明本例落在「字号层 / 附证层」的分界上（见 docs/OPEN_QUESTIONS.md Q3）。</div>`;
-            host.innerHTML = html;
+            host.innerHTML =
+                `<div class="jsh-seen">本次排盘：年命 <b>${esc(inp.nianmingZhi)}</b> · 得病日 <b>${esc(inp.dayGanZhi)}</b> · ` +
+                `司天 <b>${esc(base.siTian)}</b> · 上见 <b>${esc(seenZhi)}</b> · 天盘天干 <b>${esc(seenGan)}</b>　→　` +
+                `字号层主药号 <b>${esc(base.yaohao)}</b></div>`;
 
             $('jsh-law').innerHTML =
                 `<div class="law-item"><b>卷十定律：</b>${esc(ShanghanAlgorithms.jingShiHe.VERSES.law)}</div>` +
@@ -321,6 +342,56 @@
                 `<div class="panel-note">${esc(S.SOURCE_NOTE)}</div>`;
         }
 
+        // ================= 异文对照 =================
+        let ywFilter = '全部';
+
+        function renderYiWen() {
+            const V = ShanghanAlgorithms.variants;
+            if (!V) return;
+            const host = $('yw-list');
+            if (!host) return;
+
+            const st = V.stats();
+            $('yw-stats').innerHTML =
+                `<span class="yw-chip">共 <b>${st.total}</b> 条</span>` +
+                Object.keys(st.byKind).map(k =>
+                    `<span class="yw-chip yw-${esc(k)}">${esc(k)} <b>${st.byKind[k]}</b></span>`).join('');
+
+            const cats = ['全部'].concat(V.CATEGORIES.filter(c => st.byCategory[c]));
+            $('yw-filter').innerHTML = cats.map(c =>
+                `<span class="yw-tab ${c === ywFilter ? 'active' : ''}" data-cat="${esc(c)}">${esc(c)}` +
+                (c === '全部' ? '' : ` <small>${st.byCategory[c]}</small>`) + '</span>').join('');
+            $('yw-filter').querySelectorAll('.yw-tab').forEach(el => {
+                el.addEventListener('click', function () {
+                    ywFilter = this.getAttribute('data-cat');
+                    renderYiWen();
+                });
+            });
+
+            const list = ywFilter === '全部' ? V.VARIANTS : V.VARIANTS.filter(v => v.category === ywFilter);
+            host.innerHTML = list.map(v => `
+                <div class="yw-item">
+                    <div class="yw-head">
+                        <span class="yw-kind yw-${esc(v.kind)}">${esc(v.kind)}</span>
+                        <span class="yw-cat">${esc(v.category)}</span>
+                        <span class="yw-topic">${esc(v.topic)}</span>
+                    </div>
+                    <div class="yw-readings">
+                        ${v.readings.map((r, i) => `
+                            <div class="yw-reading">
+                                <span class="yw-idx">${i + 1}</span>
+                                <div class="yw-text">${esc(r.text)}</div>
+                                <div class="yw-src">出处：${esc(r.source)}</div>
+                            </div>`).join('')}
+                    </div>
+                    <div class="yw-adopted">
+                        <b>本项目采用：</b>${esc(v.adopted)}
+                        ${v.switchable ? '<span class="yw-sw">（提供切换开关）</span>' : ''}
+                    </div>
+                    <div class="yw-reason"><b>理由：</b>${esc(v.reason)}</div>
+                </div>`).join('');
+        }
+
         // ---------- 主刷新 ----------
         function refreshAll() {
             const inp = readInputs();
@@ -331,6 +402,7 @@
                 renderKeZhu(inp);
                 renderWuYun(inp);
                 renderZaJi(inp);
+                renderYiWen();
             } catch (e) {
                 console.error('排盘面板渲染失败：', e);
             }
@@ -345,19 +417,6 @@
             const el = $(id);
             if (el) el.addEventListener('change', function () { setTimeout(refreshAll, 0); });
         });
-        // 切换取号策略：持久化并整盘重算（主线由 js.js 的 calculatePan 负责）
-        const policyEl = $('taiyang-policy');
-        if (policyEl) {
-            try {
-                const saved = localStorage.getItem('taiyangPolicy');
-                if (saved) policyEl.value = saved;
-            } catch (e) { /* localStorage 不可用时忽略 */ }
-            policyEl.addEventListener('change', function () {
-                try { localStorage.setItem('taiyangPolicy', this.value); } catch (e) { /* ignore */ }
-                const btn = $('calculate-btn');
-                if (btn) btn.click(); else refreshAll();
-            });
-        }
         // 首次进入即渲染一次
         setTimeout(refreshAll, 0);
     });

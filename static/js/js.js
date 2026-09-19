@@ -43,16 +43,14 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     /**
-     * 读取「太阳卯日/戌日取号策略」下拉框的值。
-     * tubiao（默认）= 以书后半部分 P111＋四张太阳病附表为准（卯→坎、戌→廉）；
-     * juan10 = 以卷十痉/湿/喝三特例为准。
+     * 太阳卯日/戌日的取号模型：固定采用原书传本的**两层并存**模型 ——
+     * 字号层卯日归下太阳坎字号、戌日归中太阳廉字号；痉/湿/暍另作**附证**在痉湿喝盘并列展示
+     * （附证是原书明标「附」的独立附证，不计入正传证数）。
+     *
+     * 依用户决定：**不加开关**，主药号固定走字号层；两层同时显示。
      * 详见 shanghanCore.prefixTaiyang 注释与 docs/OPEN_QUESTIONS.md Q3。
      */
-    function taiyangPolicy() {
-        const el = document.getElementById('taiyang-policy');
-        return el ? el.value : 'tubiao';
-    }
-    window.getTaiyangPolicy = taiyangPolicy;
+    const TAIYANG_POLICY = 'tubiao';
 
     const calculateBtn = document.getElementById('calculate-btn');
     if (calculateBtn) {
@@ -98,7 +96,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const dayGanZhi = dayGan + dayZhi;
         
         const result = ShanghanCore.calculate(nianmingGanZhi, dayGanZhi, gender,
-            { taiyangSpecialPolicy: taiyangPolicy() });
+            { taiyangSpecialPolicy: TAIYANG_POLICY });
         
         document.querySelector('.pan-section').classList.remove('hidden');
         document.querySelector('.result-section').classList.remove('hidden');
