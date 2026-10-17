@@ -554,7 +554,12 @@
     caseData.title = document.getElementById('qf-title-input').value || caseData.title;
     caseData.notes = document.getElementById('qf-notes-input').value;
 
-    localStorage.setItem(storageKey, JSON.stringify(history));
+    // **localStorage 满了会抛 QuotaExceededError**，原来裸调 setItem，
+    // 用户只看到"没反应"。这里给出明确降级 + 提示（2026-10-17 体验体检）。
+    if (!safeSaveHistory(storageKey, history)) {
+      showToast('存储空间不足：请先导出并删除旧案例');
+      return;
+    }
     showToast('案例已更新');
     resetSaveForm(submitBtn);
     renderHistoryList();
@@ -654,11 +659,19 @@
     }
   });
   
-  // 保存案例到localStorage
+  /** 案例上限。存太多会拖慢渲染，且 localStorage 只有 5MB。
+   *  满了提示导出后删旧（2026-10-17 体检）。 */
+  const MAX_CASES = 200;
+
+  // 保存案例到localStorage（带容量保护 + 数量上限）
   function saveCaseToLocal(caseData) {
     const history = getHistory();
+    if (history.length >= MAX_CASES) {
+      showToast('案例已满 ' + MAX_CASES + ' 条，请先导出并删除旧案例');
+      return false;
+    }
     history.push(caseData);
-    localStorage.setItem(storageKey, JSON.stringify(history));
+    return safeSaveHistory(storageKey, history);
   }
   
   // 从localStorage获取历史记录
@@ -820,7 +833,7 @@
     if (confirm('确定要删除这个案例吗？此操作不可恢复。')) {
       const history = getHistory();
       const newHistory = history.filter(c => c.id != id);
-      localStorage.setItem(storageKey, JSON.stringify(newHistory));
+      safeSaveHistory(storageKey, newHistory);
       renderHistoryList();
       showToast('案例已删除');
     }
@@ -858,7 +871,7 @@
     
     // 合并数据
     const mergedHistory = [...history, ...newCases];
-    localStorage.setItem(storageKey, JSON.stringify(mergedHistory));
+    safeSaveHistory(storageKey, mergedHistory);
     renderHistoryList();
     showToast(`成功导入 ${newCases.length} 个案例`);
   }
@@ -881,11 +894,35 @@
     }, 3000);
   }
   
-  // 添加FontAwesome支持（如果页面上不存在）
-  if (!document.querySelector('link[href*="font-awesome"]')) {
+  /**
+   * 安全写入案例历史。
+   *
+   * localStorage 通常 5MB，存满后 setItem 抛 QuotaExceededError；
+   * 裸调用会让"保存"静默失败。这里捕获并返回 false，由调用方提示用户。
+   *
+   * @param {string} key 存储键
+   * @param {Array} data 案例数组
+   * @returns {boolean} 是否写入成功
+   */
+  function safeSaveHistory(key, data) {
+    try {
+      localStorage.setItem(key, JSON.stringify(data));
+      return true;
+    } catch (e) {
+      const quota = e && (e.name === 'QuotaExceededError' || e.name === 'NS_ERROR_DOM_QUOTA_REACHED');
+      console.warn('[notebook] 保存失败:', e && e.name, e && e.message);
+      return false;
+    }
+  }
+
+  // FontAwesome：**只用本地文件，不碰 CDN**。
+  // 原来这里动态注入 cdnjs 的 all.min.css，APK 离线运行时图标全瞎
+  // （2026-10-17 体检发现）。qianfa.html 已引入 static/css/fontawesome.min.css，
+  // 这里只做兜底：万一那行被删了，补本地版本。
+  if (!document.querySelector('link[href*="fontawesome"], link[href*="font-awesome"]')) {
     const faLink = document.createElement('link');
     faLink.rel = 'stylesheet';
-    faLink.href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css';
+    faLink.href = 'static/css/fontawesome.min.css';
     document.head.appendChild(faLink);
   }
 })();

@@ -133,6 +133,50 @@ document.addEventListener('DOMContentLoaded', function() {
         console.log('排盘计算完成');
     }
     
+    /**
+     * 把「甲日/丁日」这种天干说法换算成公历日期。
+     *
+     * 起算点是**得病日**（当前表单里的日期），往后 15 天内找第一个
+     * 天干匹配的日子。天干是 10 天一轮，所以最迟 10 天内必有。
+     *
+     * @param {string} targetGan 目标天干（甲/乙/…/癸）
+     * @param {string} dayGanZhi 得病日干支（如 "甲子"）
+     * @returns {{offset:number, ymd:string, gz:string}|null}
+     */
+    function nextGanDate(targetGan, dayGanZhi) {
+        try {
+            const today = getBaseSolarDate();
+            if (!today) return null;
+            for (let i = 0; i <= 15; i++) {
+                const d = i === 0 ? today : today.next(i);
+                const gz = d.getLunar().getDayInGanZhi();
+                if (gz.charAt(0) === targetGan) {
+                    return { offset: i, ymd: d.toYmd(), gz: gz };
+                }
+            }
+            return null;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    /**
+     * 取当前排盘所用的「得病日」公历日期。
+     * 优先用日期选择器里的值；自选干支模式下没有真实日期，返回 null。
+     */
+    function getBaseSolarDate() {
+        // 得病日公历：sick-solar-year / -month / -day 三个 select
+        const y = document.getElementById('sick-solar-year');
+        const m = document.getElementById('sick-solar-month');
+        const d = document.getElementById('sick-solar-day');
+        if (y && m && d && y.value && m.value && d.value) {
+            return Solar.fromYmd(+y.value, +m.value, +d.value);
+        }
+        // 自选干支模式没有真实日期 → 用今天近似（结果会标注「按今天起算」）
+        const now = new Date();
+        return Solar.fromYmd(now.getFullYear(), now.getMonth() + 1, now.getDate());
+    }
+
     function updateSweatDisplay(sweat) {
         document.getElementById('hancuo-day-gan').textContent = sweat.dayGan;
         document.getElementById('hancuo-disease-zhi').textContent = sweat.diseaseZhi;
@@ -148,7 +192,15 @@ document.addEventListener('DOMContentLoaded', function() {
         sweat.hancuoRule.days.forEach(day => {
             const dayEl = document.createElement('div');
             dayEl.className = 'hancuo-day';
-            dayEl.textContent = day + '日';
+            const hit = nextGanDate(day, sweat.ganZhi || '');
+            if (hit) {
+                // 天干说法 + 公历日期（普通人只看后者）
+                dayEl.innerHTML = day + '日' +
+                    '<span class="hancuo-date" style="display:block;font-size:.78em;opacity:.75;margin-top:2px">' +
+                    hit.ymd + '（' + (hit.offset === 0 ? '当天' : '+' + hit.offset + '天') + '）</span>';
+            } else {
+                dayEl.textContent = day + '日';
+            }
             hancuoDaysEl.appendChild(dayEl);
         });
         document.getElementById('hancuo-sentence').textContent = 

@@ -2041,3 +2041,65 @@ footer {
     color: #6b8a7a;
     line-height: 1.8;
 }
+
+/* ──────────────────────────────────────────────────────────────
+   移动端适配（2026-10-17 体检）
+   
+   三个问题：
+   1. 标题字号过大，首屏被标题吃掉 → 缩小
+   2. 悬浮按钮 60px 压在表单右侧下拉框上，手指点不到 → 缩小 + 上移
+   3. 表单项间距过松，一屏放不下几个字段 → 压缩
+   ────────────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  /* 页头（实测 DOM：<header><h1>，都无 class，只能用标签选择器） */
+  header {
+    padding: 16px 14px !important;
+  }
+  header h1 {
+    font-size: 22px !important;
+    line-height: 1.28 !important;
+  }
+  header p, header .subtitle {
+    font-size: 13px !important;
+    margin-top: 8px !important;
+    padding: 7px 12px !important;
+  }
+
+  /* 悬浮按钮：缩到 48px，并给页面底部留出空间，避免压住最后一个下拉 */
+  .qf-float-btn {
+    width: 48px !important;
+    height: 48px !important;
+    right: 14px !important;
+    bottom: 18px !important;
+    font-size: 19px !important;
+  }
+  body {
+    padding-bottom: 76px !important;
+  }
+
+  /* 表单：收紧间距，一屏能多放两行 */
+  .section-card, .card {
+    padding: 14px 14px !important;
+    margin-bottom: 14px !important;
+  }
+  .form-group, .input-row {
+    margin-bottom: 10px !important;
+  }
+  select, input[type=text], input[type=number] {
+    font-size: 16px !important;   /* ≥16px 防 iOS 自动放大 */
+    padding: 9px 10px !important;
+  }
+  .mode-switch, .segmented {
+    margin-bottom: 12px !important;
+  }
+  .mode-switch button, .segmented button {
+    padding: 10px 8px !important;
+    font-size: 14px !important;
+  }
+
+  /* 盘面：移动端缩小格子，否则 16 宫挤爆 */
+  .pan-grid, .dipan-grid {
+    transform: scale(.82);
+    transform-origin: top center;
+  }
+}

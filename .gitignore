@@ -1,6 +1,20 @@
+# 依赖
 node_modules/
 coverage/
+
+# 系统与日志
 .DS_Store
 *.log
+
+# 底本抽取缓存（体积大，可重新生成）
 .book-cache/
-.book-cache/
+
+# 临时备份（编辑前的 .bak-时间戳）
+*.bak-*
+
+# 大体积第三方 bundle（15MB，不随源码走）
+horosa-browser*.js
+
+# 编辑器
+.vscode/
+.idea/

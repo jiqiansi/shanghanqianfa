@@ -756,11 +756,44 @@
      *        为准，卯日取坎字号、戌日取廉字号）。详见 prefixTaiyang 注释。
      * @returns {Object} 包含所有排盘结果
      */
+    /**
+     * 校验一组干支是否合法。
+     *
+     * **为什么必须校验**：原来空输入或乱填（如 "XX"/"YY"）不报错，
+     * 会返回 siTian:"Y" 这种垃圾盘，用户还可能当真
+     * （2026-10-17 体验体检发现）。
+     *
+     * 允许三种形态：
+     *   - 单字属相（如 "午"）—— 只有地支，年干缺省
+     *   - 双字干支（如 "丙午"）
+     * @param {string} gz 输入
+     * @param {string} label 字段名（用于报错）
+     * @returns {{gan:string, zhi:string}}
+     */
+    function parseGanZhi(gz, label) {
+        if (typeof gz !== 'string' || gz.length === 0) {
+            throw new Error(label + '不能为空');
+        }
+        if (gz.length === 1) {
+            if (dizhi.indexOf(gz) === -1) throw new Error(label + '地支「' + gz + '」不合法');
+            return { gan: '', zhi: gz };
+        }
+        if (gz.length === 2) {
+            if (tiangan.indexOf(gz[0]) === -1) throw new Error(label + '天干「' + gz[0] + '」不合法');
+            if (dizhi.indexOf(gz[1]) === -1) throw new Error(label + '地支「' + gz[1] + '」不合法');
+            return { gan: gz[0], zhi: gz[1] };
+        }
+        throw new Error(label + '格式不对（应是属相单字或干支双字）');
+    }
+
     function calculateShanghan(nianmingGanZhi, dayGanZhi, gender, options) {
-        const nianmingGan = nianmingGanZhi[0];
-        const nianmingZhi = nianmingGanZhi[1];
-        const dayGan = dayGanZhi[0];
-        const dayZhi = dayGanZhi[1];
+        const _nm = parseGanZhi(nianmingGanZhi, '年命');
+        const _day = parseGanZhi(dayGanZhi, '得病日');
+        if (_day.gan === '') throw new Error('得病日必须给完整干支（干支缺一不可）');
+        const nianmingGan = _nm.gan;
+        const nianmingZhi = _nm.zhi;
+        const dayGan = _day.gan;
+        const dayZhi = _day.zhi;
 
         // 1. 三司
         const siTian = dayZhi;

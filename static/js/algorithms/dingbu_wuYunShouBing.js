@@ -30,14 +30,11 @@
  *   第 3 步「顺数到得病日地支位置」与主线三司算法无关：
  *   本算法**不用**司地/司人，直接把「五运旺支」当人位，属独立起例。
  *
- * ❗书中未明确 / 归纳成分（已在返回值中以 inferred / needsConfirmation 标注）：
- *   1. 「从此处起本命（得病日地支）」括注与两个例子矛盾 ——
- *      例一用年命巳、例二用年命丑，均为**年命地支**。本模块按例子实现（用年命地支），
- *      并把该矛盾如实标注。
- *   2. 补泻：书中只给了「天干五行被地支五行所克」一例（庚金被午火克 → 泻苦补辛）。
- *      其余四类生克关系（比和 / 我生 / 生我 / 我克）书中未写。
- *      本模块对未写的关系返回 buxie=null 并标 needsConfirmation，
- *      仅对「克我」按例子给出（并标 inferred=true）。
+ * ❗书中未明确 / 归纳成分（已在返回值中以 confidence / needsConfirmation 标注）：
+ *   1. 「从此处起本命（得病日地支）」括注与两个例子矛盾——例一用年命巳、例二用年命丑，
+ *      本模块按两例使用年命地支，并把差异保留在 needsConfirmation。
+ *   2. 补泻：底本明确给出“庚金受午火克→泻苦补辛”一例；规则 R 对其余关系作项目归纳，
+ *      比和、我生、生我、我克均返回建议，但不能说成底本逐类明文。yungi 为《三因方》运气学备读法。
  *   3. 五味配属（酸木/苦火/甘土/辛金/咸水）取自运气学通例，书中未列此表。
  */
 
@@ -272,7 +269,7 @@
         const ganWuXing = GAN_WUXING[shouBingGan];
         const zhiWuXing = ZHI_WUXING[shouBingZhi];
         const relation = wuxingRelation(ganWuXing, zhiWuXing);
-        const buxie = buXieAdvice(ganWuXing, zhiWuXing, 'benwei');
+        const buxie = buXieAdvice(ganWuXing, zhiWuXing, 'R');
         const buxieYunQi = buXieAdvice(ganWuXing, zhiWuXing, 'yungi');
         // 两读法若一致（补相同、泻相同），就不再并列展示
         const buxieSame = buxie.xie === buxieYunQi.xie && buxie.bu === buxieYunQi.bu;

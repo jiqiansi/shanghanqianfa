@@ -22,20 +22,28 @@
         const currentMonth = new Date().getMonth() + 1;
         const currentDay = new Date().getDate();
 
-        // 年份下拉框（1900-2100，默认今年）
-        const yearSelectors = [
-            'birth-solar-year', 'birth-lunar-year',
-            'sick-solar-year', 'sick-lunar-year'
-        ];
-        yearSelectors.forEach(id => {
+        // 年份下拉框（1900-2100）
+        // **出生年与得病年默认值不同**：
+        //   得病年 → 今年（今天得病是最常见场景）
+        //   出生年 → 1990（成年人中位年龄；原来默认今年等于"新生儿"，
+        //            实际用户每次都要从 2026 往回翻三十多格，2026-10-17 修）
+        const BIRTH_DEFAULT_YEAR = 1990;
+        const yearDefaults = {
+            'birth-solar-year': BIRTH_DEFAULT_YEAR,
+            'birth-lunar-year': BIRTH_DEFAULT_YEAR,
+            'sick-solar-year': currentYear,
+            'sick-lunar-year': currentYear
+        };
+        Object.keys(yearDefaults).forEach(id => {
             const select = document.getElementById(id);
             if (!select) return;
+            const want = yearDefaults[id];
             select.innerHTML = '';
             for (let y = 1900; y <= 2100; y++) {
                 const option = document.createElement('option');
                 option.value = y;
                 option.textContent = y + '年';
-                if (y === currentYear) option.selected = true;
+                if (y === want) option.selected = true;
                 select.appendChild(option);
             }
         });
