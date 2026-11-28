@@ -19,7 +19,7 @@
     "排盘"
   ],
   "author": "清源",
-  "license": "ISC",
+  "license": "MIT",
   "type": "commonjs",
   "devDependencies": {
     "jest": "^30.5.2",
